@@ -1,0 +1,335 @@
+% Cluster de calcul distribué à l'ESSAI -- Prototype conceptuel
+% Compilation : pdflatex (deux passes) ou latexmk -pdf
+\documentclass[11pt,a4paper]{article}
+
+% --- Langue, encodage, polices
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true, SmallCapsFigTabCaptions=false}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% --- Tableaux, listes, figures
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{babel,positioning,arrows.meta,fit,backgrounds}
+
+% --- Liens et métadonnées (sans couleur)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Cluster de calcul distribué à l'ESSAI -- Prototype conceptuel},
+  pdfauthor={Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi},
+  pdfsubject={Projet de recherche mené sous la supervision de Mme Ines Abdeljaoued-Tej}
+}
+
+% --- Réglages
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+\setlist{itemsep=2pt, topsep=4pt, parsep=0pt}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+\captionsetup[table]{position=top}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Cluster de calcul distribué à l'ESSAI}
+\fancyhead[R]{\small Prototype conceptuel}
+\fancyfoot[C]{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small Page \thepage\ sur \pageref{LastPage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\title{Cluster de calcul distribué à l'ESSAI\\[0.5em]
+  \Large Prototype conceptuel}
+\author{Projet de recherche mené sous la supervision de Mme Ines Abdeljaoued-Tej\\[0.4em]
+  Équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi}
+\date{Document de travail -- réunion du 30 septembre 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+% ======================================================================
+\section*{En bref}
+
+\begin{itemize}
+  \item \textbf{Le principe} : relier des postes de TP existants par un réseau dédié, pour qu'ils exécutent ensemble des calculs statistiques et d'apprentissage automatique.
+  \item \textbf{Le fonctionnement} : un poste \og maître\fg{} reçoit les calculs et les répartit entre les autres postes, les \og nœuds de calcul\fg{}, puis il rassemble les résultats.
+  \item \textbf{La taille} : 4~postes à partir du 7~octobre (1~maître et 3~nœuds), puis 11~postes à partir du 14~octobre (1~maître et 10~nœuds).
+  \item \textbf{L'isolement} : le cluster a son propre réseau, sans lien permanent avec celui de l'école ni avec Internet, et chaque poste peut retrouver son état d'origine à tout moment.
+  \item \textbf{Les logiciels} : tous libres et gratuits.
+  \item \textbf{La recherche} : mesurer la stabilité des postes, les performances du réseau, le gain de temps de calcul et la facilité d'utilisation.
+\end{itemize}
+
+% ======================================================================
+\section{Question de recherche}
+
+\begin{quote}\itshape
+Des postes de TP existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour les calculs pratiqués à l'ESSAI ?
+\end{quote}
+
+\begin{table}[H]
+\centering
+\caption{Les cinq axes de la recherche}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\textbf{Axe} & \textbf{Question mesurable} \\
+\midrule
+Stabilité & Les postes supportent-ils une charge de calcul prolongée, sans plantage ni surchauffe ? \\
+Réseau & Quel est le débit réel entre les postes, et vers le maître quand tous les nœuds lui envoient des données en même temps ? \\
+Performance & Quel gain de temps obtient-on en passant de 1 à 10~nœuds ? \\
+Déploiement & Combien de temps faut-il pour installer, réinstaller ou restaurer un poste ? \\
+Usage & Un étudiant ou un enseignant extérieur à l'équipe peut-il lancer un vrai calcul à l'aide d'un guide court ? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Les calculs visés}
+
+Le prototype vise les calculs \textbf{faits de tâches indépendantes} : chaque nœud traite sa part sans échanger avec les autres pendant le calcul. C'est le cas de nombreux calculs pratiqués à l'école :
+\begin{itemize}
+  \item les simulations de Monte Carlo et les études de simulation ;
+  \item le bootstrap et les autres méthodes de rééchantillonnage ;
+  \item la validation croisée et la recherche d'hyperparamètres en apprentissage automatique.
+\end{itemize}
+Ces calculs sollicitent peu le réseau, ce qui permet un bon rendement sur des postes modestes.
+
+\medskip
+\noindent\textbf{Hors du périmètre du prototype} : l'apprentissage profond, faute de carte graphique adaptée ; les calculs qui échangent sans cesse des données entre machines ; les données trop volumineuses pour la mémoire d'un seul nœud.
+
+% ======================================================================
+\section{Architecture}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  boite/.style={draw, thick, align=center, inner sep=5pt},
+  lien/.style={thick}
+]
+  \node[boite, text width=4cm] (maitre)
+    {\textbf{Poste maître}\\[3pt] répartition des calculs\\ espace partagé\\ dépôt de logiciels\\ supervision};
+  \node[boite, right=1.2cm of maitre, text width=2.9cm] (switch)
+    {\textbf{Switch Gigabit}\\ 16 ports};
+  \node[boite, right=1.4cm of switch, yshift=1.05cm, text width=3.5cm] (n1)
+    {\textbf{Nœuds 1 à 3}\\ à partir du 7 octobre};
+  \node[boite, right=1.4cm of switch, yshift=-1.05cm, text width=3.5cm] (n2)
+    {\textbf{Nœuds 4 à 10}\\ à partir du 14 octobre};
+  \draw[lien] (maitre) -- (switch);
+  \draw[lien] (switch.east) -- ++(0.7,0) |- (n1.west);
+  \draw[lien] (switch.east) -- ++(0.7,0) |- (n2.west);
+  \begin{scope}[on background layer]
+    \node[draw, thick, inner sep=9pt, fit=(maitre)(switch)(n1)(n2),
+      label={[anchor=south west, inner sep=3pt, font=\small\bfseries]north west:Réseau dédié du cluster}] (cluster) {};
+  \end{scope}
+  \node[boite, dashed, above=1.3cm of cluster.north, text width=6.2cm] (ecole)
+    {\textbf{Réseau de l'école}\\ \emph{aucun lien permanent avec le cluster}};
+\end{tikzpicture}
+\caption{Architecture du prototype}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Rôle des éléments du cluster}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{Élément} & \textbf{Nombre} & \textbf{Rôle} \\
+\midrule
+Poste maître & 1 & Point d'entrée des utilisateurs : il répartit les calculs et rassemble les résultats. Il héberge l'espace de travail partagé, le dépôt local de logiciels, l'heure de référence et la supervision. Il ne calcule pas. \\
+Nœuds de calcul & 3, puis 10 & Ils exécutent les calculs, sans interface graphique, pour réserver toute leur mémoire au calcul. \\
+Switch Gigabit 16~ports & 1 & Il relie les postes du cluster entre eux, à l'écart du réseau de l'école. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Les postes}
+
+\begin{table}[H]
+\centering
+\caption{Caractéristiques des postes, relevées sur un poste HP 280 G1 MT d'une salle de TP}
+\begin{tabularx}{\linewidth}{@{}l L{4.3cm} Y@{}}
+\toprule
+\textbf{Composant} & \textbf{Valeur} & \textbf{Conséquence pour le prototype} \\
+\midrule
+Processeur & Intel Core i3-4160 : 2~cœurs, 4~threads, 3,6~GHz & 20~cœurs de calcul avec 10~nœuds \\
+Mémoire vive & 2~Go, dont 1,77~Gio utilisables & Environ 1,3~Gio libres par nœud avec un système allégé. La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud \\
+Disque & Disque dur de 500~Go à 7\,200~tr/min, âgé d'une dizaine d'années & Lent : aucun nœud ne doit utiliser de swap sur ce disque. État des disques contrôlé (SMART) au début et à la fin du projet \\
+Réseau & Carte Gigabit & Le poste relevé n'était connecté qu'à 100~Mbit/s : câbles et switch à contrôler \\
+Carte graphique & Intel HD 4400 intégrée & Non utilisée pour le calcul \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \textbf{À vérifier à l'inventaire du 7~octobre} : les postes attribués sont-ils tous de ce modèle, avec la même mémoire ?}}
+
+% ======================================================================
+\section{Le trajet d'un calcul}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  acteur/.style={draw, thick, minimum width=3.3cm, minimum height=0.8cm, align=center},
+  msg/.style={thick, -{Stealth[length=2.4mm]}},
+  retour/.style={thick, dashed, -{Stealth[length=2.4mm]}}
+]
+  \node[acteur] (u) at (0,0) {Utilisateur};
+  \node[acteur] (m) at (5.2,0) {Poste maître};
+  \node[acteur] (n) at (9.8,0) {Nœuds de calcul};
+  \foreach \p in {u,m,n} \draw[densely dashed, thin] (\p.south) -- ++(0,-6.5);
+  \draw[msg] (0,-1.7) -- node[above, align=center]
+    {dépose son script et choisit\\ le nombre de nœuds} (5.2,-1.7);
+  \draw[msg] (5.2,-2.7) -- node[above] {répartit les tâches} (9.8,-2.7);
+  \draw[msg] (9.8,-3.3) -- ++(0.8,0) -- ++(0,-0.7) -- (9.8,-4.0);
+  \node[right, align=left] at (10.75,-3.65) {calculent, chacun\\ dans sa limite\\ de mémoire};
+  \draw[retour] (9.8,-5.0) -- node[above] {renvoient leurs résultats} (5.2,-5.0);
+  \draw[retour] (5.2,-6.3) -- node[above, align=center]
+    {rassemble les résultats\\ dans son espace de travail} (0,-6.3);
+\end{tikzpicture}
+\caption{Trajet d'un calcul}
+\end{figure}
+
+L'utilisateur part d'un modèle de script fourni, en R ou en Python. Chaque tâche s'exécute dans une limite de mémoire : une tâche trop gourmande est arrêtée au lieu de bloquer le nœud.
+
+Deux modes de distribution sont introduits l'un après l'autre (tableau~\ref{tab:modes}).
+
+\begin{table}[H]
+\centering
+\caption{Les deux modes de distribution}\label{tab:modes}
+\begin{tabularx}{\linewidth}{@{}L{2.4cm} Y L{3.3cm} L{2.9cm}@{}}
+\toprule
+\textbf{Mode} & \textbf{Principe} & \textbf{Usage} & \textbf{Quand} \\
+\midrule
+Distribution directe & Les tâches sont envoyées aux nœuds par SSH : depuis R (packages \texttt{parallel} et \texttt{future}) ou, pour tout autre programme, Python compris, avec GNU Parallel & Un utilisateur à la fois ; mesures de performance & Dès l'installation \\
+File d'attente & Un ordonnanceur, Slurm, reçoit les calculs de plusieurs utilisateurs et leur attribue les nœuds à tour de rôle & Plusieurs utilisateurs ; l'outil standard des centres de calcul & À partir de mi-novembre, si le calendrier le permet \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Organisation logicielle}
+
+\begin{table}[H]
+\centering
+\caption{Organisation logicielle par couche}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Couche} & \textbf{Poste maître} & \textbf{Nœuds de calcul} \\
+\midrule
+Système & Debian 13, avec un bureau léger (XFCE) lancé à la demande & Debian 13, sans interface graphique \\
+Services communs & Espace de travail partagé (NFS), heure de référence (chrony), dépôt local de logiciels, supervision & Accès à l'espace partagé, synchronisation de l'heure, relevés automatiques \\
+Calcul & Lancement et répartition des calculs ; contrôleur Slurm & R et Python ; exécution des tâches Slurm \\
+Administration & Configuration automatisée (Ansible), dépôt Git, journal de bord & Configurés depuis le maître, jamais à la main \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Principaux choix}
+\begin{tabularx}{\linewidth}{@{}L{6.2cm} Y@{}}
+\toprule
+\textbf{Choix} & \textbf{Raison} \\
+\midrule
+Debian 13, versions figées pendant les mesures & Système stable et léger, adapté à 2~Go de mémoire ; mesures comparables d'une séance à l'autre \\
+Isolement complet, logiciels apportés sur disque & Aucun lien avec le réseau de l'école ; les mêmes versions sur tous les postes \\
+Interface graphique sur le maître seulement, en version légère & Avec GNOME, 1,1~Gio sont déjà occupés au repos sur ces postes \\
+Calculs à tâches indépendantes & Peu d'échanges sur le réseau, donc un bon rendement sur ce matériel \\
+Distribution directe d'abord, Slurm ensuite & Obtenir des mesures tôt, puis passer à l'outil standard \\
+Configuration automatisée (Ansible) & Des postes configurés à l'identique et réinstallables à la demande \\
+Limite de mémoire par tâche, pas de swap sur le disque dur & Un poste qui swappe sur ce disque devient inutilisable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ubuntu Server LTS reste possible si le service informatique préfère rester sur Ubuntu, déjà installé sur les postes.
+
+% ======================================================================
+\section{Réseau et sécurité}
+
+\begin{itemize}
+  \item \textbf{Isolement complet} : le cluster n'a aucun lien permanent avec le réseau de l'école ni avec Internet. Son switch ne relie que les postes du cluster.
+  \item \textbf{Logiciels} : ils sont réunis à l'avance, sur des machines virtuelles, dans un dépôt local copié sur un disque externe puis installé sur le maître. Tous les postes s'installent à partir de ce dépôt, avec les mêmes versions.
+  \item \textbf{Exception} : si un logiciel manque, le maître seul peut être débranché du cluster et raccordé au réseau de l'école le temps de le télécharger, pendant un créneau convenu avec le service informatique.
+  \item \textbf{Adressage} : adresses fixes, sans serveur DHCP, dans une plage distincte de celles de l'école. Même branché par erreur sur une prise de l'école, le cluster ne distribuerait aucune adresse. Le switch et les câbles sont étiquetés pour éviter ce type d'erreur.
+  \item \textbf{Accès} : utilisation sur place, depuis le poste maître ; aucun accès à distance.
+  \item \textbf{Échanges de fichiers} : scripts et résultats entrent et sortent par clé USB, sur le poste maître uniquement.
+  \item \textbf{Connexions entre les postes} : SSH par clé uniquement, sans connexion par mot de passe ; comptes nominatifs ; droits d'administration réservés à l'équipe.
+  \item \textbf{Données} : uniquement des données simulées ou publiques ; aucune donnée personnelle.
+\end{itemize}
+
+% ======================================================================
+\section{Installation, restauration et exploitation}
+
+\begin{itemize}
+  \item \textbf{Aucune modification matérielle} : aucun boîtier n'est ouvert.
+  \item \textbf{Sauvegarde préalable} : avant toute installation, l'image de chaque disque est enregistrée sur un disque externe (Clonezilla). Si le service informatique dispose d'une image de référence des postes, elle peut suffire.
+  \item \textbf{Installation automatisée} : une clé USB lance une installation sans intervention, puis le maître configure chaque poste avec Ansible, à partir de son dépôt local. Plusieurs postes s'installent en parallèle.
+  \item \textbf{Réinstallation d'un nœud} : moins de 45~minutes, en suivant le guide.
+  \item \textbf{Restauration} : tout poste retrouve son état d'origine à partir de son image, à tout moment.
+  \item \textbf{Supervision} : relevés automatiques de la charge, de la mémoire, de la température et de l'état des disques ; journal de bord à chaque séance.
+  \item \textbf{Énergie} : les postes sont éteints entre deux séances, sauf pour les tests d'endurance programmés avec l'accord de l'école. La consommation électrique est mesurée.
+  \item \textbf{Traçabilité} : scripts, configurations et documentation sont versionnés dans un dépôt Git.
+\end{itemize}
+
+% ======================================================================
+\section{Protocole de mesure}
+
+\begin{itemize}
+  \item \textbf{Réseau} : débit mesuré avec iperf3 entre deux postes, puis de tous les nœuds vers le maître en même temps ; pertes et latence.
+  \item \textbf{Stabilité} : charge prolongée (stress-ng) ; relevés de température (lm-sensors), de mémoire libre et de l'état des disques (SMART) ; plantages consignés au journal.
+  \item \textbf{Performance} : une même simulation de Monte Carlo en R, exécutée sur 1, 2, 4, 6, 8 et 10~nœuds, cinq fois chacune : accélération et efficacité parallèle. Le nombre de processus par nœud (2 ou 4) est d'abord testé sur un seul poste. Second cas : la validation croisée d'un modèle d'apprentissage automatique.
+  \item \textbf{Déploiement} : durée d'installation par poste ; durée de réinstallation d'un nœud par un volontaire.
+  \item \textbf{Usage} : auprès des utilisateurs pilotes, temps de prise en main, temps de calcul gagné et difficultés rencontrées.
+\end{itemize}
+
+% ======================================================================
+\section{Construction par étapes}
+
+Calendrier prévisionnel, sous réserve de l'attribution des postes. Les séances ont lieu le mercredi, sous la supervision de Mme Abdeljaoued-Tej, à des horaires fixés selon sa disponibilité.
+
+\begin{table}[H]
+\centering
+\caption{Calendrier prévisionnel}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{Étape} & \textbf{Date} & \textbf{Contenu} \\
+\midrule
+Préparation & du 1\up{er} au 6 oct. & Maquette sur machines virtuelles : installation automatisée, configuration, dépôt local de logiciels, programmes de mesure \\
+Socle & 7 oct. & Inventaire, sauvegarde des disques, installation des 4~premiers postes, réseau dédié \\
+Extension & 14 oct. & Sauvegarde et installation des 7~postes suivants, premières mesures réseau \\
+--- & 21 et 28 oct. & Semaines de devoirs surveillés : pas de séance \\
+Mesures & 4 et 11 nov. & Réseau à 11~postes, performances, endurance, réinstallation \\
+Utilisateurs pilotes & 18 et 25 nov. & Calculs lancés par des utilisateurs extérieurs à l'équipe ; Slurm si le calendrier le permet \\
+Rapport & 2 et 9 déc. & Analyse et rédaction ; remise du rapport de recherche à la superviseure le 9~décembre \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Points à valider avec le service informatique}
+
+\begin{enumerate}
+  \item Le système : Debian 13 ou Ubuntu Server LTS.
+  \item L'existence d'une image de référence des postes, c'est-à-dire la copie du système qui sert à les réinstaller : elle dispenserait de sauvegarder chaque disque.
+\end{enumerate}
+
+\end{document}
