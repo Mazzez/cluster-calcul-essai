@@ -32,9 +32,9 @@
 % --- Liens et métadonnées (sans couleur)
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Cluster de calcul distribué à l'ESSAI -- Cahier des charges du prototype},
+  pdftitle={Cluster de Calcul Distribué à l'ESSAI -- Cahier des charges du prototype},
   pdfauthor={Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi},
-  pdfsubject={Projet de recherche mené sous la supervision de Mme~Ines Abdeljaoued-Tej}
+  pdfsubject={Projet de recherche mené sous la supervision de Dr~Ines Abdeljaoued-Tej}
 }
 
 % --- Réglages (identiques au prototype conceptuel)
@@ -61,7 +61,7 @@
 
 \title{Cluster de calcul distribué à l'ESSAI\\[0.5em]
   \Large Cahier des charges du prototype}
-\author{Projet de recherche mené sous la supervision de Mme~Ines Abdeljaoued-Tej\\[0.4em]
+\author{Projet de recherche mené sous la supervision de Dr~Ines Abdeljaoued-Tej\\[0.4em]
   Équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi}
 \date{Document de travail -- réunion du 30~septembre 2026}
 
@@ -77,25 +77,23 @@
 \begin{itemize}
 \tightlist
 \item
-  \textbf{L'objet} : construire et étudier, du 7~octobre au 9~décembre 2026, un prototype de cluster de calcul distribué sur 11~postes de TP existants.
+  \textbf{L'objet} : construire et étudier, un prototype de cluster de calcul distribué au labo 5.
 \item
-  \textbf{La demande} : 11~postes réservés au projet dans une même salle (4 dès le 7~octobre, 7 de plus dès le 14~octobre), l'autorisation d'y installer Linux, et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
-\item
-  \textbf{Le coût pour l'école} : aucun. Le switch, les câbles et le disque externe sont prêtés sur le stock de l'école et lui sont rendus en fin de projet.
+  \textbf{La demande} : Postes réservés au projet dans une même salle ; Autorisation d'y installer Linux, et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
 \item
   \textbf{Les garanties} : réseau isolé, postes restaurables à tout moment, aucune modification matérielle, travail supervisé et documenté.
 \item
   \textbf{Le résultat} : un rapport de recherche le 9~décembre, puis la restitution des postes dans leur état d'origine, sauf décision contraire de l'école.
 \end{itemize}
 
-\hypertarget{contexte-et-objet}{%
+\hypertarget{contexte}{%
 \section{Contexte et objet}\label{contexte-et-objet}}
 
 L'ESSAI est une école spécialisée en statistique et en analyse de l'information. La simulation et l'apprentissage automatique occupent une place croissante dans les TP, les projets de fin d'études et les activités des clubs. Ces calculs se font aujourd'hui sur des ordinateurs portables personnels ou sur des services en ligne gratuits.
 
-Le projet étudie une question : \textbf{des postes de TP existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour ces calculs ?} Il est mené comme un projet de recherche par une équipe de trois étudiants, sous la supervision de Mme~Ines Abdeljaoued-Tej.
+Le projet étudie une question : \textbf{Des postes existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour ces calculs ?} Pour répondre à cette question, ce projet est mené par une équipe de trois étudiants, sous la supervision de Dr~Ines Abdeljaoued-Tej.
 
-Ce cahier des charges fixe les objectifs, les exigences, les moyens demandés à l'école, l'organisation et le calendrier du prototype. La solution technique est décrite dans le document « Prototype conceptuel », remis avec celui-ci.
+Il s'agit de fixer les objectifs, les exigences, les moyens demandés à l'école, l'organisation et le calendrier du prototype. La solution technique est décrite dans le document « Prototype conceptuel », remis avec celui-ci.
 
 \hypertarget{objectifs-mesurables}{%
 \section{Objectifs mesurables}\label{objectifs-mesurables}}
@@ -142,7 +140,7 @@ Chaque axe de la recherche a un objectif chiffré. Ces seuils servent de référ
 O1 & Réseau & Débit entre deux postes (iperf3) ; paquets perdus (ping) ; débit de tous les nœuds vers le maître en même temps & ≥~900~Mbit/s ; 0~\% ; valeur mesurée & 14~oct. (4~postes) ; 4~nov. (11~postes) \\
 O2 & Stabilité & Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos & ≥~10 sur 11 ; aucun ; \textless{}~80~°C ; ≥~1,3~Gio & Du 14~oct. au 25~nov. \\
 O3 & Déploiement & Postes installés par séance ; durée de réinstallation d'un nœud par un volontaire & 4 le 7~oct., 7 le 14~oct. ; ≤~45~min & 7 et 14~oct. ; 11~nov. \\
-O4 & Performance & Efficacité parallèle d'une simulation de Monte Carlo en R, de 1 à 10~nœuds & ≥~80~\% & 4 et 11~nov. \\
+O4 & Performance & Efficacité parallèle d'une simulation de Monte Carlo, de 1 à 10~nœuds & ≥~80~\% & 4 et 11~nov. \\
 O5 & Usage & Utilisateurs extérieurs à l'équipe ayant lancé un vrai calcul & ≥~3 & 18 et 25~nov. \\
 \end{longtable}
 
@@ -156,13 +154,13 @@ L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une e
 \begin{itemize}
 \tightlist
 \item
-  la construction d'un cluster de 11~postes existants (1 maître et 10~nœuds de calcul), reliés par un réseau dédié ;
+  la construction d'un cluster (1 maître et des nœuds de calcul), reliés par un réseau dédié ;
 \item
   l'installation et la configuration des logiciels, tous libres et gratuits ;
 \item
   les mesures prévues au § 2, dont l'accueil de quelques utilisateurs pilotes ;
 \item
-  la documentation, le rapport de recherche et la restauration des postes.
+  la documentation, le rapport de recherche, la restauration des postes et le cahier de charge.
 \end{itemize}
 
 \smallskip\noindent \textbf{Exclus}
@@ -171,10 +169,6 @@ L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une e
 \tightlist
 \item
   toute modification matérielle des postes ;
-\item
-  tout raccordement permanent au réseau de l'école ou à Internet ;
-\item
-  tout accès à distance ;
 \item
   le traitement de données personnelles ;
 \item
@@ -215,10 +209,9 @@ Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le proto
 EF-01 & Lancer, depuis le poste maître, un calcul R ou Python réparti sur un nombre de nœuds choisi, de 1 à 10 \\
 EF-02 & Offrir un espace de travail partagé, accessible depuis tous les nœuds \\
 EF-03 & Limiter la mémoire de chaque tâche : une tâche trop gourmande est arrêtée sans bloquer le nœud \\
-EF-04 & Attribuer un compte nominatif à chaque utilisateur \\
-EF-05 & Fournir des modèles de scripts R et Python et un guide d'utilisation court \\
-EF-06 & Relever automatiquement la charge, la mémoire, la température et l'état des disques de chaque poste \\
-EF-07 & Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnanceur Slurm (souhaitable) \\
+EF-04 & Fournir des modèles de scripts R et Python et un guide d'utilisation court \\
+EF-05 & Relever automatiquement la charge, la mémoire, la température et l'état des disques de chaque poste \\
+EF-06 & Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnanceur Slurm (souhaitable) \\
 \end{longtable}
 
 \hypertarget{exigences-techniques-et-de-suxe9curituxe9}{%
@@ -258,7 +251,7 @@ ET-08 & Image de chaque disque enregistrée et vérifiée avant toute installati
 \end{longtable}
 
 \hypertarget{moyens-demanduxe9s-et-couxfbt-pour-luxe9cole}{%
-\section{Moyens demandés et coût pour l'école}\label{moyens-demanduxe9s-et-couxfbt-pour-luxe9cole}}
+\section{Moyens demandés}\label{moyens-demanduxe9s-et-couxfbt-pour-luxe9cole}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2700}}
@@ -292,19 +285,15 @@ ET-08 & Image de chaque disque enregistrée et vérifiée avant toute installati
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Postes de TP, de préférence tous du modèle HP 280 G1 MT, avec écran et clavier & 4 (1 maître et 3~nœuds) & 7~oct. & Réservés au projet, dans une même salle, de préférence peu utilisée pour les TP \\
-Postes supplémentaires, du même modèle & 7~nœuds & 14~oct. & Dans la même salle que les 4 premiers \\
-Autorisation d'effacer les disques et d'installer Linux & 11~postes & 7~oct. & Après sauvegarde d'une image de chaque disque \\
+Postes de TP, de préférence tous du modèle HP 280 G1 MT, avec un écran et un clavier & (1 maître et des nœuds) & 7~oct. & Réservés au projet, dans une même salle, de préférence peu utilisée pour les TP \\
 Switch Gigabit 16~ports & 1 & 7~oct. & Prêt sur le stock de l'école \\
 Câbles réseau RJ45, catégorie 5e ou 6, de 2 à 3~m & 12 & 7~oct. & Prêt sur le stock de l'école \\
 Disque dur externe USB & 1, si nécessaire & 7~oct. & Prêt sur le stock de l'école (500~Go au moins), pour les images de sauvegarde ; inutile si le service informatique dispose d'une image de référence des postes \\
-Accès à la salle & Le mercredi & 7~oct. & Jusqu'au 9~déc., à des horaires fixés selon la disponibilité de la superviseure ; postes réservés aussi pendant les semaines de devoirs surveillés \\
-Wattmètre à prise & 1 & 4~nov. & Facultatif, en prêt : sans wattmètre, la consommation électrique est estimée \\
 \end{longtable}
 
 \smallskip\noindent \textbf{Moyens apportés par l'équipe} : les clés USB (installation et dépôt local de logiciels), les ordinateurs portables utilisés pour la préparation, et tous les logiciels, libres et gratuits (Debian, R, Python, Slurm, Ansible, Clonezilla).
 
-\smallskip\noindent \textbf{Coût pour l'école} : aucun. Le switch, les câbles et le disque externe sont prêtés sur le stock de l'école et rendus en fin de projet. Les postes ne sont allumés que pendant les séances, sauf tests d'endurance convenus avec l'administration : leur consommation électrique reste comparable à celle d'un TP.
+\smallskip\noindent \textbf{Coût pour l'école} : Le switch, les câbles et le disque externe sont prêtés sur le stock de l'école et rendus en fin de projet. Les postes ne sont allumés que pendant les séances, sauf tests d'endurance convenus avec l'administration : leur consommation électrique reste comparable à celle d'un TP.
 
 \hypertarget{organisation-et-responsabilituxe9s}{%
 \section{Organisation et responsabilités}\label{organisation-et-responsabilituxe9s}}
@@ -331,109 +320,30 @@ Wattmètre à prise & 1 & 4~nov. & Facultatif, en prêt : sans wattmètre, la co
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mme~Ines Abdeljaoued-Tej, superviseure & Encadrement scientifique ; supervision des séances ; validation de chaque étape \\
-L'équipe : Mazzez Mohamed Amine (interlocuteur), Bacem Ben Hamad, Sarra Ayadi & Préparation, installation et administration du prototype ; mesures ; documentation ; restauration des postes \\
-L'administration & Attribution des postes, de la salle et des moyens ; accord pour les tests d'endurance \\
-Le service informatique & Validations techniques ponctuelles (§~10) ; aucune intervention régulière n'est demandée \\
+Dr~Ines Abdeljaoued-Tej, superviseure & Encadrement scientifique ; supervision des séances ; validation de chaque étape \\
+L'équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi & Préparation, installation et administration du prototype ; mesures ; documentation ; restauration des postes \\
+Mme Mariem Ghazouani & Attribution des postes, de la salle et des moyens ; accord pour les tests d'endurance \\
 \end{longtable}
 
-Les séances ont lieu le mercredi, sous la supervision de Mme~Abdeljaoued-Tej, à des horaires fixés selon sa disponibilité. Il n'y a pas de séance les 21 et 28~octobre, semaines de devoirs surveillés : le projet compte 8 séances.
+Les séances ont lieu le mercredi matin, sous la supervision de Dr~Abdeljaoued-Tej.
 
 \hypertarget{calendrier-et-livrables}{%
-\section{Calendrier et livrables}\label{calendrier-et-livrables}}
+\section{Les livrables}\label{calendrier-et-livrables}}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1700}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5700}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2600}}@{}}
-\caption{Calendrier et jalons}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Date}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Étape}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Jalon}
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Date}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Étape}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Jalon}
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-30~sept. & Présentation du projet ; décisions sur les moyens & Moyens attribués \\
-Du 1\textsuperscript{er} au 6~oct. & Préparation sur machines virtuelles : installation automatisée, dépôt local de logiciels, programmes de mesure & Installation testée \\
-7~oct. & Inventaire, sauvegarde et installation des 4 premiers postes ; réseau dédié & 4~postes en service \\
-14~oct. & Sauvegarde et installation des 7~postes suivants ; premières mesures réseau & 11~postes en service \\
-21 et 28~oct. & Semaines de devoirs surveillés : pas de séance ; les postes restent réservés & --- \\
-4 et 11~nov. & Mesures : réseau à 11~postes, performances, endurance, réinstallation & Point d'étape \\
-18 et 25~nov. & Utilisateurs pilotes ; Slurm si le calendrier le permet & Fin du travail technique \\
-2~déc. & Analyse des mesures et rédaction ; séance de marge & --- \\
-9~déc. & Remise du rapport de recherche à la superviseure & Rapport remis \\
-Après le 9~déc. & Restauration des postes et retour du matériel prêté, à une date convenue avec l'administration, sauf décision contraire de l'école & Postes restitués \\
-\end{longtable}
-
-\smallskip\noindent \textbf{Livrables}
+\smallskip\noindent \textbf{Les livrables sont les suivants :}
 
 \begin{itemize}
 \tightlist
 \item
-  le prototype en service jusqu'au 9~décembre ;
+  le prototype en service;
 \item
   la documentation : guide d'installation, guide d'utilisation et configurations versionnées ;
 \item
   le journal de bord de chaque séance ;
 \item
-  un point d'étape d'une page après la séance du 11~novembre, adressé à la superviseure, à l'administration et au service informatique ;
+  un point d'étape d'une page, adressé à la superviseure, à l'administration et au service informatique ;
 \item
-  le rapport de recherche, remis à la superviseure le 9~décembre, dont une synthèse est communiquée à l'administration et au service informatique.
-\end{itemize}
-
-\hypertarget{engagements-de-luxe9quipe-et-ruxe8gles-dusage}{%
-\section{Engagements de l'équipe et règles d'usage}\label{engagements-de-luxe9quipe-et-ruxe8gles-dusage}}
-
-\smallskip\noindent \textbf{Engagements de l'équipe}
-
-\begin{itemize}
-\tightlist
-\item
-  Un inventaire des postes est établi à leur remise et à leur restitution : numéro de série, état général, état des disques.
-\item
-  Aucune modification matérielle : aucun boîtier n'est ouvert.
-\item
-  Les postes réservés, le switch et les câbles sont étiquetés ; les câbles portent la mention « Réseau isolé --- ne pas raccorder au réseau de l'école ».
-\item
-  Toute panne est signalée au service informatique ; l'équipe n'entreprend aucune réparation.
-\item
-  Les images de sauvegarde restent à l'école, sur le disque externe, remis au service informatique en fin de projet ; leur contenu n'est ni consulté ni copié.
-\item
-  Les postes sont éteints en dehors des séances, sauf tests d'endurance convenus avec l'administration.
-\item
-  La configuration est documentée et versionnée ; un journal de bord est tenu à chaque séance.
-\end{itemize}
-
-\smallskip\noindent \textbf{Règles d'usage du prototype}
-
-\begin{itemize}
-\tightlist
-\item
-  Utilisation sur place, pendant les séances supervisées uniquement.
-\item
-  Un compte nominatif par utilisateur ; les droits d'administration restent à l'équipe.
-\item
-  Données simulées ou publiques uniquement ; aucune donnée personnelle.
-\item
-  Aucun logiciel installé par les utilisateurs : les ajouts passent par l'équipe.
-\item
-  Usage réservé aux calculs du projet.
+  le rapport de recherche dont une synthèse et un cahier des charges sont communiquées au conseil scientifique de l'ESSAI.
 \end{itemize}
 
 \hypertarget{risques-et-mesures-de-pruxe9vention}{%
@@ -475,8 +385,6 @@ Retard sur le calendrier & Travail technique terminé le 25~novembre ; séance d
 \hypertarget{duxe9cisions-attendues}{%
 \section{Décisions attendues}\label{duxe9cisions-attendues}}
 
-Pour démarrer le 7~octobre, le projet a besoin des décisions suivantes. Celles prévues pour le 30~septembre peuvent être prises dès la réunion.
-
 \hypertarget{aupruxe8s-de-ladministration}{%
 \subsection*{Auprès de l'administration}\label{aupruxe8s-de-ladministration}}
 \addcontentsline{toc}{subsection}{Auprès de l'administration}
@@ -508,11 +416,10 @@ Pour démarrer le 7~octobre, le projet a besoin des décisions suivantes. Celles
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1 & Attribution de 4~postes (1 maître et 3~nœuds), puis de 7~postes supplémentaires, dans une même salle & 7~oct. ; 14~oct. \\
-2 & Choix de la salle et accès le mercredi, du 7~octobre au 9~décembre & 7~oct. \\
-3 & Autorisation d'effacer les disques des postes attribués et d'y installer Linux après sauvegarde, avec l'avis du service informatique & 7~oct. \\
-4 & Prêt du switch, des câbles et, si nécessaire, du disque externe, sur le stock de l'école & 7~oct. \\
-5 & Accord pour laisser les postes allumés une nuit, lors d'un test d'endurance (facultatif) & 11~nov. \\
+1 & Attribution des postes (1 maître et des nœuds) & 7~oct. ; 14~oct. \\
+2 & Autorisation d'effacer les disques des postes attribués et d'y installer Linux après sauvegarde, avec l'avis du service informatique & 7~oct. \\
+3 & Prêt du switch, des câbles et, si nécessaire, du disque externe, sur le stock de l'école & 7~oct. \\
+4 & Accord pour laisser les postes allumés une nuit, lors d'un test d'endurance (facultatif) & 11~nov. \\
 \end{longtable}
 
 \hypertarget{aupruxe8s-du-service-informatique}{%
@@ -546,9 +453,8 @@ Pour démarrer le 7~octobre, le projet a besoin des décisions suivantes. Celles
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-6 & Système : Debian 13 ou Ubuntu Server LTS & 30~sept. \\
-7 & Un contact au service informatique pour la durée du projet & 30~sept. \\
-8 & Image de référence des postes (copie du système servant à les réinstaller), si elle existe & 7~oct. \\
+5 & Système : Debian 13 ou Ubuntu Server LTS & 30~sept. \\
+6 & Un contact au service informatique pour la durée du projet & 30~sept. \\
 \end{longtable}
 
 \end{document}
