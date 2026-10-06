@@ -2,14 +2,14 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Version révisée après l'accord du 30 septembre 2026
+> Version révisée le 6 octobre 2026, après l'attribution de quatre postes de deux modèles
 
 ---
 
 ## En bref
 
 - **L'objet** : construire et étudier un prototype de cluster de calcul distribué au labo 5.
-- **L'accord** : obtenu de l'école le 30 septembre, il porte sur des postes du labo 5 réservés au projet, l'installation de Linux et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
+- **L'accord** : obtenu de l'école le 30 septembre, il porte sur quatre postes de TP réservés au projet, l'installation de Linux et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
 - **Les garanties** : réseau isolé, postes restaurables à tout moment, aucune modification matérielle, travail supervisé et documenté.
 - **Le résultat** : le 9 décembre, un rapport de recherche et le cahier des charges d'un cluster de calcul distribué plus puissant ; puis la restitution des postes dans leur état d'origine, sauf décision contraire de l'école.
 
@@ -29,18 +29,22 @@ Il s'agit de fixer les objectifs, les exigences, les moyens mis à disposition p
 
 Chaque axe de la recherche a un objectif chiffré. Ces seuils servent de référence : un seuil non atteint est aussi un résultat, mesuré et expliqué dans le rapport.
 
-Dans ce document, $N$ désigne le nombre de nœuds de calcul. Il sera connu à l'inventaire du 7 octobre (au moins 4) ; avec le maître, le cluster compte $N+1$ postes.
+Le cluster compte quatre postes de deux modèles : un HP 280 G1 MT comme maître et trois nœuds de calcul, les deux Dell OptiPlex 3020 et l'autre HP (§ 5).
 
 %% Tableau : Objectifs mesurables | 8 16 46 30 %%
 
 | Réf. | Axe | Indicateur | Cible |
 |---|---|---|---|
 | O1 | Réseau | Débit entre deux postes (iperf3) ; paquets perdus (ping) ; débit de tous les nœuds vers le maître en même temps | ≥ 900 Mbit/s ; 0 % ; valeur mesurée |
-| O2 | Stabilité | Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos | ≥ $N$ sur $N+1$ ; aucun ; < 80 °C ; ≥ 1,3 Gio |
+| O2 | Stabilité | Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos | ≥ 3 sur 4 ; aucun ; < 80 °C ; ≥ 3 Gio par Dell et ≥ 1,3 Gio par HP |
 | O3 | Déploiement | Postes installés ; durée de réinstallation d'un nœud par un volontaire | Tous, au plus tard le 14 oct. ; ≤ 45 min |
-| O4 | Performance | Efficacité parallèle d'une simulation de Monte Carlo, de 1 à $N$ nœuds | ≥ 80 % |
+| O4 | Performance | Efficacité parallèle d'une simulation de Monte Carlo, de 1 à 3 nœuds ; durée de cette simulation sur chaque modèle de poste | ≥ 80 % ; valeur mesurée |
 
-L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une efficacité de 80 % sur $N$ nœuds signifie que le calcul s'exécute au moins $0{,}8\,N$ fois plus vite que sur un seul nœud, par exemple 8 fois plus vite sur 10 nœuds.
+Les nœuds de calcul n'ont pas tous la même puissance. L'efficacité parallèle compare donc la vitesse du cluster à la somme des vitesses de ses nœuds, chacun mesuré seul sur la même simulation :
+
+$$E = \frac{1/T_{\text{cluster}}}{\sum_i 1/T_i}$$
+
+où $T_i$ est la durée de la simulation sur le nœud $i$ seul et $T_{\text{cluster}}$ sa durée sur les nœuds réunis, la somme portant sur les nœuds utilisés. Par exemple, si un Dell seul met 16 minutes et le HP seul 24 minutes, les trois nœuds réunis mettraient 6 minutes dans le cas idéal ; une efficacité de 80 % correspond à 7 min 30 s au plus. Avec des nœuds identiques, $E$ est simplement le gain de vitesse divisé par le nombre de nœuds.
 
 ---
 
@@ -48,9 +52,9 @@ L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une e
 
 **Inclus**
 
-- la construction d'un cluster de $N+1$ postes (1 maître et $N$ nœuds de calcul), reliés par un réseau dédié ;
+- la construction d'un cluster de 4 postes (1 maître et 3 nœuds de calcul), reliés par un réseau dédié ;
 - l'installation et la configuration des logiciels, tous libres et gratuits ;
-- les mesures prévues au § 2, dont l'accueil de quelques utilisateurs pilotes ;
+- les mesures prévues au § 2, dont la comparaison des deux modèles de postes et l'accueil de quelques utilisateurs pilotes ;
 - la documentation, le rapport de recherche, la restauration des postes et le cahier des charges d'un cluster de calcul distribué plus puissant.
 
 **Exclus**
@@ -71,9 +75,9 @@ Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le proto
 
 | Réf. | Exigence |
 |---|---|
-| EF-01 | Lancer, depuis le poste maître, un calcul R ou Python réparti sur un nombre de nœuds choisi, de 1 à $N$ |
+| EF-01 | Lancer, depuis le poste maître, un calcul R ou Python réparti sur un nombre de nœuds choisi, de 1 à 3, en tenant compte de la puissance de chaque nœud |
 | EF-02 | Offrir un espace de travail partagé, accessible depuis tous les nœuds |
-| EF-03 | Limiter la mémoire de chaque tâche : une tâche trop gourmande est arrêtée sans bloquer le nœud |
+| EF-03 | Limiter la mémoire de chaque tâche, selon le modèle du nœud : une tâche trop gourmande est arrêtée sans bloquer le nœud |
 | EF-04 | Fournir des modèles de scripts R et Python et un guide d'utilisation court |
 | EF-05 | Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnanceur Slurm (souhaitable) |
 
@@ -90,7 +94,7 @@ Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le proto
 | ET-05 | Connexions entre postes par SSH avec clé uniquement ; droits d'administration réservés à l'équipe |
 | ET-06 | Aucun accès à distance ; aucun service accessible depuis l'extérieur du cluster |
 | ET-07 | Installation automatisée ; réinstallation d'un nœud en moins de 45 minutes |
-| ET-08 | Image de chaque disque enregistrée et vérifiée avant toute installation ; restauration possible à tout moment |
+| ET-08 | Image de chaque disque enregistrée et vérifiée avant toute installation, avec le mode de démarrage d'origine du poste ; restauration possible à tout moment |
 
 ---
 
@@ -100,9 +104,9 @@ Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le proto
 
 | Moyen | Quantité | Dès le | Précisions |
 |---|---|---|---|
-| Postes de TP du labo 5, avec un écran et un clavier | $N+1$ (1 maître et $N$ nœuds) | 7 oct. | Réservés au projet ; nombre, modèle et mémoire relevés à l'inventaire du 7 octobre |
+| Postes de TP, avec un écran et un clavier | 4 (1 maître et 3 nœuds) | 7 oct. | Réservés au projet et installés au labo 5 : 2 Dell OptiPlex 3020 (Core i5-4570, 4 Go) et 2 HP 280 G1 MT (Core i3-4160, 2 Go) |
 | Switch Gigabit 16 ports | 1 | 7 oct. | Prêt sur le stock de l'école |
-| Câbles réseau RJ45, catégorie 5e ou 6, de 2 à 3 m | $N+2$ | 7 oct. | Prêt sur le stock de l'école ; un par poste, plus un de réserve |
+| Câbles réseau RJ45, catégorie 5e ou 6, de 2 à 3 m | 5 | 7 oct. | Prêt sur le stock de l'école ; un par poste, plus un de réserve |
 | Disque dur externe USB | 1, si nécessaire | 7 oct. | Prêt sur le stock de l'école (500 Go au moins), pour les images de sauvegarde ; inutile si le service informatique dispose d'une image de référence des postes |
 
 **Moyens apportés par l'équipe** : les clés USB (installation et dépôt local de logiciels), les ordinateurs portables utilisés pour la préparation, et tous les logiciels, libres et gratuits (Debian, R, Python, Slurm, Ansible, Clonezilla).
@@ -145,12 +149,15 @@ Les séances ont lieu le mercredi matin au labo 5, sous la supervision de Dr Abd
 | Risque | Mesure de prévention |
 |---|---|
 | Retard dans l'attribution des postes | Préparation complète sur machines virtuelles ; calendrier décalé d'autant, sans changer les étapes |
-| Postes de modèles ou de mémoire différents | Inventaire le 7 octobre ; mesures comparatives sur des postes identiques |
+| Postes de deux modèles, de puissance et de mémoire différentes | Tâches réparties selon la puissance de chaque nœud ; efficacité rapportée à la capacité des nœuds (§ 2) ; comparaison des deux modèles exploitée pour le cahier des charges d'un cluster plus puissant |
+| Liaison réseau limitée à 100 Mbit/s, constatée sur un HP | Câbles de catégorie 5e ou 6 et switch Gigabit ; vitesse de liaison contrôlée sur chaque poste ; maître choisi parmi les HP reliés à 1 Gbit/s |
 | Panne d'un poste ancien (disque, alimentation) | État des disques contrôlé à la remise ; le prototype fonctionne avec un nœud de moins ; panne signalée au service informatique |
 | Perte de données présentes sur les postes | Image de chaque disque enregistrée et vérifiée avant tout effacement |
 | Retard sur le calendrier | Travail technique terminé le 25 novembre ; séance de marge le 2 décembre |
 
 ---
+
+%% place 26 %%
 
 ## 9. État des décisions
 
@@ -160,7 +167,7 @@ Le projet a reçu l'accord de l'école le 30 septembre 2026. Le tableau fait le 
 
 | N° | Décision | État |
 |---|---|---|
-| 1 | Attribution des postes du labo 5 ($N+1$ postes), réservés au projet | Accordée ; postes remis le 7 oct. |
+| 1 | Attribution de postes de TP réservés au projet | Accordée : quatre postes, 2 Dell et 2 HP, remis le 7 oct. |
 | 2 | Autorisation d'effacer les disques des postes attribués et d'y installer Linux, après sauvegarde | Accordée |
 | 3 | Prêt du switch, des câbles et, si nécessaire, du disque externe, sur le stock de l'école | Accordé |
 | 4 | Postes allumés une nuit lors d'un test d'endurance (facultatif) | À demander avant le 11 nov. |
@@ -173,4 +180,4 @@ Le projet a reçu l'accord de l'école le 30 septembre 2026. Le tableau fait le 
 
 Ce prototype permettra d'établir, mesures à l'appui, si des postes existants, reliés par un réseau dédié, peuvent former un cluster de calcul stable et utile. Il sera mené au labo 5 du 7 octobre au 9 décembre 2026, sans dépense pour l'école, sur un réseau isolé et avec des postes restaurables à tout moment.
 
-Ses résultats serviront de base au cahier des charges d'un cluster de calcul distribué plus puissant : les besoins en mémoire, en réseau et en puissance de calcul y seront précisés à partir de mesures faites à l'école, sur les calculs qui y sont pratiqués. Ce cahier des charges sera communiqué au conseil scientifique de l'ESSAI avec une synthèse du rapport de recherche.
+Ses résultats serviront de base au cahier des charges d'un cluster de calcul distribué plus puissant : les besoins en mémoire, en réseau et en puissance de calcul y seront précisés à partir de mesures faites à l'école, sur les calculs qui y sont pratiqués ; la comparaison des deux modèles de postes du prototype éclairera le choix du matériel. Ce cahier des charges sera communiqué au conseil scientifique de l'ESSAI avec une synthèse du rapport de recherche.

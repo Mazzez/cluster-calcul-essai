@@ -1,5 +1,6 @@
 % Cluster de calcul distribué à l'ESSAI -- Prototype conceptuel
-% Version 2 (6 octobre 2026) : révisée après l'accord du 30 septembre 2026.
+% Version 3 (6 octobre 2026) : quatre postes de deux modèles, 2 Dell OptiPlex 3020 et 2 HP 280 G1 MT.
+% Généré par pandoc à partir du fichier Markdown (source unique).
 % Compilation : pdflatex (deux passes) ou latexmk -pdf
 \documentclass[11pt,a4paper]{article}
 
@@ -7,25 +8,38 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
-\frenchsetup{StandardLists=true, SmallCapsFigTabCaptions=false}
+\frenchsetup{StandardLists=true, SmallCapsFigTabCaptions=false, og=«, fg=»}
 \addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{amsmath}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 
 % --- Mise en page
 \usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
+\usepackage{needspace}
+% Saut de page seulement si la place restante est insuffisante, sans point de coupure
+% favorable ajouté (contrairement à \needspace, qui gêne longtable).
+\makeatletter
+\newcommand{\gardeplace}[1]{\par\begingroup\dimen@=\pagegoal\advance\dimen@-\pagetotal
+  \ifdim\dimen@<#1\relax\vfil\penalty-\@M\fi\endgroup}
+\makeatother
 
 % --- Tableaux, listes, figures
 \usepackage{array}
-\usepackage{tabularx}
+\usepackage{calc}
+\usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage{caption}
-\usepackage{longtable}
-\usepackage{needspace}
 \usepackage{tikz}
 \usetikzlibrary{babel,positioning,arrows.meta,fit,backgrounds}
 
@@ -34,18 +48,17 @@
 \hypersetup{
   pdftitle={Cluster de calcul distribué à l'ESSAI -- Prototype conceptuel},
   pdfauthor={Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi},
-  pdfsubject={Projet de recherche mené sous la supervision de Dr Ines Abdeljaoued-Tej}
+  pdfsubject={Projet de recherche mené sous la supervision de Dr~Ines Abdeljaoued-Tej}
 }
 
-% --- Réglages
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% --- Réglages (communs aux deux documents)
 \renewcommand{\arraystretch}{1.18}
 \setlist{itemsep=2pt, topsep=4pt, parsep=0pt}
+\providecommand{\tightlist}{}
 \captionsetup{font=small, labelfont=bf, skip=6pt}
 \captionsetup[table]{position=top}
-\setlength{\LTpre}{8pt}
-\setlength{\LTpost}{10pt}
+\setlength{\LTpre}{10pt}
+\setlength{\LTpost}{12pt}
 \setlength{\LTcapwidth}{\linewidth}
 
 \pagestyle{fancy}
@@ -62,75 +75,87 @@
 
 \title{Cluster de calcul distribué à l'ESSAI\\[0.5em]
   \Large Prototype conceptuel}
-\author{Projet de recherche mené sous la supervision de Dr Ines Abdeljaoued-Tej\\[0.4em]
+\author{Projet de recherche mené sous la supervision de Dr~Ines Abdeljaoued-Tej\\[0.4em]
   Équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi}
-\date{Version révisée après l'accord du 30~septembre 2026}
+\date{Version révisée le 6~octobre 2026, après l'attribution de quatre postes de deux modèles}
 
 \begin{document}
 
 \maketitle
 \thispagestyle{plain}
 
-% ======================================================================
-\section*{En bref}
+\hypertarget{en-bref}{%
+\section*{En bref}\label{en-bref}}
+\addcontentsline{toc}{section}{En bref}
 
 \begin{itemize}
-  \item \textbf{Le principe} : relier des postes par un réseau dédié, pour qu'ils exécutent ensemble des calculs statistiques et d'apprentissage automatique.
-  \item \textbf{Le fonctionnement} : un poste \og maître\fg{} reçoit les calculs et les répartit entre les autres postes, les \og nœuds de calcul\fg{}, puis il rassemble les résultats.
-  \item \textbf{La taille} : 1~maître et $N$~nœuds de calcul, installés au labo~5 à partir du 7~octobre ; $N$ sera connu à l'inventaire de ce jour (au moins~4).
-  \item \textbf{L'isolement} : le cluster a son propre réseau et chaque poste peut retrouver son état d'origine à tout moment.
-  \item \textbf{Les logiciels} : tous libres et gratuits.
-  \item \textbf{La recherche} : mesurer la stabilité des postes, les performances du réseau, le gain de temps de calcul et la facilité d'utilisation, puis en tirer le cahier des charges d'un cluster de calcul distribué plus puissant.
+\tightlist
+\item
+  \textbf{Le principe} : relier des postes par un réseau dédié, pour qu'ils exécutent ensemble des calculs statistiques et d'apprentissage automatique.
+\item
+  \textbf{Le fonctionnement} : un poste « maître » reçoit les calculs et les répartit entre les autres postes, les « nœuds de calcul », puis il rassemble les résultats.
+\item
+  \textbf{La taille} : 4~postes installés au labo 5 à partir du 7~octobre, de deux modèles : 2~Dell OptiPlex 3020 et 2~HP 280 G1 MT. Un HP sert de maître ; les trois autres postes sont les nœuds de calcul.
+\item
+  \textbf{L'isolement} : le cluster a son propre réseau et chaque poste peut retrouver son état d'origine à tout moment.
+\item
+  \textbf{Les logiciels} : tous libres et gratuits.
+\item
+  \textbf{La recherche} : mesurer la stabilité des postes, les performances du réseau, le gain de temps de calcul et la facilité d'utilisation, comparer les deux modèles de postes, puis en tirer le cahier des charges d'un cluster de calcul distribué plus puissant.
 \end{itemize}
 
-% ======================================================================
-\section{Question de recherche}
+\hypertarget{question-de-recherche}{%
+\section{Question de recherche}\label{question-de-recherche}}
 
-\begin{quote}\itshape
-Des postes de TP existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour les calculs pratiqués à l'ESSAI ?
+\begin{quote}
+\emph{Des postes de TP existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour les calculs pratiqués à l'ESSAI ?}
 \end{quote}
 
-Le prototype a pour but de répondre à cette question par des mesures faites sur place, au labo~5, selon les objectifs chiffrés du cahier des charges du prototype. Ses résultats serviront ensuite à établir le cahier des charges d'un cluster de calcul distribué plus puissant : le nombre de nœuds, la mémoire de chaque nœud, le réseau et les logiciels y seront fixés à partir de ces mesures, et non d'estimations.
+Le prototype a pour but de répondre à cette question par des mesures faites sur place, au labo 5, selon les objectifs chiffrés du cahier des charges du prototype. Ses résultats serviront ensuite à établir le cahier des charges d'un cluster de calcul distribué plus puissant : le nombre de nœuds, la mémoire de chaque nœud, le réseau et les logiciels y seront fixés à partir de ces mesures, et non d'estimations. Le prototype réunit deux modèles de postes : leur comparaison sur les mêmes calculs mesure directement l'effet du nombre de cœurs et de la mémoire.
 
-% ======================================================================
-\section{Les calculs visés}
+\hypertarget{les-calculs-visuxe9s}{%
+\section{Les calculs visés}\label{les-calculs-visuxe9s}}
 
 Le prototype vise les calculs \textbf{faits de tâches indépendantes} : chaque nœud traite sa part sans échanger avec les autres pendant le calcul. C'est le cas de nombreux calculs pratiqués à l'école :
+
 \begin{itemize}
-  \item les simulations de Monte Carlo et les études de simulation ;
-  \item le bootstrap et les autres méthodes de rééchantillonnage ;
-  \item la validation croisée et la recherche d'hyperparamètres en apprentissage automatique.
+\tightlist
+\item
+  les simulations de Monte Carlo et les études de simulation ;
+\item
+  le bootstrap et les autres méthodes de rééchantillonnage ;
+\item
+  la validation croisée et la recherche d'hyperparamètres en apprentissage automatique.
 \end{itemize}
-Ces calculs sollicitent peu le réseau, ce qui permet un bon rendement sur des postes modestes.
 
-\medskip
-\noindent\textbf{Hors du périmètre du prototype} : l'apprentissage profond, faute de carte graphique adaptée ; les calculs qui échangent sans cesse des données entre machines ; les données trop volumineuses pour la mémoire d'un seul nœud.
+Ces calculs sollicitent peu le réseau, ce qui permet un bon rendement sur des postes modestes. Ils se découpent aussi en un grand nombre de petites tâches, que l'on peut répartir entre des nœuds de puissances différentes (§~4).
 
-% ======================================================================
-\section{Architecture}
+\smallskip\noindent \textbf{Hors du périmètre du prototype} : l'apprentissage profond, faute de carte graphique adaptée ; les calculs qui échangent sans cesse des données entre machines ; les données trop volumineuses pour la mémoire d'un seul nœud.
+
+\hypertarget{architecture}{%
+\section{Architecture}\label{architecture}}
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
   font=\small,
   boite/.style={draw, thick, align=center, inner sep=5pt},
-  noeud/.style={draw, thick, align=center, minimum width=2.8cm, minimum height=0.8cm},
+  noeud/.style={draw, thick, align=center, minimum width=3.4cm, minimum height=0.8cm},
   lien/.style={thick}
 ]
   \node[boite, text width=4cm] (maitre)
-    {\textbf{Poste maître}\\[3pt] répartition des calculs\\ espace partagé\\ dépôt de logiciels\\ supervision};
+    {\textbf{Poste maître}\\ HP 280 G1 MT\\[3pt] répartition des calculs\\ espace partagé\\ dépôt de logiciels\\ supervision};
   \node[boite, right=1.2cm of maitre, text width=2.9cm] (switch)
     {\textbf{Switch Gigabit}\\ 16 ports};
-  \node[noeud, right=1.6cm of switch, yshift=1.35cm] (n1) {\textbf{Nœud 1}};
-  \node[noeud, below=0.3cm of n1] (n2) {\textbf{Nœud 2}};
-  \node[below=0.05cm of n2] (pts) {$\vdots$};
-  \node[noeud, below=0.05cm of pts] (nN) {\textbf{Nœud $N$}};
+  \node[noeud, right=1.6cm of switch] (n2) {\textbf{Nœud 2}\\ Dell OptiPlex 3020};
+  \node[noeud, above=0.35cm of n2] (n1) {\textbf{Nœud 1}\\ Dell OptiPlex 3020};
+  \node[noeud, below=0.35cm of n2] (n3) {\textbf{Nœud 3}\\ HP 280 G1 MT};
   \draw[lien] (maitre) -- (switch);
   \draw[lien] (switch.east) -- ++(0.8,0) coordinate (bus);
-  \draw[lien] (bus |- n1.west) -- (bus |- nN.west);
-  \foreach \n in {n1,n2,nN} \draw[lien] (bus |- \n.west) -- (\n.west);
+  \draw[lien] (bus |- n1.west) -- (bus |- n3.west);
+  \foreach \n in {n1,n2,n3} \draw[lien] (bus |- \n.west) -- (\n.west);
   \begin{scope}[on background layer]
-    \node[draw, thick, inner sep=9pt, fit=(maitre)(switch)(n1)(nN),
+    \node[draw, thick, inner sep=9pt, fit=(maitre)(switch)(n1)(n3),
       label={[anchor=south west, inner sep=3pt, font=\small\bfseries]north west:Réseau dédié du cluster}] (cluster) {};
   \end{scope}
   \node[boite, dashed, above=1.3cm of cluster.north, text width=6.2cm] (ecole)
@@ -139,43 +164,93 @@ Ces calculs sollicitent peu le réseau, ce qui permet un bon rendement sur des p
 \caption{Architecture du prototype}
 \end{figure}
 
-\begin{table}[H]
-\centering
-\caption{Rôle des éléments du cluster}
-\begin{tabularx}{\linewidth}{@{}l l Y@{}}
-\toprule
-\textbf{Élément} & \textbf{Nombre} & \textbf{Rôle} \\
-\midrule
-Poste maître & 1 & Point d'entrée des utilisateurs : il répartit les calculs et rassemble les résultats. Il héberge l'espace de travail partagé, le dépôt local de logiciels, l'heure de référence et la supervision. Il ne calcule pas. \\
-Nœuds de calcul & $N$ & Ils exécutent les calculs, sans interface graphique, pour réserver toute leur mémoire au calcul. \\
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6700}}@{}}
+\caption{Rôle des éléments du cluster}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Élément}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nombre}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Rôle}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Élément}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nombre}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Rôle}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Poste maître & 1 & L'un des deux HP 280 G1 MT. Point d'entrée des utilisateurs : il répartit les calculs et rassemble les résultats. Il héberge l'espace de travail partagé, le dépôt local de logiciels, l'heure de référence et la supervision. Il ne calcule pas. \\
+Nœuds de calcul & 3 & Les deux Dell OptiPlex 3020 et l'autre HP 280 G1 MT. Ils exécutent les calculs, sans interface graphique, pour réserver toute leur mémoire au calcul. \\
 Switch Gigabit 16~ports & 1 & Il relie les postes du cluster entre eux, à l'écart du réseau de l'école. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
 
-\subsection*{Les postes}
+\gardeplace{20\baselineskip}
 
-\begin{table}[H]
-\centering
-\caption{Caractéristiques des postes, relevées sur un poste HP 280 G1 MT du labo~5}
-\begin{tabularx}{\linewidth}{@{}l L{4.3cm} Y@{}}
-\toprule
-\textbf{Composant} & \textbf{Valeur} & \textbf{Conséquence pour le prototype} \\
-\midrule
-Processeur & Intel Core i3-4160 : 2~cœurs, 4~threads, 3,6~GHz & 2~cœurs de calcul par nœud, soit $2N$ au total \\
-Mémoire vive & 2~Go, dont 1,77~Gio utilisables & Environ 1,3~Gio libres par nœud avec un système allégé. La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud \\
-Disque & Disque dur de 500~Go à 7\,200~tr/min, âgé d'une dizaine d'années & Lent : aucun nœud ne doit utiliser de swap sur ce disque. État des disques contrôlé (SMART) au début et à la fin du projet \\
-Réseau & Carte Gigabit & Le poste relevé n'était connecté qu'à 100~Mbit/s : câbles et switch à contrôler \\
-Carte graphique & Intel HD 4400 intégrée & Non utilisée pour le calcul \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\hypertarget{les-postes}{%
+\subsection*{Les postes}\label{les-postes}}
+\addcontentsline{toc}{subsection}{Les postes}
 
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-  \textbf{À vérifier à l'inventaire du 7~octobre} : le nombre de postes attribués ; sont-ils tous de ce modèle, avec la même mémoire ?}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3800}}@{}}
+\caption{Caractéristiques des deux modèles de postes, relevées sur un poste de chaque modèle}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Composant}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dell OptiPlex 3020}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{HP 280 G1 MT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Conséquence pour le prototype}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Composant}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Dell OptiPlex 3020}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{HP 280 G1 MT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Conséquence pour le prototype}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nombre et rôle & 2 : nœuds de calcul & 2 : le maître et un nœud de calcul & Le maître ne calcule pas : ce rôle revient au modèle le moins puissant (§~7) \\
+Processeur & Intel Core i5-4570 : 4~cœurs, 4~threads, 3,2~GHz (3,6~GHz en turbo) & Intel Core i3-4160 : 2~cœurs, 4~threads, 3,6~GHz & 10~cœurs de calcul au total (4 + 4 + 2) et 12~threads \\
+Mémoire vive & 4~Go & 2~Go, dont 1,77~Gio utilisables & Avec un système allégé, environ 3,3~Gio libres par Dell et 1,3~Gio par HP. La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud \\
+Disque & Environ 500~Go & Disque dur de 500~Go à 7~200~tr/min, âgé d'une dizaine d'années & Aucun poste ne doit utiliser de swap sur un disque dur. État des disques contrôlé (SMART) au début et à la fin du projet \\
+Système d'origine & Windows 7 & Ubuntu 22.04, démarrage en mode UEFI & Image de chaque disque avant l'installation (§~9) ; les Dell passent en mode UEFI comme les HP (§~7) \\
+Réseau & Carte Gigabit & Carte Gigabit Realtek & Le HP relevé n'était connecté qu'à 100~Mbit/s : câbles et switch à contrôler \\
+Carte graphique & Intel HD 4600 intégrée & Intel HD 4400 intégrée & Non utilisée pour le calcul \\
+\end{longtable}
 
-% ======================================================================
-\section{Le trajet d'un calcul}
+\medskip\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+
+\textbf{À vérifier à l'inventaire du 7~octobre} : les deux postes de chaque modèle sont-ils identiques ? Pour les Dell : mémoire utilisable, type de disque, carte réseau et mode de démarrage d'origine. Pour tous les postes : vitesse de liaison sur le nouveau switch et état des disques (SMART), qui décident du choix du HP maître (§~5).
+
+\end{minipage}}\medskip
+
+\hypertarget{le-trajet-dun-calcul}{%
+\section{Le trajet d'un calcul}\label{le-trajet-dun-calcul}}
 
 \begin{figure}[H]
 \centering
@@ -186,83 +261,142 @@ Carte graphique & Intel HD 4400 intégrée & Non utilisée pour le calcul \\
   retour/.style={thick, dashed, -{Stealth[length=2.4mm]}}
 ]
   \node[acteur] (u) at (0,0) {Utilisateur};
-  \node[acteur] (m) at (5.2,0) {Poste maître};
-  \node[acteur] (n) at (9.8,0) {Nœuds de calcul};
-  \foreach \p in {u,m,n} \draw[densely dashed, thin] (\p.south) -- ++(0,-6.5);
-  \draw[msg] (0,-1.7) -- node[above, align=center]
-    {dépose son script et choisit\\ le nombre de nœuds} (5.2,-1.7);
-  \draw[msg] (5.2,-2.7) -- node[above, align=center] {répartit les tâches\\ (SSH, puis Slurm)} (9.8,-2.7);
-  \draw[msg] (9.8,-3.3) -- ++(0.8,0) -- ++(0,-0.7) -- (9.8,-4.0);
-  \node[right, align=left] at (10.75,-3.65) {calculent, chacun\\ dans sa limite\\ de mémoire};
-  \draw[retour] (9.8,-5.0) -- node[above, align=center] {écrivent leurs résultats\\ dans l'espace partagé (NFS)} (5.2,-5.0);
-  \draw[retour] (5.2,-6.3) -- node[above, align=center]
-    {rassemble les résultats\\ dans son espace de travail} (0,-6.3);
+  \node[acteur] (m) at (5.0,0) {Poste maître};
+  \node[acteur] (n) at (10.2,0) {Nœuds de calcul};
+  \foreach \p in {u,m,n} \draw[densely dashed, thin] (\p.south) -- ++(0,-7.4);
+  \draw[msg] (0,-1.8) -- node[above, align=center]
+    {dépose son script et choisit\\ le nombre de nœuds} (5.0,-1.8);
+  \draw[msg] (5.0,-3.4) -- node[above, align=center]
+    {envoie une tâche à chaque\\ processus libre\\ (SSH, puis Slurm)} (10.2,-3.4);
+  \draw[msg] (10.2,-4.0) -- ++(0.8,0) -- ++(0,-0.7) -- (10.2,-4.7);
+  \node[right, align=left] at (11.15,-4.35) {calculent, chacun\\ dans sa limite\\ de mémoire};
+  \draw[retour] (10.2,-5.9) -- node[above, align=center]
+    {écrivent leurs résultats\\ dans l'espace partagé (NFS)} (5.0,-5.9);
+  \draw[retour] (5.0,-7.1) -- node[above, align=center]
+    {rassemble les résultats\\ dans son espace de travail} (0,-7.1);
 \end{tikzpicture}
 \caption{Trajet d'un calcul}
 \end{figure}
 
 L'utilisateur part d'un modèle de script fourni, en R ou en Python, qu'il place avec ses données dans son répertoire de l'espace partagé. Chaque nœud y lit ses données et y écrit ses résultats, sans échanger avec les autres nœuds. Chaque tâche s'exécute dans une limite de mémoire : une tâche trop gourmande est arrêtée au lieu de bloquer le nœud.
 
-Deux modes de distribution sont introduits l'un après l'autre (tableau~\ref{tab:modes}).
+Le calcul est découpé en beaucoup plus de tâches que de processus : dès qu'un processus termine une tâche, il en reçoit une autre. Les Dell, plus rapides, traitent ainsi davantage de tâches que le HP, et tous les nœuds restent occupés presque jusqu'à la fin du calcul. Le nombre de processus et la limite de mémoire par tâche sont fixés pour chaque modèle de poste.
 
-\begin{table}[H]
-\centering
-\caption{Les deux modes de distribution}\label{tab:modes}
-\begin{tabularx}{\linewidth}{@{}L{2.4cm} Y L{3.3cm} L{2.9cm}@{}}
-\toprule
-\textbf{Mode} & \textbf{Principe} & \textbf{Usage} & \textbf{Quand} \\
-\midrule
-Distribution directe & GNU Parallel envoie les tâches aux nœuds par SSH & Un utilisateur à la fois ; mesures de performance & Dès l'installation \\
-File d'attente & Un ordonnanceur, Slurm, reçoit les calculs de plusieurs utilisateurs et leur attribue les nœuds à tour de rôle & Plusieurs utilisateurs ; l'outil standard des centres de calcul & À partir de mi-novembre, si le calendrier le permet \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Deux modes de distribution sont introduits l'un après l'autre (tableau ci-dessous).
 
-% ======================================================================
-\section{Rôle de chaque poste}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}@{}}
+\caption{Les deux modes de distribution}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mode}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Principe}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Usage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quand}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mode}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Principe}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Usage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quand}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Distribution directe & GNU Parallel envoie les tâches aux nœuds par SSH, avec un nombre de processus fixé pour chaque nœud & Un utilisateur à la fois ; mesures de performance & Dès l'installation \\
+File d'attente & Un ordonnanceur, Slurm, reçoit les calculs de plusieurs utilisateurs et leur attribue les nœuds à tour de rôle, selon les cœurs et la mémoire déclarés pour chacun & Plusieurs utilisateurs ; l'outil standard des centres de calcul & À partir de mi-novembre, si le calendrier le permet \\
+\end{longtable}
 
-Le maître organise et conserve, les nœuds calculent. Le tableau~\ref{tab:roles} précise ce que fait chaque poste.
+\hypertarget{ruxf4le-de-chaque-poste}{%
+\section{Rôle de chaque poste}\label{ruxf4le-de-chaque-poste}}
 
-\begin{table}[H]
-\centering
-\caption{Rôle de chaque poste}\label{tab:roles}
-\begin{tabularx}{\linewidth}{@{}L{2.6cm} Y Y@{}}
-\toprule
- & \textbf{Poste maître} & \textbf{Nœuds de calcul} \\
-\midrule
-Nom et adresse & \texttt{maitre} : 172.20.0.1 & \texttt{noeud01}, \texttt{noeud02}\dots{} : 172.20.0.11, 172.20.0.12\dots \\
-Système & Debian~13, avec un bureau léger (XFCE) lancé à la demande & Debian~13, sans interface graphique \\
+Le maître organise et conserve, les nœuds calculent. Le poste maître est choisi parmi les deux HP : celui dont la liaison atteint 1~Gbit/s et dont le disque est en meilleur état, car tout le trafic de l'espace partagé passe par lui et son disque porte \texttt{/home} et \texttt{/srv}. Le tableau ci-dessous précise ce que fait chaque poste.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}@{}}
+\caption{Rôle de chaque poste}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Poste maître}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nœuds de calcul}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Poste maître}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Nœuds de calcul}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modèle & L'un des deux HP 280 G1 MT & Les deux Dell OptiPlex 3020 (\texttt{noeud01}, \texttt{noeud02}) et l'autre HP (\texttt{noeud03}) \\
+Nom et adresse & \texttt{maitre} : 172.20.0.1 & \texttt{noeud01}, \texttt{noeud02}, \texttt{noeud03} : 172.20.0.11, 172.20.0.12, 172.20.0.13 \\
+Système & Debian 13, avec un bureau léger (XFCE) lancé à la demande & Debian 13, sans interface graphique \\
 Services lancés au démarrage & Serveur NFS (espace partagé, dépôt de logiciels, relevés) ; serveur de temps (chrony) ; authentification MUNGE et contrôleur Slurm (\texttt{slurmctld}) ; serveur SSH & Client NFS (montages) ; heure prise sur le maître (chrony) ; authentification MUNGE et démon Slurm (\texttt{slurmd}) ; serveur SSH ; relevés automatiques \\
 Logiciels & Ansible, Git, GNU Parallel ; R et Python, pour préparer les scripts et assembler les résultats & R et Python, avec leurs bibliothèques de calcul ; outils de relevé (lm-sensors, smartmontools) \\
-Pendant un calcul & Reçoit le script et le nombre de nœuds ; répartit les tâches et suit leur avancement ; ne calcule pas & Exécute ses tâches, chacune dans sa limite de mémoire ; lit ses données et écrit ses résultats dans l'espace partagé \\
+Pendant un calcul & Reçoit le script et le nombre de nœuds ; répartit les tâches et suit leur avancement ; ne calcule pas & Exécute ses tâches, avec le nombre de processus et la limite de mémoire de son modèle ; lit ses données et écrit ses résultats dans l'espace partagé \\
 Données conservées & Espace de travail partagé (\texttt{/home}) ; dépôt de logiciels, relevés et mesures, dépôt Git (\texttt{/srv}) & Aucune donnée propre : le système, les fichiers temporaires des tâches et les journaux \\
-Administration & Point de contrôle : Ansible configure tous les postes par SSH ; seul poste où entrent et sortent les fichiers (clé USB) & Configurés depuis le maître, jamais à la main \\
-En cas de panne & Le cluster s'arrête ; restauration depuis l'image du maître et la dernière sauvegarde (§~\ref{sec:sauvegarde}) & Le cluster continue avec un nœud de moins ; réinstallation en moins de 45~minutes \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Administration & Point de contrôle : Ansible configure tous les postes par SSH ; seul poste où entrent et sortent les fichiers (clé USB) & Configurés depuis le maître, jamais à la main ; Ansible distingue les deux modèles (nombre de processus, limite de mémoire) \\
+En cas de panne & Le cluster s'arrête ; restauration depuis l'image du maître et la dernière sauvegarde (§~9) & Le cluster continue avec un nœud de moins ; réinstallation en moins de 45~minutes \\
+\end{longtable}
 
-\noindent\textbf{Ordre de démarrage} : le maître est allumé en premier, car les nœuds dépendent de lui pour l'heure, l'espace partagé et Slurm ; les nœuds sont allumés ensuite. À l'arrêt, l'ordre est inverse : les nœuds d'abord, puis le maître, après la sauvegarde de fin de séance.
+\smallskip\noindent \textbf{Ordre de démarrage} : le maître est allumé en premier, car les nœuds dépendent de lui pour l'heure, l'espace partagé et Slurm ; les nœuds sont allumés ensuite. À l'arrêt, l'ordre est inverse : les nœuds d'abord, puis le maître, après la sauvegarde de fin de séance.
 
-% ======================================================================
-\section{Arborescence des fichiers}
+\hypertarget{arborescence-des-fichiers}{%
+\section{Arborescence des fichiers}\label{arborescence-des-fichiers}}
 
-Tous les postes suivent l'arborescence standard de Linux (norme FHS, \emph{Filesystem Hierarchy Standard}). Le tableau~\ref{tab:fhs} donne le contenu de chaque répertoire et son usage dans le cluster. Les répertoires marqués d'un astérisque sont virtuels : le noyau les crée en mémoire à chaque démarrage, ils n'occupent pas le disque.
+Tous les postes suivent l'arborescence standard de Linux (norme FHS, \emph{Filesystem Hierarchy Standard}). Le tableau ci-dessous donne le contenu de chaque répertoire et son usage dans le cluster. Les répertoires marqués d'un astérisque sont virtuels : le noyau les crée en mémoire à chaque démarrage, ils n'occupent pas le disque.
 
-\begin{longtable}{@{}L{2.1cm} L{4.6cm} L{\dimexpr\linewidth-6.7cm-4\tabcolsep\relax}@{}}
-\caption{Arborescence des fichiers et usage dans le cluster}\label{tab:fhs}\\
-\toprule
-\textbf{Répertoire} & \textbf{Contenu} & \textbf{Usage dans le cluster} \\
-\midrule
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5400}}@{}}
+\caption{Arborescence des fichiers et usage dans le cluster}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Répertoire}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Usage dans le cluster}
+\end{minipage} \\
+\midrule\noalign{}
 \endfirsthead
-\toprule
-\textbf{Répertoire} & \textbf{Contenu} & \textbf{Usage dans le cluster} \\
-\midrule
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Répertoire}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Usage dans le cluster}
+\end{minipage} \\
+\midrule\noalign{}
 \endhead
-\bottomrule
+\bottomrule\noalign{}
 \endlastfoot
 \texttt{/} & Racine : point de départ de toute l'arborescence & Partition principale du disque local de chaque poste (ext4) \\
-\texttt{/bin} & Commandes de base (\texttt{ls}, \texttt{cp}, \texttt{bash}\dots) ; sur Debian~13, lien vers \texttt{/usr/bin} & Identique sur tous les postes \\
+\texttt{/bin} & Commandes de base (\texttt{ls}, \texttt{cp}, \texttt{bash}\ldots) ; sur Debian 13, lien vers \texttt{/usr/bin} & Identique sur tous les postes \\
 \texttt{/boot} & Noyau Linux et chargeur de démarrage (GRUB) & Local à chaque poste ; version du noyau figée pendant les mesures \\
 \texttt{/dev}* & Fichiers de périphériques : disque (\texttt{/dev/sda}), clé USB, carte réseau & Créés automatiquement (udev) ; la clé USB n'est branchée que sur le maître \\
 \texttt{/etc} & Configuration du système et des services & Écrite par Ansible depuis le dépôt Git, jamais à la main : noms et adresses (\texttt{/etc/hosts}), partages (\texttt{/etc/exports} sur le maître, \texttt{/etc/fstab} sur les nœuds), Slurm (\texttt{/etc/slurm}), MUNGE (\texttt{/etc/munge}), heure (\texttt{/etc/chrony}), SSH (\texttt{/etc/ssh}) \\
@@ -275,177 +409,321 @@ Tous les postes suivent l'arborescence standard de Linux (norme FHS, \emph{Files
 \texttt{/sbin} & Commandes d'administration ; lien vers \texttt{/usr/sbin} & Identique sur tous les postes \\
 \texttt{/srv} & Données servies par le poste à d'autres machines & Maître : dépôt local de logiciels (\texttt{/srv/depot}, exporté en lecture seule), relevés et résultats de mesure (\texttt{/srv/mesures}), dépôt Git (\texttt{/srv/git}). Nœuds : montages de \texttt{/srv/depot} et de \texttt{/srv/mesures} \\
 \texttt{/sys}* & Vue du matériel et des réglages du noyau & Températures (\texttt{/sys/class/hwmon}) ; limites de mémoire des tâches (cgroups, \texttt{/sys/fs/cgroup}) \\
-\texttt{/tmp} & Fichiers temporaires & Debian~13 le place en mémoire (tmpfs), jusqu'à la moitié de la RAM : il est remis sur le disque local (\texttt{systemctl mask tmp.mount}), pour réserver la mémoire au calcul \\
+\texttt{/tmp} & Fichiers temporaires & Debian 13 le place en mémoire (tmpfs), jusqu'à la moitié de la RAM : il est remis sur le disque local (\texttt{systemctl\ mask\ tmp.mount}), pour réserver la mémoire au calcul \\
 \texttt{/usr} & Programmes et bibliothèques installés par les paquets & R, Python, Slurm et leurs dépendances, aux mêmes versions sur tous les postes \\
 \texttt{/var} & Données variables & Journaux (\texttt{/var/log}), état des services dont Slurm (\texttt{/var/lib}), cache des paquets (\texttt{/var/cache/apt}) ; local à chaque poste \\
 \end{longtable}
 
-\subsection*{Partitions des disques}
+\gardeplace{20\baselineskip}
 
-\begin{table}[H]
-\centering
-\caption{Partitions du disque de 500~Go de chaque poste}\label{tab:partitions}
-\begin{tabularx}{\linewidth}{@{}L{1.6cm} L{2.1cm} L{3.4cm} Y@{}}
-\toprule
-\textbf{Poste} & \textbf{Partition} & \textbf{Taille} & \textbf{Contenu} \\
-\midrule
-Tous & \texttt{/boot/efi} & 512~Mo & Fichiers de démarrage, si les postes démarrent en mode UEFI \\
+\hypertarget{partitions-des-disques}{%
+\subsection*{Partitions des disques}\label{partitions-des-disques}}
+\addcontentsline{toc}{subsection}{Partitions des disques}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4800}}@{}}
+\caption{Partitions du disque de 500~Go de chaque poste}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Poste}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Partition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Taille}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Poste}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Partition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Taille}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tous & \texttt{/boot/efi} & 512~Mo & Fichiers de démarrage : tous les postes démarrent en mode UEFI (§~7) \\
 Maître & \texttt{/} & 100~Go & Système, \texttt{/srv} (dépôt de logiciels, mesures, Git) et \texttt{/var} \\
- & \texttt{/home} & Le reste, environ 400~Go & Espace de travail partagé \\
+& \texttt{/home} & Le reste, environ 400~Go & Espace de travail partagé \\
 Nœuds & \texttt{/} & Le reste du disque & Système, \texttt{/tmp} et \texttt{/var} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
 
 Aucune partition d'échange (swap) n'est créée : sur ces disques lents, un poste qui swappe devient inutilisable. Sur le maître, \texttt{/home} a sa propre partition : une réinstallation du système ne touche pas aux données des utilisateurs, et un espace partagé plein ne bloque pas le système.
 
-% ======================================================================
-\section{Choix techniques}
+\gardeplace{20\baselineskip}
 
-\begin{table}[H]
-\centering
-\caption{Principaux choix et leurs raisons}
-\begin{tabularx}{\linewidth}{@{}L{6.2cm} Y@{}}
-\toprule
-\textbf{Choix} & \textbf{Raison} \\
-\midrule
+\hypertarget{choix-techniques}{%
+\section{Choix techniques}\label{choix-techniques}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6200}}@{}}
+\caption{Principaux choix et leurs raisons}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Choix}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Raison}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Choix}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Raison}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
 Debian 13, versions figées pendant les mesures & Système stable et léger, adapté à 2~Go de mémoire ; mesures comparables d'une séance à l'autre \\
 Isolement complet, logiciels apportés sur disque & Aucun lien avec le réseau de l'école ; les mêmes versions sur tous les postes \\
-Interface graphique sur le maître seulement, en version légère & Avec GNOME, 1,1~Gio sont déjà occupés au repos sur ces postes \\
+Interface graphique sur le maître seulement, en version légère & Avec GNOME, 1,1~Gio sont déjà occupés au repos sur un HP, le modèle qui sert de maître \\
 Calculs à tâches indépendantes & Peu d'échanges sur le réseau, donc un bon rendement sur ce matériel \\
+Maître sur l'un des deux HP & Le maître ne calcule pas : les deux Dell, plus puissants, sont réservés au calcul. Le cluster dispose ainsi de 10~cœurs de calcul, contre 8 si un Dell servait de maître \\
+Tâches nombreuses, distribuées au fil de l'eau & Des nœuds de puissances différentes restent tous occupés ; le nombre de processus et la limite de mémoire sont fixés pour chaque modèle \\
+Tous les postes en mode UEFI, les Dell après changement de leur réglage & Une seule recette de partitionnement pour l'installation automatisée ; le mode d'origine de chaque poste est noté pour la restauration \\
 Distribution directe d'abord, Slurm ensuite & Obtenir des mesures tôt, puis passer à l'outil standard \\
 Configuration automatisée (Ansible) & Des postes configurés à l'identique et réinstallables à la demande \\
 Espace de travail (\texttt{/home}) servi par le maître en NFS & Les mêmes fichiers et les mêmes clés SSH sur tous les postes ; les nœuds ne gardent aucune donnée et se réinstallent sans perte \\
 Comptes créés par Ansible, avec les mêmes identifiants (UID) sur tous les postes & Sans cela, les droits sur l'espace partagé différeraient d'un poste à l'autre \\
 Limite de mémoire par tâche, pas de swap sur le disque dur & Un poste qui swappe sur ce disque devient inutilisable \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
 
-Le choix du système revient à l'équipe. Debian~13 est préféré à Ubuntu Server LTS, qui en est dérivé : son installation minimale ne comporte que l'essentiel, tandis qu'Ubuntu Server ajoute par défaut des composants comme snapd et cloud-init, inutiles sur un réseau isolé et superflus sur des postes de 2~Go. Les deux systèmes fournissent R, Python et Slurm dans leurs dépôts.
+Le choix du système revient à l'équipe. Debian 13 est préféré à Ubuntu Server LTS, qui en est dérivé : son installation minimale ne comporte que l'essentiel, tandis qu'Ubuntu Server ajoute par défaut des composants comme snapd et cloud-init, inutiles sur un réseau isolé et superflus sur des postes de 2~Go. Les deux systèmes fournissent R, Python et Slurm dans leurs dépôts.
 
-% ======================================================================
-\section{Réseau, échanges et sécurité}
+\hypertarget{ruxe9seau-uxe9changes-et-suxe9curituxe9}{%
+\section{Réseau, échanges et sécurité}\label{ruxe9seau-uxe9changes-et-suxe9curituxe9}}
 
 \begin{itemize}
-  \item \textbf{Isolement complet} : le cluster n'a aucun lien permanent avec le réseau de l'école ni avec Internet. Son switch ne relie que les postes du cluster.
-  \item \textbf{Logiciels} : ils sont réunis à l'avance, sur des machines virtuelles, dans un dépôt local copié sur un disque externe puis installé sur le maître. Tous les postes s'installent à partir de ce dépôt, avec les mêmes versions.
-  \item \textbf{Exception} : si un logiciel manque, le maître seul peut être débranché du cluster et raccordé au réseau de l'école le temps de le télécharger, pendant un créneau convenu avec le service informatique.
-  \item \textbf{Adressage} : adresses fixes dans le réseau 172.20.0.0/24 (tableau~\ref{tab:roles}), sans serveur DHCP ; cette plage sera confirmée comme distincte de celles de l'école. Les noms des postes sont déclarés dans \texttt{/etc/hosts}, identique sur tous les postes : le cluster n'a pas besoin de serveur DNS. Même branché par erreur sur une prise de l'école, le cluster ne distribuerait aucune adresse. Le switch et les câbles sont étiquetés pour éviter ce type d'erreur.
-  \item \textbf{Accès} : utilisation sur place, depuis le poste maître ; aucun accès à distance.
-  \item \textbf{Connexions entre les postes} : SSH par clé uniquement, sans mot de passe ni connexion directe de \texttt{root} ; comptes nominatifs ; droits d'administration réservés à l'équipe.
-  \item \textbf{Données} : uniquement des données simulées ou publiques ; aucune donnée personnelle.
+\tightlist
+\item
+  \textbf{Isolement complet} : le cluster n'a aucun lien permanent avec le réseau de l'école ni avec Internet. Son switch ne relie que les postes du cluster.
+\item
+  \textbf{Logiciels} : ils sont réunis à l'avance, sur des machines virtuelles, dans un dépôt local copié sur un disque externe puis installé sur le maître. Tous les postes s'installent à partir de ce dépôt, avec les mêmes versions. Le dépôt comprend le micrologiciel des cartes réseau Realtek (paquet \texttt{firmware-realtek}), que leur pilote peut réclamer.
+\item
+  \textbf{Exception} : si un logiciel manque, le maître seul peut être débranché du cluster et raccordé au réseau de l'école le temps de le télécharger, pendant un créneau convenu avec le service informatique.
+\item
+  \textbf{Adressage} : adresses fixes dans le réseau 172.20.0.0/24 (§~5), sans serveur DHCP ; cette plage sera confirmée comme distincte de celles de l'école. Les noms des postes sont déclarés dans \texttt{/etc/hosts}, identique sur tous les postes : le cluster n'a pas besoin de serveur DNS. Même branché par erreur sur une prise de l'école, le cluster ne distribuerait aucune adresse. Le switch et les câbles sont étiquetés pour éviter ce type d'erreur.
+\item
+  \textbf{Accès} : utilisation sur place, depuis le poste maître ; aucun accès à distance.
+\item
+  \textbf{Connexions entre les postes} : SSH par clé uniquement, sans mot de passe ni connexion directe de \texttt{root} ; comptes nominatifs ; droits d'administration réservés à l'équipe.
+\item
+  \textbf{Données} : uniquement des données simulées ou publiques ; aucune donnée personnelle.
 \end{itemize}
 
-\needspace{14\baselineskip}
-\subsection*{Protocoles d'échange}
+\hypertarget{protocoles-duxe9change}{%
+\subsection*{Protocoles d'échange}\label{protocoles-duxe9change}}
+\addcontentsline{toc}{subsection}{Protocoles d'échange}
 
-Le tableau~\ref{tab:echanges} recense tous les échanges du cluster : qui échange quoi, et par quel protocole.
+Le tableau ci-dessous recense tous les échanges du cluster : qui échange quoi, et par quel protocole.
 
-\begin{table}[H]
-\centering
-\caption{Protocoles d'échange}\label{tab:echanges}
-\begin{tabularx}{\linewidth}{@{}L{2.5cm} L{2.4cm} Y L{3.6cm}@{}}
-\toprule
-\textbf{Échange} & \textbf{Sens} & \textbf{Contenu} & \textbf{Protocole} \\
-\midrule
-Configuration & Maître $\rightarrow$ nœuds & Fichiers de configuration, installation des logiciels, commandes d'administration (Ansible) & SSH, port TCP 22, par clé \\
-Distribution directe & Maître $\rightarrow$ nœuds & Lancement des tâches (GNU Parallel) & SSH, port TCP 22, par clé \\
-File d'attente & Maître $\leftrightarrow$ nœuds & Soumission des calculs, attribution des nœuds, état des tâches & Slurm, ports TCP 6817 et 6818 ; messages authentifiés par MUNGE \\
-Espace partagé & Maître $\leftrightarrow$ nœuds & Scripts, données et résultats (\texttt{/home}) & NFS v4, port TCP 2049 \\
-Dépôt de logiciels & Maître $\rightarrow$ nœuds & Paquets Debian et bibliothèques R et Python (\texttt{/srv/depot}, lecture seule) & NFS v4, port TCP 2049 \\
-Relevés & Nœuds $\rightarrow$ maître & Charge, mémoire, température, état des disques (\texttt{/srv/mesures}) & NFS v4, port TCP 2049 \\
-Heure & Maître $\rightarrow$ nœuds & Heure de référence du cluster & NTP (chrony), port UDP 123 \\
-Fichiers des utilisateurs & Utilisateur $\leftrightarrow$ maître & Scripts, données et résultats & Clé USB, sur le maître seulement \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3000}}@{}}
+\caption{Protocoles d'échange}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échange}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sens}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Protocole}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échange}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sens}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Protocole}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Configuration & Maître → nœuds & Fichiers de configuration, installation des logiciels, commandes d'administration (Ansible) & SSH, port TCP 22, par clé \\
+Distribution directe & Maître → nœuds & Lancement des tâches (GNU Parallel) & SSH, port TCP 22, par clé \\
+File d'attente & Maître ↔ nœuds & Soumission des calculs, attribution des nœuds, état des tâches & Slurm, ports TCP 6817 et 6818 ; messages authentifiés par MUNGE \\
+Espace partagé & Maître ↔ nœuds & Scripts, données et résultats (\texttt{/home}) & NFS v4, port TCP 2049 \\
+Dépôt de logiciels & Maître → nœuds & Paquets Debian et bibliothèques R et Python (\texttt{/srv/depot}, lecture seule) & NFS v4, port TCP 2049 \\
+Relevés & Nœuds → maître & Charge, mémoire, température, état des disques (\texttt{/srv/mesures}) & NFS v4, port TCP 2049 \\
+Heure & Maître → nœuds & Heure de référence du cluster & NTP (chrony), port UDP 123 \\
+Fichiers des utilisateurs & Utilisateur ↔ maître & Scripts, données et résultats & Clé USB, sur le maître seulement \\
+\end{longtable}
 
 Pendant un calcul, les nœuds n'échangent aucune donnée entre eux : tout passe par le maître et par l'espace partagé. L'heure commune est indispensable : MUNGE rejette les messages dont l'horodatage est trop décalé, et les relevés des différents postes doivent pouvoir être comparés.
 
-% ======================================================================
-\section{Installation, sauvegarde et restauration}\label{sec:sauvegarde}
+\hypertarget{installation-sauvegarde-et-restauration}{%
+\section{Installation, sauvegarde et restauration}\label{installation-sauvegarde-et-restauration}}
 
-\subsection*{Installation}
+\hypertarget{installation}{%
+\subsection*{Installation}\label{installation}}
+\addcontentsline{toc}{subsection}{Installation}
 
 \begin{itemize}
-  \item \textbf{Aucune modification matérielle} : aucun boîtier n'est ouvert.
-  \item \textbf{Installation automatisée} : une clé USB lance l'installation de Debian sans intervention, grâce à un fichier de préconfiguration (\emph{preseed}) qui fixe les partitions, le réseau et les comptes ; le maître configure ensuite chaque poste avec Ansible, à partir de son dépôt local. Le maître est installé en premier, puis plusieurs nœuds en parallèle.
-  \item \textbf{Réinstallation d'un nœud} : moins de 45~minutes, en suivant le guide.
+\tightlist
+\item
+  \textbf{Aucune modification matérielle} : aucun boîtier n'est ouvert.
+\item
+  \textbf{Installation automatisée} : une clé USB lance l'installation de Debian sans intervention, grâce à un fichier de préconfiguration (\emph{preseed}) qui fixe les partitions, le réseau et les comptes ; le maître configure ensuite chaque poste avec Ansible, à partir de son dépôt local. Le maître est installé en premier, puis plusieurs nœuds en parallèle ; les Dell sont d'abord passés en mode UEFI.
+\item
+  \textbf{Réinstallation d'un nœud} : moins de 45~minutes, en suivant le guide.
 \end{itemize}
 
-\needspace{14\baselineskip}
-\subsection*{Sauvegarde}
+\gardeplace{20\baselineskip}
 
-\begin{table}[H]
-\centering
-\caption{Plan de sauvegarde}\label{tab:sauvegarde}
-\begin{tabularx}{\linewidth}{@{}L{2.4cm} Y L{4.4cm} L{2.8cm}@{}}
-\toprule
-\textbf{Élément} & \textbf{Contenu} & \textbf{Méthode et destination} & \textbf{Fréquence} \\
-\midrule
-Disques d'origine & État de chaque poste avant le projet & Image complète de chaque disque (Clonezilla), vérifiée, sur le disque externe ; ou image de référence du service informatique & Une fois, avant toute installation \\
+\hypertarget{sauvegarde}{%
+\subsection*{Sauvegarde}\label{sauvegarde}}
+\addcontentsline{toc}{subsection}{Sauvegarde}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3300}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2200}}@{}}
+\caption{Plan de sauvegarde}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Élément}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Méthode et destination}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fréquence}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Élément}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Méthode et destination}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fréquence}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Disques d'origine & État de chaque poste avant le projet, avec son mode de démarrage & Image complète de chaque disque (Clonezilla), vérifiée, sur le disque externe ; ou image de référence du service informatique & Une fois, avant toute installation, en commençant par le futur maître \\
 Poste maître & Système et services configurés & Image du disque (Clonezilla) sur le support externe & Une fois configuré, puis avant les mesures \\
 Configurations & Playbooks Ansible, fichiers de \texttt{/etc}, outils de \texttt{/opt/cluster}, documentation, journal de bord & Dépôt Git (\texttt{/srv/git}), copié sur le support externe & À chaque modification ; copie en fin de séance \\
 Espace partagé & \texttt{/home} : scripts, données et résultats des utilisateurs & Copie datée (rsync) sur le support externe & En fin de séance \\
 Mesures & \texttt{/srv/mesures} : relevés et résultats des tests & Copie (rsync) sur le support externe, puis sur les ordinateurs de l'équipe & En fin de séance \\
 Nœuds & Aucune donnée propre & Rien à sauvegarder : ils se réinstallent depuis le dépôt Git & --- \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
 
 Le support externe est le disque externe prêté par l'école ou, à défaut, une clé USB de l'équipe ; il est conservé hors de la salle entre les séances.
 
-\needspace{8\baselineskip}
-\subsection*{Restauration}
+\hypertarget{restauration}{%
+\subsection*{Restauration}\label{restauration}}
+\addcontentsline{toc}{subsection}{Restauration}
 
 \begin{itemize}
-  \item \textbf{Panne d'un nœud} : réinstallation automatique (clé USB, puis Ansible), en moins de 45~minutes ; aucune donnée n'est perdue.
-  \item \textbf{Panne du maître} : restauration de son image, puis de la dernière sauvegarde de \texttt{/home} et de \texttt{/srv} ; seul le travail de la séance en cours peut être perdu.
-  \item \textbf{Retour à l'état d'origine} : possible à tout moment, à partir de l'image de chaque poste ; effectué en fin de projet, sauf décision contraire de l'école.
+\tightlist
+\item
+  \textbf{Panne d'un nœud} : réinstallation automatique (clé USB, puis Ansible), en moins de 45~minutes ; aucune donnée n'est perdue.
+\item
+  \textbf{Panne du maître} : restauration de son image, puis de la dernière sauvegarde de \texttt{/home} et de \texttt{/srv} ; seul le travail de la séance en cours peut être perdu.
+\item
+  \textbf{Retour à l'état d'origine} : possible à tout moment, à partir de l'image de chaque poste, après rétablissement de son mode de démarrage d'origine ; effectué en fin de projet, sauf décision contraire de l'école.
 \end{itemize}
 
-\needspace{8\baselineskip}
-\subsection*{Exploitation}
+\hypertarget{exploitation}{%
+\subsection*{Exploitation}\label{exploitation}}
+\addcontentsline{toc}{subsection}{Exploitation}
 
 \begin{itemize}
-  \item \textbf{Supervision} : sur chaque poste, un script lancé chaque minute par un minuteur systemd relève la charge, la mémoire libre et la température, et les écrit dans \texttt{/srv/mesures} ; l'état des disques (SMART) est relevé à chaque séance ; un journal de bord est tenu à chaque séance.
-  \item \textbf{Énergie} : les postes sont éteints entre deux séances, sauf pour les tests d'endurance programmés avec l'accord de l'école. La consommation électrique est mesurée.
-  \item \textbf{Traçabilité} : scripts, configurations et documentation sont versionnés dans un dépôt Git.
+\tightlist
+\item
+  \textbf{Supervision} : sur chaque poste, un script lancé chaque minute par un minuteur systemd relève la charge, la mémoire libre et la température, et les écrit dans \texttt{/srv/mesures} ; l'état des disques (SMART) est relevé à chaque séance ; un journal de bord est tenu à chaque séance.
+\item
+  \textbf{Énergie} : les postes sont éteints entre deux séances, sauf pour les tests d'endurance programmés avec l'accord de l'école. La consommation électrique est mesurée.
+\item
+  \textbf{Traçabilité} : scripts, configurations et documentation sont versionnés dans un dépôt Git.
 \end{itemize}
 
-% ======================================================================
-\section{Protocole de mesure}
+\hypertarget{protocole-de-mesure}{%
+\section{Protocole de mesure}\label{protocole-de-mesure}}
 
 \begin{itemize}
-  \item \textbf{Réseau} : débit mesuré avec iperf3 entre deux postes, puis de tous les nœuds vers le maître en même temps ; pertes et latence.
-  \item \textbf{Stabilité} : charge prolongée (stress-ng) ; relevés de température (lm-sensors), de mémoire libre et de l'état des disques (SMART) ; plantages consignés au journal.
-  \item \textbf{Performance} : une même simulation de Monte Carlo, exécutée sur un nombre croissant de nœuds, de 1 à $N$, cinq fois pour chaque valeur : accélération et efficacité parallèle. Le nombre de processus par nœud (2 ou 4) est d'abord testé sur un seul poste. Second cas : la validation croisée d'un modèle d'apprentissage automatique.
-  \item \textbf{Déploiement} : durée d'installation par poste ; durée de réinstallation d'un nœud par un volontaire.
-  \item \textbf{Usage} : auprès des utilisateurs pilotes, temps de prise en main, temps de calcul gagné et difficultés rencontrées.
+\tightlist
+\item
+  \textbf{Réseau} : vitesse de liaison de chaque poste ; débit mesuré avec iperf3 entre deux postes, puis de tous les nœuds vers le maître en même temps ; pertes et latence.
+\item
+  \textbf{Stabilité} : charge prolongée (stress-ng) ; relevés de température (lm-sensors), de mémoire libre et de l'état des disques (SMART) ; plantages consignés au journal.
+\item
+  \textbf{Performance} : une même simulation de Monte Carlo, découpée en beaucoup plus de tâches que de processus et exécutée cinq fois pour chaque configuration. Le nombre de processus est d'abord testé sur chaque modèle : de 1 à 4 sur un Dell, qui n'a pas d'hyper-threading ; 2 ou 4 sur un HP. La simulation est ensuite exécutée sur chaque nœud seul, puis sur 2 et 3~nœuds ajoutés dans un ordre fixe (Dell, Dell, HP) : accélération et efficacité parallèle, rapportée à la capacité des nœuds utilisés (cahier des charges, § 2). La courbe d'accélération est aussi tracée en nombre de processus, de 1 jusqu'au total du cluster. Second cas : la validation croisée d'un modèle d'apprentissage automatique.
+\item
+  \textbf{Comparaison des modèles} : la même simulation et la même validation croisée sur un Dell seul et sur un HP seul, pour chiffrer ce qu'apportent 4~cœurs et 4~Go face à 2~cœurs et 2~Go, en vue du cahier des charges d'un cluster plus puissant.
+\item
+  \textbf{Déploiement} : durée d'installation par poste ; durée de réinstallation d'un nœud par un volontaire.
+\item
+  \textbf{Usage} : auprès des utilisateurs pilotes, temps de prise en main, temps de calcul gagné et difficultés rencontrées.
 \end{itemize}
 
-% ======================================================================
-\needspace{18\baselineskip}
-\section{Construction par étapes}
+\hypertarget{construction-par-uxe9tapes}{%
+\section{Construction par étapes}\label{construction-par-uxe9tapes}}
 
-Calendrier prévisionnel. Les séances ont lieu le mercredi matin au labo~5, sous la supervision de Dr Abdeljaoued-Tej.
+Calendrier prévisionnel. Les séances ont lieu le mercredi matin au labo 5, sous la supervision de Dr~Abdeljaoued-Tej.
 
-\begin{table}[H]
-\centering
-\caption{Calendrier prévisionnel}
-\begin{tabularx}{\linewidth}{@{}l l Y@{}}
-\toprule
-\textbf{Étape} & \textbf{Date} & \textbf{Contenu} \\
-\midrule
-Préparation & du 1\up{er} au 6 oct. & Maquette sur machines virtuelles : installation automatisée, configuration, dépôt local de logiciels, programmes de mesure \\
-Socle & 7 et 14 oct. & Inventaire, sauvegarde des disques, installation des postes, réseau dédié ; premières mesures du réseau \\
---- & 21 et 28 oct. & Semaines de devoirs surveillés : pas de séance \\
-Mesures & 4 et 11 nov. & Performances, endurance, réinstallation \\
-Utilisateurs pilotes & 18 et 25 nov. & Calculs lancés par des utilisateurs extérieurs à l'équipe ; Slurm si le calendrier le permet \\
-Rapport & 2 et 9 déc. & Analyse et rédaction ; remise du rapport de recherche et du cahier des charges d'un cluster plus puissant à la superviseure le 9~décembre \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6800}}@{}}
+\caption{Calendrier prévisionnel}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Étape}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Date}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Étape}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Date}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Contenu}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Préparation & du 1\textsuperscript{er} au 6~oct. & Maquette sur machines virtuelles : installation automatisée, configuration, dépôt local de logiciels, programmes de mesure \\
+Socle & 7 et 14~oct. & Inventaire et choix du HP maître, sauvegarde des disques, installation des postes, réseau dédié ; premières mesures du réseau \\
+--- & 21 et 28~oct. & Semaines de devoirs surveillés : pas de séance \\
+Mesures & 4 et 11~nov. & Performances, comparaison des deux modèles, endurance, réinstallation \\
+Utilisateurs pilotes & 18 et 25~nov. & Calculs lancés par des utilisateurs extérieurs à l'équipe ; Slurm si le calendrier le permet \\
+Rapport & 2 et 9~déc. & Analyse et rédaction ; remise du rapport de recherche et du cahier des charges d'un cluster plus puissant à la superviseure le 9~décembre \\
+\end{longtable}
 
 \end{document}
