@@ -1,4 +1,6 @@
-% Généré par pandoc à partir du fichier Markdown (source unique).
+% Cluster de calcul distribué à l'ESSAI -- Cahier des charges du prototype
+% Version 2 (6 octobre 2026) : révisée après l'accord du 30 septembre 2026.
+% Généré à l'origine par pandoc à partir d'un fichier Markdown ; désormais modifié directement en LaTeX.
 % Compilation : pdflatex (deux passes) ou latexmk -pdf
 \documentclass[11pt,a4paper]{article}
 
@@ -28,6 +30,7 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{caption}
+\usepackage{needspace} % évite un titre seul en bas de page, séparé de son tableau
 
 % --- Liens et métadonnées (sans couleur)
 \usepackage[hidelinks]{hyperref}
@@ -63,7 +66,7 @@
   \Large Cahier des charges du prototype}
 \author{Projet de recherche mené sous la supervision de Dr~Ines Abdeljaoued-Tej\\[0.4em]
   Équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi}
-\date{Document de travail -- réunion du 30~septembre 2026}
+\date{Version révisée après l'accord du 30~septembre 2026}
 
 \begin{document}
 
@@ -77,13 +80,13 @@
 \begin{itemize}
 \tightlist
 \item
-  \textbf{L'objet} : construire et étudier, un prototype de cluster de calcul distribué au labo 5.
+  \textbf{L'objet} : construire et étudier un prototype de cluster de calcul distribué au labo~5.
 \item
-  \textbf{La demande} : Postes réservés au projet dans une même salle ; Autorisation d'y installer Linux, et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
+  \textbf{L'accord} : obtenu de l'école le 30~septembre, il porte sur des postes du labo~5 réservés au projet, l'installation de Linux et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
 \item
   \textbf{Les garanties} : réseau isolé, postes restaurables à tout moment, aucune modification matérielle, travail supervisé et documenté.
 \item
-  \textbf{Le résultat} : un rapport de recherche le 9~décembre, puis la restitution des postes dans leur état d'origine, sauf décision contraire de l'école.
+  \textbf{Le résultat} : le 9~décembre, un rapport de recherche et le cahier des charges d'un cluster de calcul distribué plus puissant ; puis la restitution des postes dans leur état d'origine, sauf décision contraire de l'école.
 \end{itemize}
 
 \hypertarget{contexte}{%
@@ -91,21 +94,22 @@
 
 L'ESSAI est une école spécialisée en statistique et en analyse de l'information. La simulation et l'apprentissage automatique occupent une place croissante dans les TP, les projets de fin d'études et les activités des clubs. Ces calculs se font aujourd'hui sur des ordinateurs portables personnels ou sur des services en ligne gratuits.
 
-Le projet étudie une question : \textbf{Des postes existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour ces calculs ?} Pour répondre à cette question, ce projet est mené par une équipe de trois étudiants, sous la supervision de Dr~Ines Abdeljaoued-Tej.
+Le projet étudie une question : \textbf{Des postes existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour ces calculs ?} Pour répondre à cette question, ce projet est mené par une équipe de trois étudiants, sous la supervision de Dr~Ines Abdeljaoued-Tej. Ses résultats serviront à établir le cahier des charges d'un cluster de calcul distribué plus puissant.
 
-Il s'agit de fixer les objectifs, les exigences, les moyens demandés à l'école, l'organisation et le calendrier du prototype. La solution technique est décrite dans le document « Prototype conceptuel », remis avec celui-ci.
+Il s'agit de fixer les objectifs, les exigences, les moyens mis à disposition par l'école et l'organisation du prototype. La solution technique et le calendrier sont décrits dans le document « Prototype conceptuel », remis avec celui-ci.
 
 \hypertarget{objectifs-mesurables}{%
 \section{Objectifs mesurables}\label{objectifs-mesurables}}
 
 Chaque axe de la recherche a un objectif chiffré. Ces seuils servent de référence : un seuil non atteint est aussi un résultat, mesuré et expliqué dans le rapport.
 
+Dans ce document, $N$ désigne le nombre de nœuds de calcul. Il sera connu à l'inventaire du 7~octobre (au moins~4) ; avec le maître, le cluster compte $N+1$ postes.
+
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0700}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3400}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1900}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3000}}@{}}
 \caption{Objectifs mesurables}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -116,8 +120,6 @@ Chaque axe de la recherche a un objectif chiffré. Ces seuils servent de référ
 \textbf{Indicateur}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Cible}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Échéance}
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -130,21 +132,18 @@ Chaque axe de la recherche a un objectif chiffré. Ces seuils servent de référ
 \textbf{Indicateur}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Cible}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Échéance}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-O1 & Réseau & Débit entre deux postes (iperf3) ; paquets perdus (ping) ; débit de tous les nœuds vers le maître en même temps & ≥~900~Mbit/s ; 0~\% ; valeur mesurée & 14~oct. (4~postes) ; 4~nov. (11~postes) \\
-O2 & Stabilité & Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos & ≥~10 sur 11 ; aucun ; \textless{}~80~°C ; ≥~1,3~Gio & Du 14~oct. au 25~nov. \\
-O3 & Déploiement & Postes installés par séance ; durée de réinstallation d'un nœud par un volontaire & 4 le 7~oct., 7 le 14~oct. ; ≤~45~min & 7 et 14~oct. ; 11~nov. \\
-O4 & Performance & Efficacité parallèle d'une simulation de Monte Carlo, de 1 à 10~nœuds & ≥~80~\% & 4 et 11~nov. \\
-O5 & Usage & Utilisateurs extérieurs à l'équipe ayant lancé un vrai calcul & ≥~3 & 18 et 25~nov. \\
+O1 & Réseau & Débit entre deux postes (iperf3) ; paquets perdus (ping) ; débit de tous les nœuds vers le maître en même temps & ≥~900~Mbit/s ; 0~\% ; valeur mesurée \\
+O2 & Stabilité & Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos & ≥~$N$ sur $N+1$ ; aucun ; \textless{}~80~°C ; ≥~1,3~Gio \\
+O3 & Déploiement & Postes installés ; durée de réinstallation d'un nœud par un volontaire & Tous, au plus tard le 14~oct. ; ≤~45~min \\
+O4 & Performance & Efficacité parallèle d'une simulation de Monte Carlo, de 1 à $N$~nœuds & ≥~80~\% \\
 \end{longtable}
 
-L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une efficacité de 80~\% sur 10~nœuds signifie que le calcul s'exécute au moins 8~fois plus vite que sur un seul nœud.
+L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une efficacité de 80~\% sur $N$~nœuds signifie que le calcul s'exécute au moins $0{,}8\,N$~fois plus vite que sur un seul nœud, par exemple 8~fois plus vite sur 10~nœuds.
 
 \hypertarget{puxe9rimuxe8tre}{%
 \section{Périmètre}\label{puxe9rimuxe8tre}}
@@ -154,13 +153,13 @@ L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une e
 \begin{itemize}
 \tightlist
 \item
-  la construction d'un cluster (1 maître et des nœuds de calcul), reliés par un réseau dédié ;
+  la construction d'un cluster de $N+1$ postes (1 maître et $N$ nœuds de calcul), reliés par un réseau dédié ;
 \item
   l'installation et la configuration des logiciels, tous libres et gratuits ;
 \item
   les mesures prévues au § 2, dont l'accueil de quelques utilisateurs pilotes ;
 \item
-  la documentation, le rapport de recherche, la restauration des postes et le cahier de charge.
+  la documentation, le rapport de recherche, la restauration des postes et le cahier des charges d'un cluster de calcul distribué plus puissant.
 \end{itemize}
 
 \smallskip\noindent \textbf{Exclus}
@@ -180,6 +179,7 @@ L'efficacité parallèle rapporte le gain de vitesse au nombre de nœuds : une e
 
 Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le prototype conceptuel décrit la solution retenue pour chacune.
 
+\needspace{15\baselineskip}
 \hypertarget{exigences-fonctionnelles}{%
 \subsection*{Exigences fonctionnelles}\label{exigences-fonctionnelles}}
 \addcontentsline{toc}{subsection}{Exigences fonctionnelles}
@@ -206,14 +206,14 @@ Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le proto
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-EF-01 & Lancer, depuis le poste maître, un calcul R ou Python réparti sur un nombre de nœuds choisi, de 1 à 10 \\
+EF-01 & Lancer, depuis le poste maître, un calcul R ou Python réparti sur un nombre de nœuds choisi, de 1 à $N$ \\
 EF-02 & Offrir un espace de travail partagé, accessible depuis tous les nœuds \\
 EF-03 & Limiter la mémoire de chaque tâche : une tâche trop gourmande est arrêtée sans bloquer le nœud \\
 EF-04 & Fournir des modèles de scripts R et Python et un guide d'utilisation court \\
-EF-05 & Relever automatiquement la charge, la mémoire, la température et l'état des disques de chaque poste \\
-EF-06 & Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnanceur Slurm (souhaitable) \\
+EF-05 & Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnanceur Slurm (souhaitable) \\
 \end{longtable}
 
+\needspace{15\baselineskip}
 \hypertarget{exigences-techniques-et-de-suxe9curituxe9}{%
 \subsection*{Exigences techniques et de sécurité}\label{exigences-techniques-et-de-suxe9curituxe9}}
 \addcontentsline{toc}{subsection}{Exigences techniques et de sécurité}
@@ -240,7 +240,7 @@ EF-06 & Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnance
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-ET-01 & Système Linux stable : Debian 13, ou Ubuntu Server LTS si le service informatique le préfère ; versions figées pendant les mesures \\
+ET-01 & Système Linux stable, choisi par l'équipe : Debian~13, pour les raisons données dans le prototype conceptuel ; versions figées pendant les mesures \\
 ET-02 & Nœuds de calcul sans interface graphique ; interface légère sur le maître, lancée à la demande \\
 ET-03 & Réseau isolé : aucun lien permanent avec le réseau de l'école ni avec Internet \\
 ET-04 & Adresses fixes, sans serveur DHCP, dans une plage distincte de celles du réseau de l'école \\
@@ -250,15 +250,16 @@ ET-07 & Installation automatisée ; réinstallation d'un nœud en moins de 45~mi
 ET-08 & Image de chaque disque enregistrée et vérifiée avant toute installation ; restauration possible à tout moment \\
 \end{longtable}
 
+\needspace{15\baselineskip}
 \hypertarget{moyens-demanduxe9s-et-couxfbt-pour-luxe9cole}{%
-\section{Moyens demandés}\label{moyens-demanduxe9s-et-couxfbt-pour-luxe9cole}}
+\section{Moyens mis à disposition}\label{moyens-demanduxe9s-et-couxfbt-pour-luxe9cole}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2700}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1400}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1100}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4800}}@{}}
-\caption{Moyens demandés à l'école}\tabularnewline
+\caption{Moyens mis à disposition par l'école}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Moyen}
@@ -285,16 +286,17 @@ ET-08 & Image de chaque disque enregistrée et vérifiée avant toute installati
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Postes de TP, de préférence tous du modèle HP 280 G1 MT, avec un écran et un clavier & (1 maître et des nœuds) & 7~oct. & Réservés au projet, dans une même salle, de préférence peu utilisée pour les TP \\
+Postes de TP du labo~5, avec un écran et un clavier & $N+1$ (1 maître et $N$ nœuds) & 7~oct. & Réservés au projet ; nombre, modèle et mémoire relevés à l'inventaire du 7~octobre \\
 Switch Gigabit 16~ports & 1 & 7~oct. & Prêt sur le stock de l'école \\
-Câbles réseau RJ45, catégorie 5e ou 6, de 2 à 3~m & 12 & 7~oct. & Prêt sur le stock de l'école \\
+Câbles réseau RJ45, catégorie 5e ou 6, de 2 à 3~m & $N+2$ & 7~oct. & Prêt sur le stock de l'école ; un par poste, plus un de réserve \\
 Disque dur externe USB & 1, si nécessaire & 7~oct. & Prêt sur le stock de l'école (500~Go au moins), pour les images de sauvegarde ; inutile si le service informatique dispose d'une image de référence des postes \\
 \end{longtable}
 
 \smallskip\noindent \textbf{Moyens apportés par l'équipe} : les clés USB (installation et dépôt local de logiciels), les ordinateurs portables utilisés pour la préparation, et tous les logiciels, libres et gratuits (Debian, R, Python, Slurm, Ansible, Clonezilla).
 
-\smallskip\noindent \textbf{Coût pour l'école} : Le switch, les câbles et le disque externe sont prêtés sur le stock de l'école et rendus en fin de projet. Les postes ne sont allumés que pendant les séances, sauf tests d'endurance convenus avec l'administration : leur consommation électrique reste comparable à celle d'un TP.
+\smallskip\noindent \textbf{Coût pour l'école} : le switch, les câbles et le disque externe sont prêtés sur le stock de l'école et rendus en fin de projet. Les postes ne sont allumés que pendant les séances, sauf tests d'endurance convenus avec l'administration : leur consommation électrique reste comparable à celle d'un TP.
 
+\needspace{15\baselineskip}
 \hypertarget{organisation-et-responsabilituxe9s}{%
 \section{Organisation et responsabilités}\label{organisation-et-responsabilituxe9s}}
 
@@ -325,7 +327,7 @@ L'équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi & Préparation, i
 Mme Mariem Ghazouani & Attribution des postes, de la salle et des moyens ; accord pour les tests d'endurance \\
 \end{longtable}
 
-Les séances ont lieu le mercredi matin, sous la supervision de Dr~Abdeljaoued-Tej.
+Les séances ont lieu le mercredi matin au labo~5, sous la supervision de Dr~Abdeljaoued-Tej.
 
 \hypertarget{calendrier-et-livrables}{%
 \section{Les livrables}\label{calendrier-et-livrables}}
@@ -335,7 +337,7 @@ Les séances ont lieu le mercredi matin, sous la supervision de Dr~Abdeljaoued-T
 \begin{itemize}
 \tightlist
 \item
-  le prototype en service;
+  le prototype en service ;
 \item
   la documentation : guide d'installation, guide d'utilisation et configurations versionnées ;
 \item
@@ -343,9 +345,12 @@ Les séances ont lieu le mercredi matin, sous la supervision de Dr~Abdeljaoued-T
 \item
   un point d'étape d'une page, adressé à la superviseure, à l'administration et au service informatique ;
 \item
-  le rapport de recherche dont une synthèse et un cahier des charges sont communiquées au conseil scientifique de l'ESSAI.
+  le rapport de recherche, remis à la superviseure le 9~décembre ;
+\item
+  le cahier des charges d'un cluster de calcul distribué plus puissant, communiqué avec une synthèse du rapport au conseil scientifique de l'ESSAI.
 \end{itemize}
 
+\needspace{15\baselineskip}
 \hypertarget{risques-et-mesures-de-pruxe9vention}{%
 \section{Risques et mesures de prévention}\label{risques-et-mesures-de-pruxe9vention}}
 
@@ -374,33 +379,28 @@ Les séances ont lieu le mercredi matin, sous la supervision de Dr~Abdeljaoued-T
 Retard dans l'attribution des postes & Préparation complète sur machines virtuelles ; calendrier décalé d'autant, sans changer les étapes \\
 Postes de modèles ou de mémoire différents & Inventaire le 7~octobre ; mesures comparatives sur des postes identiques \\
 Panne d'un poste ancien (disque, alimentation) & État des disques contrôlé à la remise ; le prototype fonctionne avec un nœud de moins ; panne signalée au service informatique \\
-Branchement par erreur sur le réseau de l'école & Adresses fixes, sans serveur DHCP ; switch et câbles étiquetés \\
-Utilisation des postes réservés par d'autres personnes & Postes étiquetés ; salle fermée en dehors des séances, si possible \\
 Perte de données présentes sur les postes & Image de chaque disque enregistrée et vérifiée avant tout effacement \\
 Retard sur le calendrier & Travail technique terminé le 25~novembre ; séance de marge le 2~décembre \\
 \end{longtable}
 
-\clearpage
+\needspace{24\baselineskip} % garde la section 9 et son tableau sur la même page
+\hypertarget{uxe9tat-des-duxe9cisions}{%
+\section{État des décisions}\label{uxe9tat-des-duxe9cisions}}
 
-\hypertarget{duxe9cisions-attendues}{%
-\section{Décisions attendues}\label{duxe9cisions-attendues}}
-
-\hypertarget{aupruxe8s-de-ladministration}{%
-\subsection*{Auprès de l'administration}\label{aupruxe8s-de-ladministration}}
-\addcontentsline{toc}{subsection}{Auprès de l'administration}
+Le projet a reçu l'accord de l'école le 30~septembre 2026. Le tableau fait le point sur les décisions présentées lors de cette réunion.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0700}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1800}}@{}}
-\caption{Décisions attendues de l'administration}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3500}}@{}}
+\caption{État des décisions}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{N°}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Décision}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Pour le}
+\textbf{État}
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -410,51 +410,26 @@ Retard sur le calendrier & Travail technique terminé le 25~novembre ; séance d
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Décision}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Pour le}
+\textbf{État}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1 & Attribution des postes (1 maître et des nœuds) & 7~oct. ; 14~oct. \\
-2 & Autorisation d'effacer les disques des postes attribués et d'y installer Linux après sauvegarde, avec l'avis du service informatique & 7~oct. \\
-3 & Prêt du switch, des câbles et, si nécessaire, du disque externe, sur le stock de l'école & 7~oct. \\
-4 & Accord pour laisser les postes allumés une nuit, lors d'un test d'endurance (facultatif) & 11~nov. \\
+1 & Attribution des postes du labo~5 ($N+1$ postes), réservés au projet & Accordée ; postes remis le 7~oct. \\
+2 & Autorisation d'effacer les disques des postes attribués et d'y installer Linux, après sauvegarde & Accordée \\
+3 & Prêt du switch, des câbles et, si nécessaire, du disque externe, sur le stock de l'école & Accordé \\
+4 & Postes allumés une nuit lors d'un test d'endurance (facultatif) & À demander avant le 11~nov. \\
+5 & Choix du système d'exploitation & Laissé à l'équipe : Debian~13, justifié dans le prototype conceptuel \\
+6 & Contact avec le service informatique & Assuré en cas de besoin \\
 \end{longtable}
 
-\hypertarget{aupruxe8s-du-service-informatique}{%
-\subsection*{Auprès du service informatique}\label{aupruxe8s-du-service-informatique}}
-\addcontentsline{toc}{subsection}{Auprès du service informatique}
+\needspace{8\baselineskip}
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0700}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.7500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1800}}@{}}
-\caption{Décisions attendues du service informatique}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{N°}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Décision}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Pour le}
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{N°}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Décision}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Pour le}
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-5 & Système : Debian 13 ou Ubuntu Server LTS & 30~sept. \\
-6 & Un contact au service informatique pour la durée du projet & 30~sept. \\
-\end{longtable}
+Ce prototype permettra d'établir, mesures à l'appui, si des postes existants, reliés par un réseau dédié, peuvent former un cluster de calcul stable et utile. Il sera mené au labo~5 du 7~octobre au 9~décembre 2026, sans dépense pour l'école, sur un réseau isolé et avec des postes restaurables à tout moment.
+
+Ses résultats serviront de base au cahier des charges d'un cluster de calcul distribué plus puissant : les besoins en mémoire, en réseau et en puissance de calcul y seront précisés à partir de mesures faites à l'école, sur les calculs qui y sont pratiqués. Ce cahier des charges sera communiqué au conseil scientifique de l'ESSAI avec une synthèse du rapport de recherche.
 
 \end{document}
