@@ -2,7 +2,7 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Version révisée le 6 octobre 2026, après l'attribution de quatre postes de deux modèles
+> Version révisée le 7 octobre 2026, après la première séance au labo 5
 
 ---
 
@@ -10,8 +10,8 @@
 
 - **Le principe** : relier des postes par un réseau dédié, pour qu'ils exécutent ensemble des calculs statistiques et d'apprentissage automatique.
 - **Le fonctionnement** : un poste « maître » reçoit les calculs et les répartit entre les autres postes, les « nœuds de calcul », puis il rassemble les résultats.
-- **La taille** : 4 postes installés au labo 5 à partir du 7 octobre, de deux modèles : 2 Dell OptiPlex 3020 et 2 HP 280 G1 MT. Un HP sert de maître ; les trois autres postes sont les nœuds de calcul.
-- **L'isolement** : le cluster a son propre réseau et chaque poste peut retrouver son état d'origine à tout moment.
+- **La taille** : 5 postes installés au labo 5, de deux modèles : 2 Dell OptiPlex 3020 et 3 HP 280 G1 MT. Un HP sert de maître ; les quatre autres postes, les deux Dell et deux HP, sont les nœuds de calcul.
+- **L'isolement** : le cluster a son propre réseau, sans lien permanent avec celui de l'école ni avec Internet.
 - **Les logiciels** : tous libres et gratuits.
 - **La recherche** : mesurer la stabilité des postes, les performances du réseau, le gain de temps de calcul et la facilité d'utilisation, comparer les deux modèles de postes, puis en tirer le cahier des charges d'un cluster de calcul distribué plus puissant.
 
@@ -50,12 +50,14 @@ flowchart TB
         M["Poste maître<br/>HP 280 G1 MT<br/>répartition des calculs<br/>espace partagé<br/>dépôt de logiciels<br/>supervision"]
         SW["Switch Gigabit 16 ports<br/>réseau dédié du cluster"]
         N1["Nœud 1<br/>Dell OptiPlex 3020"]
-        N2["Nœud 2<br/>Dell OptiPlex 3020"]
+        N2["Nœud 2<br/>HP 280 G1 MT"]
         N3["Nœud 3<br/>HP 280 G1 MT"]
+        N4["Nœud 4<br/>Dell OptiPlex 3020"]
         M --- SW
         SW --- N1
         SW --- N2
         SW --- N3
+        SW --- N4
     end
     ECOLE ~~~ CLUSTER
     classDef externe stroke-dasharray: 6 4
@@ -66,8 +68,8 @@ flowchart TB
 
 | Élément | Nombre | Rôle |
 |---|---|---|
-| Poste maître | 1 | L'un des deux HP 280 G1 MT. Point d'entrée des utilisateurs : il répartit les calculs et rassemble les résultats. Il héberge l'espace de travail partagé, le dépôt local de logiciels, l'heure de référence et la supervision. Il ne calcule pas. |
-| Nœuds de calcul | 3 | Les deux Dell OptiPlex 3020 et l'autre HP 280 G1 MT. Ils exécutent les calculs, sans interface graphique, pour réserver toute leur mémoire au calcul. |
+| Poste maître | 1 | Un HP 280 G1 MT. Point d'entrée des utilisateurs : il répartit les calculs et rassemble les résultats. Il héberge l'espace de travail partagé, le dépôt local de logiciels, l'heure de référence et la supervision. Il ne calcule pas. |
+| Nœuds de calcul | 4 | Les deux Dell OptiPlex 3020 et deux HP 280 G1 MT. Ils exécutent les calculs, sans interface graphique, pour réserver toute leur mémoire au calcul. |
 | Switch Gigabit 16 ports | 1 | Il relie les postes du cluster entre eux, à l'écart du réseau de l'école. |
 
 ### Les postes
@@ -76,15 +78,15 @@ flowchart TB
 
 | Composant | Dell OptiPlex 3020 | HP 280 G1 MT | Conséquence pour le prototype |
 |---|---|---|---|
-| Nombre et rôle | 2 : nœuds de calcul | 2 : le maître et un nœud de calcul | Le maître ne calcule pas : ce rôle revient au modèle le moins puissant (§ 7) |
-| Processeur | Intel Core i5-4570 : 4 cœurs, 4 threads, 3,2 GHz (3,6 GHz en turbo) | Intel Core i3-4160 : 2 cœurs, 4 threads, 3,6 GHz | 10 cœurs de calcul au total (4 + 4 + 2) et 12 threads |
+| Nombre et rôle | 2 : nœuds de calcul (`noeud01`, `noeud04`) | 3 : le maître et deux nœuds de calcul (`noeud02`, `noeud03`) | Le maître ne calcule pas : ce rôle revient au modèle le moins puissant (§ 7) |
+| Processeur | Intel Core i5-4570 : 4 cœurs, 4 threads, 3,2 GHz (3,6 GHz en turbo) | Intel Core i3-4160 : 2 cœurs, 4 threads, 3,6 GHz | 12 cœurs de calcul au total (4 + 4 + 2 + 2) et 16 threads |
 | Mémoire vive | 4 Go | 2 Go, dont 1,77 Gio utilisables | Avec un système allégé, environ 3,3 Gio libres par Dell et 1,3 Gio par HP. La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud |
-| Disque | Environ 500 Go | Disque dur de 500 Go à 7 200 tr/min, âgé d'une dizaine d'années | Aucun poste ne doit utiliser de swap sur un disque dur. État des disques contrôlé (SMART) au début et à la fin du projet |
-| Système d'origine | Windows 7 | Ubuntu 22.04, démarrage en mode UEFI | Image de chaque disque avant l'installation (§ 9) ; les Dell passent en mode UEFI comme les HP (§ 7) |
-| Réseau | Carte Gigabit | Carte Gigabit Realtek | Le HP relevé n'était connecté qu'à 100 Mbit/s : câbles et switch à contrôler |
+| Disque | Même disque que les HP : Seagate ST500DM002 (relevé sur `noeud01`) | Disque dur Seagate ST500DM002 de 500 Go à 7 200 tr/min, âgé d'une dizaine d'années | Aucun poste ne doit utiliser de swap sur un disque dur. État des disques contrôlé (SMART) au début et à la fin du projet |
+| Système d'origine | Windows 7, démarrage en mode Legacy | Ubuntu 22.04, démarrage en mode UEFI | Disques effacés à l'installation, sans image, sur décision de la superviseure (§ 9) ; les Dell sont passés en mode UEFI, comme les HP (§ 7) |
+| Réseau | Carte Gigabit | Carte Gigabit Realtek | Liaison à 100 Mbit/s relevée sur un HP, puis sur `noeud01` le 7 octobre : câbles et switch à contrôler |
 | Carte graphique | Intel HD 4600 intégrée | Intel HD 4400 intégrée | Non utilisée pour le calcul |
 
-> **À vérifier à l'inventaire du 7 octobre** : les deux postes de chaque modèle sont-ils identiques ? Pour les Dell : mémoire utilisable, type de disque, carte réseau et mode de démarrage d'origine. Pour tous les postes : vitesse de liaison sur le nouveau switch et état des disques (SMART), qui décident du choix du HP maître (§ 5).
+> **À relever le 14 octobre** : la vitesse de liaison de chaque poste sur le switch du cluster, l'état des disques (SMART) et la mémoire utilisable des Dell.
 
 ---
 
@@ -106,7 +108,7 @@ sequenceDiagram
 
 L'utilisateur part d'un modèle de script fourni, en R ou en Python, qu'il place avec ses données dans son répertoire de l'espace partagé. Chaque nœud y lit ses données et y écrit ses résultats, sans échanger avec les autres nœuds. Chaque tâche s'exécute dans une limite de mémoire : une tâche trop gourmande est arrêtée au lieu de bloquer le nœud.
 
-Le calcul est découpé en beaucoup plus de tâches que de processus : dès qu'un processus termine une tâche, il en reçoit une autre. Les Dell, plus rapides, traitent ainsi davantage de tâches que le HP, et tous les nœuds restent occupés presque jusqu'à la fin du calcul. Le nombre de processus et la limite de mémoire par tâche sont fixés pour chaque modèle de poste.
+Le calcul est découpé en beaucoup plus de tâches que de processus : dès qu'un processus termine une tâche, il en reçoit une autre. Les Dell, plus rapides, traitent ainsi davantage de tâches que les HP, et tous les nœuds restent occupés presque jusqu'à la fin du calcul. Le nombre de processus et la limite de mémoire par tâche sont fixés pour chaque modèle de poste.
 
 Deux modes de distribution sont introduits l'un après l'autre (tableau ci-dessous).
 
@@ -121,14 +123,14 @@ Deux modes de distribution sont introduits l'un après l'autre (tableau ci-desso
 
 ## 5. Rôle de chaque poste
 
-Le maître organise et conserve, les nœuds calculent. Le poste maître est choisi parmi les deux HP : celui dont la liaison atteint 1 Gbit/s et dont le disque est en meilleur état, car tout le trafic de l'espace partagé passe par lui et son disque porte `/home` et `/srv`. Le tableau ci-dessous précise ce que fait chaque poste.
+Le maître organise et conserve, les nœuds calculent. Le poste maître est un troisième HP 280 G1 MT, identique aux deux HP des nœuds. Sa liaison doit atteindre 1 Gbit/s et son disque doit être sain, car tout le trafic de l'espace partagé passe par lui et son disque porte `/home` et `/srv`. Le tableau ci-dessous précise ce que fait chaque poste.
 
 %% Tableau : Rôle de chaque poste | 20 40 40 %%
 
 | | Poste maître | Nœuds de calcul |
 |---|---|---|
-| Modèle | L'un des deux HP 280 G1 MT | Les deux Dell OptiPlex 3020 (`noeud01`, `noeud02`) et l'autre HP (`noeud03`) |
-| Nom et adresse | `maitre` : 172.20.0.1 | `noeud01`, `noeud02`, `noeud03` : 172.20.0.11, 172.20.0.12, 172.20.0.13 |
+| Modèle | Un HP 280 G1 MT | Les deux Dell OptiPlex 3020 (`noeud01`, `noeud04`) et deux HP 280 G1 MT (`noeud02`, `noeud03`) |
+| Nom et adresse | `maitre` : 172.20.0.1 | `noeud01` à `noeud04` : 172.20.0.11 à 172.20.0.14 |
 | Système | Debian 13, avec un bureau léger (XFCE) lancé à la demande | Debian 13, sans interface graphique |
 | Services lancés au démarrage | Serveur NFS (espace partagé, dépôt de logiciels, relevés) ; serveur de temps (chrony) ; authentification MUNGE et contrôleur Slurm (`slurmctld`) ; serveur SSH | Client NFS (montages) ; heure prise sur le maître (chrony) ; authentification MUNGE et démon Slurm (`slurmd`) ; serveur SSH ; relevés automatiques |
 | Logiciels | Ansible, Git, GNU Parallel ; R et Python, pour préparer les scripts et assembler les résultats | R et Python, avec leurs bibliothèques de calcul ; outils de relevé (lm-sensors, smartmontools) |
@@ -189,12 +191,13 @@ Aucune partition d'échange (swap) n'est créée : sur ces disques lents, un pos
 | Choix | Raison |
 |---|---|
 | Debian 13, versions figées pendant les mesures | Système stable et léger, adapté à 2 Go de mémoire ; mesures comparables d'une séance à l'autre |
+| Installation depuis l'image DVD de Debian 13.7, et non depuis l'image minimale (netinst) | Le serveur SSH, le client NFS et le bureau Xfce s'installent sans réseau ; les autres logiciels viennent du dépôt local |
 | Isolement complet, logiciels apportés sur disque | Aucun lien avec le réseau de l'école ; les mêmes versions sur tous les postes |
 | Interface graphique sur le maître seulement, en version légère | Avec GNOME, 1,1 Gio sont déjà occupés au repos sur un HP, le modèle qui sert de maître |
 | Calculs à tâches indépendantes | Peu d'échanges sur le réseau, donc un bon rendement sur ce matériel |
-| Maître sur l'un des deux HP | Le maître ne calcule pas : les deux Dell, plus puissants, sont réservés au calcul. Le cluster dispose ainsi de 10 cœurs de calcul, contre 8 si un Dell servait de maître |
+| Maître sur un HP | Le maître ne calcule pas : les deux Dell, plus puissants, sont réservés au calcul. Les nœuds disposent ainsi de 12 cœurs, contre 10 si un Dell servait de maître |
 | Tâches nombreuses, distribuées au fil de l'eau | Des nœuds de puissances différentes restent tous occupés ; le nombre de processus et la limite de mémoire sont fixés pour chaque modèle |
-| Tous les postes en mode UEFI, les Dell après changement de leur réglage | Une seule recette de partitionnement pour l'installation automatisée ; le mode d'origine de chaque poste est noté pour la restauration |
+| Tous les postes en mode UEFI, les Dell après changement de leur réglage | Une seule recette de partitionnement pour l'installation automatisée |
 | Distribution directe d'abord, Slurm ensuite | Obtenir des mesures tôt, puis passer à l'outil standard |
 | Configuration automatisée (Ansible) | Des postes configurés à l'identique et réinstallables à la demande |
 | Espace de travail (`/home`) servi par le maître en NFS | Les mêmes fichiers et les mêmes clés SSH sur tous les postes ; les nœuds ne gardent aucune donnée et se réinstallent sans perte |
@@ -241,16 +244,18 @@ Pendant un calcul, les nœuds n'échangent aucune donnée entre eux : tout passe
 ### Installation
 
 - **Aucune modification matérielle** : aucun boîtier n'est ouvert.
-- **Installation automatisée** : une clé USB lance l'installation de Debian sans intervention, grâce à un fichier de préconfiguration (*preseed*) qui fixe les partitions, le réseau et les comptes ; le maître configure ensuite chaque poste avec Ansible, à partir de son dépôt local. Le maître est installé en premier, puis plusieurs nœuds en parallèle ; les Dell sont d'abord passés en mode UEFI.
-- **Réinstallation d'un nœud** : moins de 45 minutes, en suivant le guide.
+- **Première installation** : depuis une clé USB contenant l'image DVD de Debian 13.7, vérifiée, en mode UEFI et sans réseau. Les quatre nœuds ont été installés le 7 octobre ; le maître le sera le 14. Le chargeur de démarrage est aussi copié dans le chemin de secours de la partition EFI : un poste démarre même si son BIOS perd l'entrée « debian ».
+- **Configuration** : le maître configure ensuite chaque poste avec Ansible, à partir de son dépôt local.
+- **Réinstallation d'un nœud** : automatisée par un fichier de préconfiguration (*preseed*) qui fixe les partitions, le réseau et les comptes ; moins de 45 minutes, en suivant le guide.
 
 ### Sauvegarde
+
+Sur décision de la superviseure, le contenu d'origine des disques n'a pas été conservé : les disques ont été effacés à l'installation, sans image préalable. La sauvegarde porte donc sur le travail du projet.
 
 %% Tableau : Plan de sauvegarde | 20 25 33 22 %%
 
 | Élément | Contenu | Méthode et destination | Fréquence |
 |---|---|---|---|
-| Disques d'origine | État de chaque poste avant le projet, avec son mode de démarrage | Image complète de chaque disque (Clonezilla), vérifiée, sur le disque externe ; ou image de référence du service informatique | Une fois, avant toute installation, en commençant par le futur maître |
 | Poste maître | Système et services configurés | Image du disque (Clonezilla) sur le support externe | Une fois configuré, puis avant les mesures |
 | Configurations | Playbooks Ansible, fichiers de `/etc`, outils de `/opt/cluster`, documentation, journal de bord | Dépôt Git (`/srv/git`), copié sur le support externe | À chaque modification ; copie en fin de séance |
 | Espace partagé | `/home` : scripts, données et résultats des utilisateurs | Copie datée (rsync) sur le support externe | En fin de séance |
@@ -263,7 +268,7 @@ Le support externe est le disque externe prêté par l'école ou, à défaut, un
 
 - **Panne d'un nœud** : réinstallation automatique (clé USB, puis Ansible), en moins de 45 minutes ; aucune donnée n'est perdue.
 - **Panne du maître** : restauration de son image, puis de la dernière sauvegarde de `/home` et de `/srv` ; seul le travail de la séance en cours peut être perdu.
-- **Retour à l'état d'origine** : possible à tout moment, à partir de l'image de chaque poste, après rétablissement de son mode de démarrage d'origine ; effectué en fin de projet, sauf décision contraire de l'école.
+- **Fin de projet** : le contenu d'origine des disques n'ayant pas été conservé, l'état dans lequel les postes sont rendus est à convenir avec le service informatique.
 
 ### Exploitation
 
@@ -277,7 +282,7 @@ Le support externe est le disque externe prêté par l'école ou, à défaut, un
 
 - **Réseau** : vitesse de liaison de chaque poste ; débit mesuré avec iperf3 entre deux postes, puis de tous les nœuds vers le maître en même temps ; pertes et latence.
 - **Stabilité** : charge prolongée (stress-ng) ; relevés de température (lm-sensors), de mémoire libre et de l'état des disques (SMART) ; plantages consignés au journal.
-- **Performance** : une même simulation de Monte Carlo, découpée en beaucoup plus de tâches que de processus et exécutée cinq fois pour chaque configuration. Le nombre de processus est d'abord testé sur chaque modèle : de 1 à 4 sur un Dell, qui n'a pas d'hyper-threading ; 2 ou 4 sur un HP. La simulation est ensuite exécutée sur chaque nœud seul, puis sur 2 et 3 nœuds ajoutés dans un ordre fixe (Dell, Dell, HP) : accélération et efficacité parallèle, rapportée à la capacité des nœuds utilisés (cahier des charges, § 2). La courbe d'accélération est aussi tracée en nombre de processus, de 1 jusqu'au total du cluster. Second cas : la validation croisée d'un modèle d'apprentissage automatique.
+- **Performance** : une même simulation de Monte Carlo, découpée en beaucoup plus de tâches que de processus et exécutée cinq fois pour chaque configuration. Le nombre de processus est d'abord testé sur chaque modèle : de 1 à 4 sur un Dell, qui n'a pas d'hyper-threading ; 2 ou 4 sur un HP. La simulation est ensuite exécutée sur chaque nœud seul, puis sur 2, 3 et 4 nœuds ajoutés dans un ordre fixe (Dell, Dell, HP, HP) : accélération et efficacité parallèle, rapportée à la capacité des nœuds utilisés (cahier des charges, § 2). La courbe d'accélération est aussi tracée en nombre de processus, de 1 jusqu'au total du cluster. Second cas : la validation croisée d'un modèle d'apprentissage automatique.
 - **Comparaison des modèles** : la même simulation et la même validation croisée sur un Dell seul et sur un HP seul, pour chiffrer ce qu'apportent 4 cœurs et 4 Go face à 2 cœurs et 2 Go, en vue du cahier des charges d'un cluster plus puissant.
 - **Déploiement** : durée d'installation par poste ; durée de réinstallation d'un nœud par un volontaire.
 - **Usage** : auprès des utilisateurs pilotes, temps de prise en main, temps de calcul gagné et difficultés rencontrées.
@@ -293,7 +298,7 @@ Calendrier prévisionnel. Les séances ont lieu le mercredi matin au labo 5, sou
 | Étape | Date | Contenu |
 |---|---|---|
 | Préparation | du 1er au 6 oct. | Maquette sur machines virtuelles : installation automatisée, configuration, dépôt local de logiciels, programmes de mesure |
-| Socle | 7 et 14 oct. | Inventaire et choix du HP maître, sauvegarde des disques, installation des postes, réseau dédié ; premières mesures du réseau |
+| Socle | 7 et 14 oct. | 7 oct. : inventaire et installation de Debian sur les quatre nœuds. 14 oct. : installation du maître, réseau dédié, configuration des nœuds depuis le maître ; premières mesures du réseau |
 | — | 21 et 28 oct. | Semaines de devoirs surveillés : pas de séance |
 | Mesures | 4 et 11 nov. | Performances, comparaison des deux modèles, endurance, réinstallation |
 | Utilisateurs pilotes | 18 et 25 nov. | Calculs lancés par des utilisateurs extérieurs à l'équipe ; Slurm si le calendrier le permet |

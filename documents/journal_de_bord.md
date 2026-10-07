@@ -44,6 +44,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 - Clé d'installation : image DVD de Debian 13.7 (DVD-1) écrite sur une clé USB, puis comparée octet par octet avec l'image : conforme.
 - Installation de Debian 13.7 en mode UEFI sur les quatre nœuds : `noeud01` et `noeud04` (Dell), `noeud02` et `noeud03` (HP). Partitions : EFI de 512 Mo et `/` sur le reste du disque, sans swap.
 - Vérifications sur `noeud01` (tableau ci-dessus) ; celles des trois autres nœuds restent à faire.
+- Le soir : version 4 du prototype conceptuel et du cahier des charges (cinq postes, maître HP, disques effacés sans image).
 
 **Mesures** : aucune, séance d'installation.
 
