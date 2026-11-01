@@ -15,6 +15,9 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | N° | Date | Résumé |
 |---|---|---|
 | 1 | 7 oct. | Remise des cinq postes ; Debian 13.7 installé en mode UEFI sur les quatre nœuds ; disques effacés sans image, sur décision de la superviseure |
+| — | 14 oct. | Séance annulée : cours de rattrapage ce matin-là |
+| — | 21 et 28 oct. | Pas de séance : semaines de devoirs surveillés |
+| 2 | 4 nov. | Prévue : installation du maître ; horaire à fixer avec la superviseure |
 
 ---
 
@@ -63,7 +66,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 - Le contenu d'origine des postes n'a pas à être conservé : disques effacés directement, sans image Clonezilla (Dr Ines Abdeljaoued-Tej).
 - Les deux Dell et deux HP sont les nœuds `noeud01` à `noeud04` ; le troisième HP sera le maître.
 
-**À faire à la séance suivante**
+**À faire à la séance suivante** (reporté au 4 novembre, la séance du 14 octobre ayant été annulée)
 
 - [ ] Installer Debian 13.7 sur le maître, en mode UEFI : partition EFI de 512 Mo, `/` de 100 Go, `/home` sur le reste ; bureau Xfce, serveur SSH et utilitaires usuels ; nom `maitre`, adresse 172.20.0.1.
 - [ ] Débrancher les nœuds du réseau de l'école et les relier au switch du cluster ; adresses fixes 172.20.0.11 à 172.20.0.14.
@@ -71,6 +74,12 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 - [ ] Relever sur chaque poste la vitesse de liaison sur le switch du cluster et l'état du disque (SMART), ainsi que la mémoire utilisable des Dell.
 - [ ] Harmoniser les comptes (voir les incidents).
 - [ ] Préparer le dépôt local de logiciels, nécessaire pour configurer les postes : R, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng.
+
+---
+
+## Mercredi 14 octobre 2026 — séance annulée
+
+Séance annulée : cours de rattrapage ce matin-là. Le travail prévu est reporté à la séance du 4 novembre. Les 21 et 28 octobre, semaines de devoirs surveillés, il n'y avait pas de séance.
 
 ---
 

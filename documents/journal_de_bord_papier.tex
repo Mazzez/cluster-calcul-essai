@@ -1,0 +1,242 @@
+% Cluster de calcul distribué à l'ESSAI -- Journal de bord des séances : carnet à remplir à la main
+% Version du 1er novembre 2026. Compilation : pdflatex (deux passes) ou latexmk -pdf
+% Impression recto-verso : chaque feuille de séance occupe le recto et le verso d'une même page.
+\documentclass[11pt,a4paper]{article}
+
+% --- Langue, encodage, polices (comme les autres documents du projet)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Mise en page : marges réduites, pour laisser la place à l'écriture
+\usepackage[a4paper,top=22mm,bottom=20mm,left=18mm,right=18mm,
+            headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Cluster de calcul distribué à l'ESSAI -- Journal de bord des séances},
+  pdfauthor={Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi},
+  pdfsubject={Projet de recherche mené sous la supervision de Dr Ines Abdeljaoued-Tej}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=4pt, topsep=4pt, parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Cluster de calcul distribué à l'ESSAI}
+\fancyhead[R]{\small Journal de bord des séances}
+\fancyfoot[C]{\small Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Éléments du formulaire
+% case à cocher
+\newcommand{\case}{\tikz[baseline=-0.35ex]\draw[line width=0.5pt] (0,-0.07) rectangle (0.29,0.22);}
+% trait à compléter
+\newcommand{\blanc}[1]{\rule{#1}{0.4pt}}
+% titre de rubrique
+\newcommand{\rubrique}[1]{\par\vspace{4mm}{\bfseries #1}\par\vspace{1.5mm}}
+% lignes d'écriture, espacées de 8 mm
+\newcommand{\lignes}[1]{\par\begin{tikzpicture}
+  \useasboundingbox (0pt,0pt) rectangle (\linewidth,{-#1*8mm-1mm});
+  \foreach \i in {1,...,#1}
+    {\draw[black!45, line width=0.4pt] (0pt,{-\i*8mm}) -- (\linewidth,{-\i*8mm});}
+\end{tikzpicture}\par}
+% hauteur des rangées de tableau : 8,5 mm (une ligne d'écriture) ou 16 mm (deux lignes)
+\newcommand{\rangee}{\rule[-3mm]{0pt}{8.5mm}}
+\newcommand{\haute}{\rule[-11mm]{0pt}{16mm}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\grille}{\arrayrulecolor{black!55}\setlength{\arrayrulewidth}{0.4pt}%
+  \renewcommand{\arraystretch}{1.15}}
+\newcommand{\titres}{\rowcolor{black!8}}
+% rangées vides des tableaux de la feuille
+\newcommand{\rangtravail}{\rangee & & & \\ \hline}
+\newcommand{\rangmesure}{\rangee & & & \\ \hline}
+\newcommand{\rangincident}{\haute & & \\ \hline}
+\newcommand{\rangdecision}{\rangee & \\ \hline}
+% état d'un poste
+\newcommand{\poste}[2]{\rangee\texttt{#1}\hfill{\footnotesize #2} &
+  \case~oui\quad\case~non & & \case~PASSED\quad\case~autre & \\ \hline}
+
+\newcounter{feuille}
+
+% --- Une feuille de séance : recto et verso
+\newcommand{\feuille}{%
+\clearpage
+\refstepcounter{feuille}\label{feuille-\arabic{feuille}}%
+% ----- Recto
+\setlength{\fboxsep}{3mm}%
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Séance n°}~\blanc{14mm}\hfill
+\textbf{Date :}~\blanc{9mm}\,/\,\blanc{9mm}\,/\,2026\hfill
+\textbf{Horaire :} de~\blanc{8mm}\,h\,\blanc{8mm} à~\blanc{8mm}\,h\,\blanc{8mm}\par\vspace{5mm}
+\textbf{Présents :}\enspace\case~Mazzez Mohamed Amine\quad\case~Bacem Ben Hamad\quad
+\case~Sarra Ayadi\par\vspace{4mm}
+\phantom{\textbf{Présents :}}\enspace\case~Dr Ines Abdeljaoued-Tej\quad
+Autres :~\blanc{30mm}\hfill Rempli par :~\blanc{28mm}
+\end{minipage}}
+
+\rubrique{Objectif de la séance}
+\lignes{2}
+
+\rubrique{État des postes en début de séance}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{24mm}|L{27mm}|L{22mm}|L{34mm}|X|}
+\hline\titres
+\textbf{Poste} & \textbf{Démarre} & \textbf{Liaison (Mbit/s)} & \textbf{Disque (SMART)} & \textbf{Remarques}\\ \hline
+\poste{maitre}{HP}
+\poste{noeud01}{Dell}
+\poste{noeud02}{HP}
+\poste{noeud03}{HP}
+\poste{noeud04}{Dell}
+\end{tabularx}}
+
+\rubrique{Travail réalisé}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{14mm}|L{20mm}|X|L{46mm}|}
+\hline\titres
+\textbf{Heure} & \textbf{Poste(s)} & \textbf{Action ou commande} & \textbf{Résultat}\\ \hline
+\rangtravail\rangtravail\rangtravail\rangtravail\rangtravail\rangtravail\rangtravail
+\rangtravail\rangtravail\rangtravail\rangtravail\rangtravail\rangtravail
+\end{tabularx}}
+\clearpage
+% ----- Verso
+{\small\textbf{Séance n°}~\blanc{12mm}\quad\textbf{Date :}~\blanc{8mm}\,/\,\blanc{8mm}\,/\,2026\hfill\textit{verso}}
+
+\rubrique{Mesures}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{42mm}|L{20mm}|L{30mm}|X|}
+\hline\titres
+\textbf{Mesure} & \textbf{Poste(s)} & \textbf{Valeur et unité} & \textbf{Commande ou fichier}\\ \hline
+\rangmesure\rangmesure\rangmesure\rangmesure\rangmesure\rangmesure
+\end{tabularx}}
+
+\rubrique{Incidents}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{14mm}|X|L{62mm}|}
+\hline\titres
+\textbf{Heure} & \textbf{Problème : poste et message exact} & \textbf{Solution ou état}\\ \hline
+\rangincident\rangincident\rangincident
+\end{tabularx}}
+
+\rubrique{Décisions}
+{\small\grille
+\begin{tabularx}{\linewidth}{|X|L{45mm}|}
+\hline\titres
+\textbf{Décision} & \textbf{Prise par}\\ \hline
+\rangdecision\rangdecision\rangdecision
+\end{tabularx}}
+
+\rubrique{Photos prises et questions pour l'après-séance}
+\lignes{2}
+
+\vspace{4mm}
+{\small\textbf{Fin de séance :}\enspace\case~sauvegarde faite\quad
+\case~nœuds éteints, puis le maître\quad\case~support externe emporté}\par
+
+\vspace{4mm}
+\begin{minipage}[t]{0.62\linewidth}
+{\bfseries À faire à la séance suivante}\par\vspace{1.5mm}
+\lignes{3}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+{\bfseries Visa de la superviseure}\par\vspace{1.5mm}
+\setlength{\fboxsep}{0pt}%
+\fbox{\begin{minipage}[t][24mm]{\dimexpr\linewidth-2\fboxrule\relax}\mbox{}\end{minipage}}
+\end{minipage}
+}
+
+\begin{document}
+
+% ===================== Couverture =====================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{22mm}
+{\LARGE Cluster de calcul distribué à l'ESSAI\par}
+\vspace{6mm}
+{\Large Journal de bord des séances\par}
+\vspace{3mm}
+{\large Feuilles à remplir sur place, au labo 5\par}
+\vspace{12mm}
+Projet de recherche mené sous la supervision de Dr Ines Abdeljaoued-Tej\par
+\vspace{2mm}
+Équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi\par
+\end{center}
+
+\vspace{18mm}
+Carnet tenu par :~\blanc{80mm}\par
+\vspace{7mm}
+Commencé le :~\blanc{9mm}\,/\,\blanc{9mm}\,/\,2026\par
+
+\vspace{18mm}
+{\large\bfseries Comment remplir une feuille}\par\vspace{3mm}
+\begin{itemize}
+\item Une feuille recto-verso par séance, remplie sur place, au fil de la séance.
+\item Pour chaque action : l'heure, le poste concerné, ce qui a été fait et le résultat.
+\item Les messages d'erreur et les valeurs sont recopiés tels qu'ils s'affichent, avec leur unité (Mbit/s, °C, Gio, s).
+\item Une commande qui a marché est notée en entier, telle qu'elle a été tapée.
+\item Chaque photo d'écran est signalée dans la rubrique prévue, pour la retrouver après la séance.
+\item Après la séance, la feuille sert à rédiger l'entrée de la séance dans le journal numérique, le fichier \texttt{journal\_de\_bord.md} : les deux ont les mêmes rubriques.
+\end{itemize}
+
+% ===================== Repères =====================
+\clearpage
+{\large\bfseries Les postes du cluster}\par\vspace{2.5mm}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{20mm}|L{33mm}|L{27mm}|L{24mm}|X|}
+\hline\titres
+\textbf{Poste} & \textbf{Modèle} & \textbf{Rôle} & \textbf{Adresse} & \textbf{Emplacement au labo 5}\\ \hline
+\rangee\texttt{maitre} & HP 280 G1 MT & maître & 172.20.0.1 & \\ \hline
+\rangee\texttt{noeud01} & Dell OptiPlex 3020 & nœud de calcul & 172.20.0.11 & \\ \hline
+\rangee\texttt{noeud02} & HP 280 G1 MT & nœud de calcul & 172.20.0.12 & \\ \hline
+\rangee\texttt{noeud03} & HP 280 G1 MT & nœud de calcul & 172.20.0.13 & \\ \hline
+\rangee\texttt{noeud04} & Dell OptiPlex 3020 & nœud de calcul & 172.20.0.14 & \\ \hline
+\end{tabularx}}
+
+\vspace{8mm}
+{\large\bfseries Commandes de relevé, à taper sur chaque poste}\par\vspace{2.5mm}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{50mm}|X|}
+\hline\titres
+\textbf{Relevé} & \textbf{Commande}\\ \hline
+Nom du poste & \texttt{hostname}\\ \hline
+Adresses et interfaces réseau & \texttt{ip -br a}\\ \hline
+Démarrage en mode UEFI & \texttt{ls /sys/firmware/efi}\quad (le dossier existe : mode UEFI)\\ \hline
+Vitesse de liaison, en Mbit/s & \texttt{cat /sys/class/net/}\textit{interface}\texttt{/speed}\quad (interface : voir \texttt{ip -br a})\\ \hline
+État du disque & \texttt{sudo smartctl -H /dev/sda}\quad (paquet smartmontools)\\ \hline
+Mémoire & \texttt{free -h}\\ \hline
+Températures & \texttt{sensors}\quad (paquet lm-sensors)\\ \hline
+Serveur SSH & \texttt{systemctl is-active ssh}\\ \hline
+\end{tabularx}}
+
+\vspace{8mm}
+{\large\bfseries Sommaire des séances}\par\vspace{2.5mm}
+{\small\grille
+\begin{tabularx}{\linewidth}{|L{14mm}|L{20mm}|L{28mm}|X|}
+\hline\titres
+\textbf{Page} & \textbf{Séance n°} & \textbf{Date} & \textbf{Objectif}\\ \hline
+\rangee\pageref{feuille-1} & & & \\ \hline
+\rangee\pageref{feuille-2} & & & \\ \hline
+\rangee\pageref{feuille-3} & & & \\ \hline
+\rangee\pageref{feuille-4} & & & \\ \hline
+\rangee\pageref{feuille-5} & & & \\ \hline
+\rangee\pageref{feuille-6} & & & \\ \hline
+\rangee\pageref{feuille-7} & & & \\ \hline
+\rangee\pageref{feuille-8} & & & \\ \hline
+\end{tabularx}}
+
+% ===================== Feuilles de séance =====================
+\feuille\feuille\feuille\feuille\feuille\feuille\feuille\feuille
+
+\end{document}
