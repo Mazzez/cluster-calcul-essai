@@ -17,7 +17,8 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | 1 | 7 oct. | Remise des cinq postes ; Debian 13.7 installé en mode UEFI sur les quatre nœuds ; disques effacés sans image, sur décision de la superviseure |
 | — | 14 oct. | Séance annulée : cours de rattrapage ce matin-là |
 | — | 21 et 28 oct. | Pas de séance : semaines de devoirs surveillés |
-| 2 | 4 nov. | Prévue : installation du maître ; horaire à fixer avec la superviseure |
+| — | 4 nov. | Pas de séance : le mercredi matin est occupé par des cours en période 2 ; séances désormais le lundi et le mardi, pendant la pause déjeuner |
+| 2 | *à compléter* | Prévue : installation du maître |
 
 ---
 
@@ -66,7 +67,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 - Le contenu d'origine des postes n'a pas à être conservé : disques effacés directement, sans image Clonezilla (Dr Ines Abdeljaoued-Tej).
 - Les deux Dell et deux HP sont les nœuds `noeud01` à `noeud04` ; le troisième HP sera le maître.
 
-**À faire à la séance suivante** (reporté au 4 novembre, la séance du 14 octobre ayant été annulée)
+**À faire à la séance suivante** (reporté à la séance 2 : la séance du 14 octobre a été annulée, puis l'horaire a changé en période 2)
 
 - [ ] Installer Debian 13.7 sur le maître, en mode UEFI : partition EFI de 512 Mo, `/` de 100 Go, `/home` sur le reste ; bureau Xfce, serveur SSH et utilitaires usuels ; nom `maitre`, adresse 172.20.0.1.
 - [ ] Débrancher les nœuds du réseau de l'école et les relier au switch du cluster ; adresses fixes 172.20.0.11 à 172.20.0.14.
@@ -80,6 +81,12 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 ## Mercredi 14 octobre 2026 — séance annulée
 
 Séance annulée : cours de rattrapage ce matin-là. Le travail prévu est reporté à la séance du 4 novembre. Les 21 et 28 octobre, semaines de devoirs surveillés, il n'y avait pas de séance.
+
+---
+
+## Lundi 2 novembre 2026 — nouvel horaire des séances
+
+Les emplois du temps de la période 2, valables du 30 octobre au 31 décembre 2026, placent des cours le mercredi matin dans les trois groupes de l'équipe (2A, 2B et 2D). Dr Ines Abdeljaoued-Tej a donc fixé les séances au lundi et au mardi, pendant la pause déjeuner, entre 13 h 20 et 14 h 20 : au plus une heure par séance, deux heures par semaine. La séance prévue le mercredi 4 novembre n'a pas lieu ; son programme passe à la séance 2.
 
 ---
 
