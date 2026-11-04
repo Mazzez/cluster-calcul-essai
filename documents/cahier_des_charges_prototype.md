@@ -2,180 +2,241 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Version révisée le 7 octobre 2026, après la première séance au labo 5
+> Version révisée le 4 novembre 2026, qui réunit le cahier des charges et le prototype conceptuel
 
 ---
 
-## En bref
+## 1. Introduction
 
-- **L'objet** : construire et étudier un prototype de cluster de calcul distribué au labo 5.
-- **L'accord** : obtenu de l'école le 30 septembre, il porte sur cinq postes de TP réservés au projet, l'installation de Linux et le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe.
-- **Les garanties** : réseau isolé, aucune modification matérielle, travail supervisé et documenté.
-- **Le résultat** : le 9 décembre, un rapport de recherche et le cahier des charges d'un cluster de calcul distribué plus puissant ; puis la restitution des postes à l'école, dans un état à convenir avec le service informatique.
+L'ESSAI est une école spécialisée en statistique et en analyse de l'information. La simulation et l'apprentissage automatique occupent une place croissante dans ses TP, ses projets de fin d'études et les activités de ses clubs. Ces calculs se font aujourd'hui sur des ordinateurs portables personnels ou sur des services en ligne gratuits.
 
----
+Le projet étudie une question : *des postes de TP existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour les calculs pratiqués à l'ESSAI ?* Pour y répondre, l'équipe construit un prototype au labo 5, depuis le 7 octobre 2026, et le soumet à des mesures. Ces mesures serviront à établir le cahier des charges d'un cluster de calcul distribué plus puissant, qui sera communiqué au conseil scientifique de l'ESSAI avec une synthèse du rapport de recherche.
 
-## 1. Contexte et objet
+L'école a donné son accord le 30 septembre 2026. Il porte sur cinq postes de TP réservés au projet, de deux modèles (2 Dell OptiPlex 3020 et 3 HP 280 G1 MT), sur l'installation de Linux et sur le prêt d'un switch Gigabit, de câbles réseau et, si nécessaire, d'un disque externe, pris sur le stock de l'école et rendus en fin de projet.
 
-L'ESSAI est une école spécialisée en statistique et en analyse de l'information. La simulation et l'apprentissage automatique occupent une place croissante dans les TP, les projets de fin d'études et les activités des clubs. Ces calculs se font aujourd'hui sur des ordinateurs portables personnels ou sur des services en ligne gratuits.
+Le document suit la démarche d'un cahier des charges fonctionnel (norme NF EN 16271) : il exprime le besoin et ses critères de vérification (§ 2 et 3), puis décrit l'existant et la solution retenue (§ 4 à 8).
 
-Le projet étudie une question : **Des postes existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour ces calculs ?** Pour répondre à cette question, ce projet est mené par une équipe de trois étudiants, sous la supervision de Dr Ines Abdeljaoued-Tej. Ses résultats serviront à établir le cahier des charges d'un cluster de calcul distribué plus puissant.
+## 2. Expression du besoin
 
-Il s'agit de fixer les objectifs, les exigences, les moyens mis à disposition par l'école et l'organisation du prototype. La solution technique et le calendrier sont décrits dans le document « Prototype conceptuel », remis avec celui-ci.
+**Calculs visés.** Le prototype vise les calculs faits de tâches indépendantes, que chaque nœud traite sans échanger avec les autres : les simulations de Monte Carlo et les études de simulation ; le bootstrap et les autres méthodes de rééchantillonnage ; la validation croisée et la recherche d'hyperparamètres en apprentissage automatique. Ces calculs sollicitent peu le réseau et se découpent en un grand nombre de petites tâches. Sont hors du périmètre : l'apprentissage profond, faute de carte graphique adaptée ; les calculs qui échangent sans cesse des données entre machines ; les données trop volumineuses pour la mémoire d'un seul nœud.
 
----
+**Exigences.** Le tableau 1 énonce les fonctions attendues du prototype (FS) et les contraintes qu'il doit respecter (FC). Pour chacune, il fixe un critère d'appréciation, le niveau visé et sa flexibilité, de F0 (impératif) à F3 (très négociable). Un niveau non atteint reste un résultat de la recherche : il est mesuré et expliqué dans le rapport.
 
-## 2. Objectifs mesurables
+%% Tableau : Exigences du prototype | 7 31 32 22 8 %%
 
-Chaque axe de la recherche a un objectif chiffré. Ces seuils servent de référence : un seuil non atteint est aussi un résultat, mesuré et expliqué dans le rapport.
+| Réf. | Exigence | Critère d'appréciation | Niveau | Flex. |
+|---|---|---|---|---|
+| FS1 | Lancer depuis le maître un calcul R ou Python réparti sur 1 à 4 nœuds, selon la puissance de chacun | Efficacité parallèle $E$ d'une simulation de Monte Carlo (§ 3) ; durée de cette simulation sur chaque modèle | ≥ 80 % ; valeur mesurée | F1 |
+| FS2 | Offrir un espace de travail partagé | Mêmes fichiers et mêmes droits sur chaque nœud | Tous les nœuds | F0 |
+| FS3 | Limiter la mémoire de chaque tâche, selon le modèle du nœud | Sort d'une tâche qui dépasse sa limite | Arrêtée, sans bloquer le nœud | F0 |
+| FS4 | Fournir des modèles de scripts R et Python et un guide d'utilisation court | Prise en main par les utilisateurs pilotes ; temps de calcul gagné | Valeur mesurée | F2 |
+| FS5 | Gérer une file d'attente entre plusieurs utilisateurs (Slurm) | Calculs de plusieurs utilisateurs exécutés à tour de rôle | Si le calendrier le permet | F3 |
+| FC1 | Relier les postes par un réseau dédié, sans lien permanent avec celui de l'école ni avec Internet | Débit entre deux postes ; paquets perdus ; débit de tous les nœuds vers le maître en même temps | ≥ 900 Mbit/s ; 0 % ; valeur mesurée | F1 |
+| FC2 | Rester stable sous charge prolongée | Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos | ≥ 4 sur 5 ; aucun ; < 80 °C ; ≥ 3 Gio par Dell et ≥ 1,3 Gio par HP | F1 |
+| FC3 | Installer et réinstaller les postes de façon automatisée | Postes installés ; durée de réinstallation d'un nœud par un volontaire | Tous ; ≤ 45 min | F1 |
+| FC4 | Protéger le cluster | Accès à distance ; connexions entre postes ; droits d'administration | Aucun ; SSH par clé ; réservés à l'équipe | F0 |
 
-Le cluster compte cinq postes de deux modèles : un HP 280 G1 MT comme maître et quatre nœuds de calcul, les deux Dell OptiPlex 3020 et deux HP 280 G1 MT (§ 5).
+S'y ajoutent quatre contraintes impératives (F0) : utiliser les postes existants, sans aucune modification matérielle ; n'employer que des logiciels libres et gratuits, aux versions figées pendant les mesures ; ne traiter que des données simulées ou publiques ; ne rien coûter à l'école.
 
-%% Tableau : Objectifs mesurables | 8 16 46 30 %%
+## 3. Méthodologie
 
-| Réf. | Axe | Indicateur | Cible |
-|---|---|---|---|
-| O1 | Réseau | Débit entre deux postes (iperf3) ; paquets perdus (ping) ; débit de tous les nœuds vers le maître en même temps | ≥ 900 Mbit/s ; 0 % ; valeur mesurée |
-| O2 | Stabilité | Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos | ≥ 4 sur 5 ; aucun ; < 80 °C ; ≥ 3 Gio par Dell et ≥ 1,3 Gio par HP |
-| O3 | Déploiement | Postes installés ; durée de réinstallation d'un nœud par un volontaire | Tous, au plus tard le 14 oct. ; ≤ 45 min |
-| O4 | Performance | Efficacité parallèle d'une simulation de Monte Carlo, de 1 à 4 nœuds ; durée de cette simulation sur chaque modèle de poste | ≥ 80 % ; valeur mesurée |
+Chaque critère du tableau 1 est mesuré sur le prototype, au labo 5 ; chaque séance est consignée dans un journal de bord. Les mesures portent sur six axes :
 
-Les nœuds de calcul n'ont pas tous la même puissance. L'efficacité parallèle compare donc la vitesse du cluster à la somme des vitesses de ses nœuds, chacun mesuré seul sur la même simulation :
+- **Réseau (FC1)** : vitesse de liaison de chaque poste ; débit (iperf3) entre deux postes, puis de tous les nœuds à la fois vers le maître ; pertes et latence (ping).
+- **Stabilité (FC2)** : charge prolongée (stress-ng) ; charge, mémoire libre et température (lm-sensors) relevées chaque minute sur chaque poste ; état des disques (SMART) à chaque séance ; plantages consignés au journal.
+- **Performance (FS1)** : une même simulation de Monte Carlo, exécutée cinq fois par configuration. Le nombre de processus est d'abord testé sur chaque modèle : de 1 à 4 sur un Dell, qui n'a pas d'hyper-threading ; 2 ou 4 sur un HP. La simulation tourne ensuite sur chaque nœud seul, puis sur 2, 3 et 4 nœuds ajoutés dans un ordre fixe : Dell, Dell, HP, HP. Second cas : la validation croisée d'un modèle d'apprentissage automatique.
+- **Comparaison des modèles** : la même simulation et la même validation croisée sur un Dell seul et sur un HP seul, pour chiffrer ce qu'apportent 4 cœurs et 4 Go face à 2 cœurs et 2 Go.
+- **Déploiement (FC3)** : chronométrage de chaque installation, et d'une réinstallation confiée à un volontaire, guide en main.
+- **Usage (FS4)** : auprès des utilisateurs pilotes, temps de prise en main, temps de calcul gagné et difficultés rencontrées.
+
+**Calcul de l'efficacité parallèle.** Les nœuds n'ont pas tous la même puissance. L'efficacité compare donc la vitesse du cluster à la somme des vitesses de ses nœuds, chacun mesuré seul sur la même simulation :
 
 $$E = \frac{1/T_{\text{cluster}}}{\sum_i 1/T_i}$$
 
-où $T_i$ est la durée de la simulation sur le nœud $i$ seul et $T_{\text{cluster}}$ sa durée sur les nœuds réunis, la somme portant sur les nœuds utilisés. Par exemple, si un Dell seul met 16 minutes et un HP seul 24 minutes, les quatre nœuds réunis mettraient 4 min 48 s dans le cas idéal ; une efficacité de 80 % correspond à 6 minutes au plus. Avec des nœuds identiques, $E$ est simplement le gain de vitesse divisé par le nombre de nœuds.
+où $T_i$ est la durée de la simulation sur le nœud $i$ seul et $T_{\text{cluster}}$ sa durée sur les nœuds réunis, la somme portant sur les nœuds utilisés. Par exemple, si un Dell seul met 16 minutes et un HP seul 24 minutes, les quatre nœuds réunis mettraient 4 min 48 s dans le cas idéal ; une efficacité de 80 % correspond à 6 minutes au plus. Avec des nœuds identiques, $E$ est le gain de vitesse divisé par le nombre de nœuds. La courbe d'accélération est aussi tracée en nombre de processus, de 1 jusqu'au total du cluster.
 
----
+## 4. Étude de l'existant
 
-## 3. Périmètre
+Les cinq postes attribués sont des postes de TP du labo 5, de deux modèles (tableau 2).
 
-**Inclus**
+%% Tableau : Caractéristiques des postes, relevées sur un poste de chaque modèle | 20 40 40 %%
 
-- la construction d'un cluster de 5 postes (1 maître et 4 nœuds de calcul), reliés par un réseau dédié ;
-- l'installation et la configuration des logiciels, tous libres et gratuits ;
-- les mesures prévues au § 2, dont la comparaison des deux modèles de postes et l'accueil de quelques utilisateurs pilotes ;
-- la documentation, le rapport de recherche, la restitution des postes et le cahier des charges d'un cluster de calcul distribué plus puissant.
-
-**Exclus**
-
-- toute modification matérielle des postes ;
-- le traitement de données personnelles ;
-- l'apprentissage profond et, plus généralement, le calcul sur carte graphique.
-
----
-
-## 4. Exigences
-
-Toutes les exigences sont obligatoires, sauf mention « souhaitable ». Le prototype conceptuel décrit la solution retenue pour chacune.
-
-### Exigences fonctionnelles
-
-%% Tableau : Exigences fonctionnelles | 10 90 %%
-
-| Réf. | Exigence |
-|---|---|
-| EF-01 | Lancer, depuis le poste maître, un calcul R ou Python réparti sur un nombre de nœuds choisi, de 1 à 4, en tenant compte de la puissance de chaque nœud |
-| EF-02 | Offrir un espace de travail partagé, accessible depuis tous les nœuds |
-| EF-03 | Limiter la mémoire de chaque tâche, selon le modèle du nœud : une tâche trop gourmande est arrêtée sans bloquer le nœud |
-| EF-04 | Fournir des modèles de scripts R et Python et un guide d'utilisation court |
-| EF-05 | Gérer une file d'attente entre plusieurs utilisateurs avec l'ordonnanceur Slurm (souhaitable) |
-
-### Exigences techniques et de sécurité
-
-%% Tableau : Exigences techniques et de sécurité | 10 90 %%
-
-| Réf. | Exigence |
-|---|---|
-| ET-01 | Système Linux stable, choisi par l'équipe : Debian 13, pour les raisons données dans le prototype conceptuel ; versions figées pendant les mesures |
-| ET-02 | Nœuds de calcul sans interface graphique ; interface légère sur le maître, lancée à la demande |
-| ET-03 | Réseau isolé : aucun lien permanent avec le réseau de l'école ni avec Internet |
-| ET-04 | Adresses fixes, sans serveur DHCP, dans une plage distincte de celles du réseau de l'école |
-| ET-05 | Connexions entre postes par SSH avec clé uniquement ; droits d'administration réservés à l'équipe |
-| ET-06 | Aucun accès à distance ; aucun service accessible depuis l'extérieur du cluster |
-| ET-07 | Réinstallation automatisée d'un nœud, en moins de 45 minutes |
-| ET-08 | Sauvegarde, en fin de séance, des configurations, de l'espace partagé et des mesures sur un support externe ; image du poste maître une fois configuré |
-
----
-
-## 5. Moyens mis à disposition
-
-%% Tableau : Moyens mis à disposition par l'école | 27 14 11 48 %%
-
-| Moyen | Quantité | Dès le | Précisions |
-|---|---|---|---|
-| Postes de TP, avec un écran et un clavier | 5 (1 maître et 4 nœuds) | 7 oct. | Réservés au projet et installés au labo 5 : 2 Dell OptiPlex 3020 (Core i5-4570, 4 Go) et 3 HP 280 G1 MT (Core i3-4160, 2 Go) |
-| Switch Gigabit 16 ports | 1 | 7 oct. | Prêt sur le stock de l'école |
-| Câbles réseau RJ45, catégorie 5e ou 6, de 2 à 3 m | 6 | 7 oct. | Prêt sur le stock de l'école ; un par poste, plus un de réserve |
-| Disque dur externe USB | 1, si nécessaire | 7 oct. | Prêt sur le stock de l'école (500 Go au moins), pour les sauvegardes du cluster : configurations, espace partagé, mesures et image du maître |
-
-**Moyens apportés par l'équipe** : les clés USB (installation et dépôt local de logiciels), les ordinateurs portables utilisés pour la préparation, et tous les logiciels, libres et gratuits (Debian, R, Python, Slurm, Ansible, Clonezilla).
-
-**Coût pour l'école** : le switch, les câbles et le disque externe sont prêtés sur le stock de l'école et rendus en fin de projet. Les postes ne sont allumés que pendant les séances, sauf tests d'endurance convenus avec l'administration : leur consommation électrique reste comparable à celle d'un TP.
-
----
-
-## 6. Organisation et responsabilités
-
-%% Tableau : Rôles et responsabilités | 33 67 %%
-
-| Acteur | Rôle |
-|---|---|
-| Dr Ines Abdeljaoued-Tej, superviseure | Encadrement scientifique ; supervision des séances ; validation de chaque étape |
-| L'équipe : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi | Préparation, installation et administration du prototype ; mesures ; documentation ; restitution des postes |
-| Mme Mariem Ghazouani | Attribution des postes, de la salle et des moyens ; accord pour les tests d'endurance |
-
-Les séances ont lieu le mercredi matin au labo 5, sous la supervision de Dr Abdeljaoued-Tej.
-
----
-
-## 7. Les livrables
-
-**Les livrables sont les suivants :**
-
-- le prototype en service ;
-- la documentation : guide d'installation, guide d'utilisation et configurations versionnées ;
-- le journal de bord de chaque séance ;
-- un point d'étape d'une page, adressé à la superviseure, à l'administration et au service informatique ;
-- le rapport de recherche, remis à la superviseure le 9 décembre ;
-- le cahier des charges d'un cluster de calcul distribué plus puissant, communiqué avec une synthèse du rapport au conseil scientifique de l'ESSAI.
-
----
-
-## 8. Risques et mesures de prévention
-
-%% Tableau : Risques et mesures de prévention | 34 66 %%
-
-| Risque | Mesure de prévention |
-|---|---|
-| Postes de deux modèles, de puissance et de mémoire différentes | Tâches réparties selon la puissance de chaque nœud ; efficacité rapportée à la capacité des nœuds (§ 2) ; comparaison des deux modèles exploitée pour le cahier des charges d'un cluster plus puissant |
-| Liaison réseau limitée à 100 Mbit/s, constatée sur un HP et sur un Dell | Câbles de catégorie 5e ou 6 et switch Gigabit ; vitesse de liaison contrôlée sur chaque poste, en priorité sur le maître |
-| Panne d'un poste ancien (disque, alimentation) | État des disques contrôlé à chaque séance ; le prototype fonctionne avec un nœud de moins ; panne signalée au service informatique |
-| Retard sur le calendrier | Travail technique terminé le 25 novembre ; séance de marge le 2 décembre |
-
----
-
-%% place 26 %%
-
-## 9. État des décisions
-
-Le projet a reçu l'accord de l'école le 30 septembre 2026. Le tableau fait le point sur les décisions présentées lors de cette réunion.
-
-%% Tableau : État des décisions | 7 58 35 %%
-
-| N° | Décision | État |
+| Composant | Dell OptiPlex 3020 | HP 280 G1 MT |
 |---|---|---|
-| 1 | Attribution de postes de TP réservés au projet | Accordée : cinq postes, 2 Dell et 3 HP, remis le 7 oct. |
-| 2 | Autorisation d'effacer les disques des postes attribués et d'y installer Linux, après sauvegarde | Accordée. Le 7 oct., la superviseure a précisé que le contenu d'origine n'avait pas à être conservé : disques effacés sans sauvegarde |
-| 3 | Prêt du switch, des câbles et, si nécessaire, du disque externe, sur le stock de l'école | Accordé |
-| 4 | Postes allumés une nuit lors d'un test d'endurance (facultatif) | À demander avant le 11 nov. |
-| 5 | Choix du système d'exploitation | Laissé à l'équipe : Debian 13, justifié dans le prototype conceptuel |
-| 6 | Contact avec le service informatique | Assuré en cas de besoin |
+| Nombre | 2 | 3 |
+| Processeur | Intel Core i5-4570 : 4 cœurs, 4 threads, 3,2 GHz (3,6 GHz en turbo) | Intel Core i3-4160 : 2 cœurs, 4 threads, 3,6 GHz |
+| Mémoire vive | 4 Go | 2 Go, dont 1,77 Gio utilisables |
+| Disque | Le même que les HP (relevé sur `noeud01`) | Seagate ST500DM002, 500 Go à 7 200 tr/min, âgé d'une dizaine d'années |
+| Carte réseau | Gigabit | Gigabit Realtek |
+| Carte graphique | Intel HD 4600 intégrée | Intel HD 4400 intégrée |
+| Système d'origine | Windows 7, démarrage en mode Legacy | Ubuntu 22.04, démarrage en mode UEFI |
 
----
+Trois constats orientent la solution :
+
+- **Mémoire** : avec un système allégé, il reste environ 3,3 Gio libres sur un Dell et 1,3 Gio sur un HP. La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud.
+- **Disques** : ces disques durs anciens sont lents, et leur état doit être suivi.
+- **Réseau** : les cartes sont Gigabit, mais la liaison n'atteignait que 100 Mbit/s sur un HP, puis sur `noeud01` le 7 octobre ; câbles et switch sont à contrôler.
+
+Restent à relever sur chaque poste : la vitesse de liaison sur le switch du cluster, l'état du disque (SMART) et, pour les Dell, la mémoire utilisable.
+
+## 5. Architecture de la solution
+
+%% Figure : Architecture du prototype %%
+
+```mermaid
+flowchart LR
+    ECOLE["Réseau de l'école<br/>aucun lien permanent"]
+    subgraph CLUSTER["Réseau du cluster : 172.20.0.0/24"]
+        M["Poste maître<br/>HP 280 G1 MT<br/>maitre, 172.20.0.1<br/>répartition des calculs, espace partagé,<br/>dépôt de logiciels, supervision"]
+        SW["Switch Gigabit<br/>8 ports"]
+        N1["noeud01 · Dell OptiPlex 3020 · 172.20.0.11"]
+        N2["noeud02 · HP 280 G1 MT · 172.20.0.12"]
+        N3["noeud03 · HP 280 G1 MT · 172.20.0.13"]
+        N4["noeud04 · Dell OptiPlex 3020 · 172.20.0.14"]
+        M --- SW
+        SW --- N1
+        SW --- N2
+        SW --- N3
+        SW --- N4
+    end
+    ECOLE ~~~ CLUSTER
+    classDef externe stroke-dasharray: 6 4
+    class ECOLE externe
+```
+
+Le cluster relie cinq postes par un switch Gigabit qui lui est réservé (figure 1). Un HP sert de poste maître et ne calcule pas ; les deux Dell et les deux autres HP sont les nœuds de calcul. Les adresses sont fixes et les noms des postes sont déclarés dans `/etc/hosts`, identique sur tous les postes : le cluster n'a besoin ni de serveur DHCP ni de serveur DNS. La plage 172.20.0.0/24 reste à confirmer comme distincte de celles de l'école.
+
+%% Figure : Traitement d'un calcul par le cluster %%
+
+```mermaid
+flowchart TD
+    A(["Script et données déposés dans /home"]) --> B["Découpage en tâches, bien plus<br/>nombreuses que les processus"]
+    B --> C["Une tâche envoyée<br/>à chaque processus libre"]
+    C --> D["Exécution sur un nœud,<br/>dans sa limite de mémoire"]
+    D --> E{"Limite dépassée ?"}
+    E -- non --> F["Résultat écrit dans /home"]
+    E -- oui --> G["Tâche arrêtée et signalée,<br/>nœud toujours disponible"]
+    F --> H{"Reste-t-il des tâches ?"}
+    G --> H
+    H -- oui --> C
+    H -- non --> I(["Résultats rassemblés par le maître"])
+```
+
+Un calcul suit le trajet de la figure 2. L'utilisateur part d'un modèle de script fourni, en R ou en Python, qu'il place avec ses données dans son répertoire de l'espace partagé. Le calcul est découpé en beaucoup plus de tâches que de processus : dès qu'un processus termine une tâche, il en reçoit une autre. Les Dell, plus rapides, traitent ainsi davantage de tâches que les HP, et tous les nœuds restent occupés presque jusqu'à la fin. La distribution se fait d'abord avec GNU Parallel, qui envoie les tâches par SSH avec un nombre de processus fixé pour chaque nœud : un seul utilisateur à la fois, ce qui suffit aux mesures. Slurm, l'ordonnanceur des centres de calcul, prend ensuite le relais si le calendrier le permet : il attribue les nœuds aux calculs de plusieurs utilisateurs, à tour de rôle, selon les cœurs et la mémoire déclarés pour chacun.
+
+## 6. Rôle de chaque poste et protocoles d'échange
+
+Le maître organise et conserve ; les nœuds calculent (tableau 3).
+
+%% Tableau : Rôle de chaque poste | 19 40.5 40.5 %%
+
+| | Poste maître | Nœuds de calcul |
+|---|---|---|
+| Système et logiciels | Debian 13, bureau léger Xfce lancé à la demande ; Ansible, Git, GNU Parallel ; R et Python, pour préparer les scripts et assembler les résultats | Debian 13, sans interface graphique ; R et Python avec leurs bibliothèques de calcul ; outils de relevé (lm-sensors, smartmontools) |
+| Services au démarrage | Serveur NFS ; serveur de temps (chrony) ; MUNGE et contrôleur Slurm (`slurmctld`) ; serveur SSH | Client NFS ; heure prise sur le maître (chrony) ; MUNGE et démon Slurm (`slurmd`) ; serveur SSH ; relevés automatiques |
+| Données conservées | Espace de travail partagé (`/home`) ; dépôt de logiciels, mesures et dépôt Git (`/srv`) ; copie sur un support externe en fin de séance | Aucune donnée propre : le système, les fichiers temporaires des tâches et les journaux |
+| Administration | Configure tous les postes avec Ansible, par SSH ; seul poste où entrent et sortent les fichiers (clé USB) | Configurés depuis le maître, jamais à la main |
+| En cas de panne | Le cluster s'arrête ; restauration depuis l'image du maître et la dernière sauvegarde | Le cluster continue avec un nœud de moins ; réinstallation en moins de 45 minutes |
+
+Le maître est allumé en premier, car les nœuds en dépendent pour l'heure, l'espace partagé et Slurm ; à l'arrêt, les nœuds s'éteignent d'abord, puis le maître, après la sauvegarde de fin de séance.
+
+%% Tableau : Protocoles d'échange | 18 16 36 30 %%
+
+| Échange | Sens | Contenu | Protocole |
+|---|---|---|---|
+| Configuration et lancement des tâches | Maître → nœuds | Configuration et installation des logiciels (Ansible) ; lancement des tâches (GNU Parallel) | SSH, port TCP 22, par clé |
+| File d'attente | Maître ↔ nœuds | Soumission des calculs, attribution des nœuds, état des tâches | Slurm, ports TCP 6817 et 6818 ; messages authentifiés par MUNGE |
+| Espace partagé | Maître ↔ nœuds | Scripts, données et résultats (`/home`) | NFS v4, port TCP 2049 |
+| Dépôt de logiciels | Maître → nœuds | Paquets Debian et bibliothèques R et Python (`/srv/depot`, lecture seule) | NFS v4, port TCP 2049 |
+| Relevés | Nœuds → maître | Charge, mémoire, température, état des disques (`/srv/mesures`) | NFS v4, port TCP 2049 |
+| Heure | Maître → nœuds | Heure de référence du cluster | NTP (chrony), port UDP 123 |
+| Fichiers des utilisateurs | Utilisateur ↔ maître | Scripts, données et résultats | Clé USB, sur le maître seulement |
+
+Pendant un calcul, les nœuds n'échangent aucune donnée entre eux : tout passe par le maître et par l'espace partagé. L'heure commune est indispensable : MUNGE rejette les messages dont l'horodatage est trop décalé, et les relevés des différents postes doivent pouvoir être comparés.
+
+## 7. Choix techniques
+
+- **Debian 13 plutôt qu'Ubuntu Server LTS** : son installation minimale se limite à l'essentiel, alors qu'Ubuntu Server, qui en est dérivé, ajoute par défaut snapd et cloud-init, inutiles sur un réseau isolé et superflus sur des postes de 2 Go ; les deux fournissent R, Python et Slurm.
+- **Installation hors ligne, depuis l'image DVD de Debian 13.7** : le serveur SSH, le client NFS et le bureau Xfce s'installent sans réseau ; les autres logiciels viennent d'un dépôt local copié sur le maître, aux mêmes versions sur tous les postes.
+- **Tous les postes en mode UEFI** : une seule recette de partitionnement pour l'installation automatisée ; les Dell ont été passés en mode UEFI.
+- **Maître sur un HP** : les deux Dell, plus puissants, sont réservés au calcul ; les nœuds disposent ainsi de 12 cœurs et 16 threads, contre 10 cœurs si un Dell servait de maître.
+- **Interface graphique sur le maître seulement, en version légère** : avec GNOME, 1,1 Gio sont déjà occupés au repos sur un HP.
+- **Limite de mémoire par tâche, sans swap** : la limite est appliquée par le noyau (cgroups) ; aucune partition d'échange n'est créée, car un poste qui swappe sur ces disques devient inutilisable.
+- **Configuration par Ansible, depuis un dépôt Git** : les postes sont configurés à l'identique et réinstallables à la demande. Les comptes sont créés avec les mêmes identifiants (UID) sur tous les postes ; sans cela, les droits sur l'espace partagé différeraient d'un poste à l'autre.
+- **Espace de travail servi par le maître en NFS** : les mêmes fichiers et les mêmes clés SSH sur tous les postes, et des nœuds réinstallables sans perte de données.
+
+## 8. Arborescence des fichiers
+
+Tous les postes suivent l'arborescence standard de Linux (norme FHS, annexe A). Cinq répertoires portent le fonctionnement du cluster :
+
+- `/home` : sur le maître, l'espace de travail partagé, sur sa propre partition, exporté en NFS ; les nœuds le montent et n'ont pas de `/home` local.
+- `/srv` : sur le maître, le dépôt de logiciels (`/srv/depot`, exporté en lecture seule), les relevés et résultats de mesure (`/srv/mesures`) et le dépôt Git (`/srv/git`) ; les nœuds montent `/srv/depot` et `/srv/mesures`.
+- `/etc` : la configuration du système et des services (`/etc/hosts`, `/etc/exports` sur le maître, `/etc/fstab` sur les nœuds, `/etc/slurm`, `/etc/munge`, `/etc/chrony`, `/etc/ssh`), écrite par Ansible depuis le dépôt Git, jamais à la main.
+- `/opt/cluster` : les scripts de relevé et de mesure et les modèles de scripts R et Python, copiés à l'identique sur chaque poste par Ansible.
+- `/tmp` : remis sur le disque local (`systemctl mask tmp.mount`), car Debian 13 le place en mémoire, jusqu'à la moitié de la RAM.
+
+**Partitions.** Chaque disque de 500 Go a une partition EFI de 512 Mo. Sur le maître, `/` occupe 100 Go et `/home` le reste, environ 400 Go : une réinstallation du système ne touche pas aux données des utilisateurs, et un espace partagé plein ne bloque pas le système. Sur les nœuds, `/` occupe tout le reste du disque. Aucun poste n'a de partition d'échange (§ 7).
+
+## 9. Discussion
+
+**Premiers résultats.** Les quatre nœuds ont été installés le 7 octobre, depuis une clé USB dont l'image avait été vérifiée octet par octet. Deux enseignements en ressortent. Le mode de démarrage doit être contrôlé avant chaque installation : lancée par erreur en mode Legacy, la première installation de `noeud01` ne démarrait pas ; l'installateur doit afficher son menu UEFI. Les comptes créés à l'installation diffèrent d'un nœud à l'autre et ont tous les droits d'administration : Ansible les remplacera par des comptes identiques, et l'administration sera réservée à l'équipe. Sur décision de la superviseure, les disques ont été effacés sans image préalable ; l'état dans lequel les postes seront rendus est à convenir avec le service informatique.
+
+**Limites.** Le prototype ne compte que quatre nœuds : au-delà, l'évolution de l'efficacité sera extrapolée, et non mesurée. Tout le trafic de l'espace partagé passe par le maître : le débit qu'il reçoit de tous les nœuds à la fois dira si un cluster plus grand doit confier le stockage à un poste distinct. Les disques sont anciens : leur état est relevé à chaque séance, et la panne d'un nœud n'arrête pas le cluster. Enfin, les séances durent au plus une heure, le lundi et le mardi pendant la pause déjeuner : les mesures, préparées et scriptées à l'avance, doivent tenir dans ce créneau, et le test d'endurance demande une nuit, avec l'accord de l'école.
+
+**Perspectives.** Les mesures fixeront les principaux paramètres du cluster plus puissant : l'efficacité obtenue de 1 à 4 nœuds indiquera le gain à attendre de nœuds supplémentaires ; la comparaison des deux modèles chiffrera l'effet du nombre de cœurs et de la mémoire, donc la configuration de chaque nœud ; les mesures du réseau diront si un réseau Gigabit suffit ; l'usage des utilisateurs pilotes orientera le choix des logiciels.
 
 ## 10. Conclusion
 
-Ce prototype permettra d'établir, mesures à l'appui, si des postes existants, reliés par un réseau dédié, peuvent former un cluster de calcul stable et utile. Il sera mené au labo 5 du 7 octobre au 9 décembre 2026, sans dépense pour l'école et sur un réseau isolé.
+Le prototype répondra à la question de recherche par des mesures, selon des critères fixés à l'avance (tableau 1) et une méthode reproductible (§ 3). Les prochaines séances installeront le maître et relieront les postes au switch du cluster ; suivront les mesures, puis les calculs des utilisateurs pilotes. Le rapport de recherche sera remis le 9 décembre : que les niveaux visés soient atteints ou non, ses résultats fonderont le cahier des charges du cluster de calcul distribué plus puissant.
 
-Ses résultats serviront de base au cahier des charges d'un cluster de calcul distribué plus puissant : les besoins en mémoire, en réseau et en puissance de calcul y seront précisés à partir de mesures faites à l'école, sur les calculs qui y sont pratiqués ; la comparaison des deux modèles de postes du prototype éclairera le choix du matériel. Ce cahier des charges sera communiqué au conseil scientifique de l'ESSAI avec une synthèse du rapport de recherche.
+%% saut de page %%
+
+## Annexe
+
+### A. Arborescence standard des postes
+
+Les répertoires propres au cluster (`/etc`, `/home`, `/opt`, `/srv`, `/tmp`) sont décrits au § 8. Le tableau ci-dessous donne les autres répertoires de la norme FHS et leur usage dans le cluster ; ceux marqués d'un astérisque sont virtuels : le noyau les crée en mémoire à chaque démarrage, ils n'occupent pas le disque.
+
+%% Tableau : Autres répertoires de l'arborescence et usage dans le cluster | 16 36 48 %%
+
+| Répertoire | Contenu | Usage dans le cluster |
+|---|---|---|
+| `/` | Racine : point de départ de toute l'arborescence | Partition principale du disque local de chaque poste (ext4) |
+| `/bin`, `/lib`, `/sbin` | Commandes de base, bibliothèques partagées et commandes d'administration ; sur Debian 13, liens vers `/usr/bin`, `/usr/lib` et `/usr/sbin` | Identiques sur tous les postes |
+| `/boot` | Noyau Linux et chargeur de démarrage (GRUB) | Local à chaque poste ; version du noyau figée pendant les mesures |
+| `/dev`\* | Fichiers de périphériques : disque (`/dev/sda`), clé USB, carte réseau | Créés automatiquement (udev) ; la clé USB n'est branchée que sur le maître |
+| `/proc`\* | État du noyau et des processus en cours | Source des relevés de charge (`/proc/loadavg`) et de mémoire (`/proc/meminfo`) |
+| `/root` | Répertoire personnel de l'administrateur (`root`) | Inutilisé : l'équipe administre avec `sudo`, depuis des comptes nominatifs |
+| `/run`\* | Données d'exécution des services : sockets, numéros de processus | Par exemple la socket de MUNGE ; vidé à chaque démarrage |
+| `/sys`\* | Vue du matériel et des réglages du noyau | Températures (`/sys/class/hwmon`) ; limites de mémoire des tâches (cgroups, `/sys/fs/cgroup`) |
+| `/usr` | Programmes et bibliothèques installés par les paquets | R, Python, Slurm et leurs dépendances, aux mêmes versions sur tous les postes |
+| `/var` | Données variables | Journaux (`/var/log`), état des services dont Slurm (`/var/lib`), cache des paquets (`/var/cache/apt`) ; local à chaque poste |
+
+### B. Glossaire
+
+%% Tableau : Glossaire | 18 82 %%
+
+| Terme | Définition |
+|---|---|
+| Ansible | Outil qui configure plusieurs postes à l'identique, par SSH, à partir de fichiers de description (*playbooks*) |
+| cgroups | Mécanisme du noyau Linux qui limite les ressources d'un groupe de processus, ici la mémoire de chaque tâche |
+| chrony | Service qui synchronise l'heure des postes, par le protocole NTP |
+| DHCP, DNS | Services réseau qui attribuent automatiquement les adresses des postes (DHCP) et traduisent leurs noms en adresses (DNS) |
+| FHS | *Filesystem Hierarchy Standard* : norme qui fixe l'arborescence des répertoires des systèmes Linux |
+| Gio | Gibioctet : $2^{30}$ octets, soit environ 1,07 Go ; unité des quantités de mémoire affichées par Linux |
+| GNU Parallel | Outil qui exécute des tâches en parallèle, sur un ou plusieurs postes |
+| iperf3 | Outil qui mesure le débit entre deux machines d'un réseau |
+| Legacy, UEFI | Modes de démarrage d'un PC : Legacy reprend l'ancien BIOS ; UEFI, le mode actuel, démarre depuis une partition EFI |
+| lm-sensors | Outil qui relève la température du processeur et des autres composants |
+| MUNGE | Service qui authentifie les messages échangés par Slurm, grâce à une clé commune à tous les postes et à l'horodatage |
+| NFS | *Network File System* : partage de fichiers en réseau ; les nœuds accèdent aux répertoires du maître comme à des répertoires locaux |
+| Processus | Programme en cours d'exécution ; chaque processus d'un nœud traite une tâche à la fois |
+| Slurm | Ordonnanceur des centres de calcul : il tient une file d'attente et attribue les nœuds aux calculs |
+| SMART | Autodiagnostic intégré aux disques durs, qui signale leur usure ; smartmontools en lit les résultats |
+| SSH | *Secure Shell* : protocole de connexion chiffrée entre deux machines |
+| stress-ng | Outil qui soumet un poste à une charge prolongée |
+| Swap | Espace disque utilisé comme complément de la mémoire vive |
+| Tâche | Partie indépendante d'un calcul, traitée par un processus |
+| Thread | Fil d'exécution ; l'hyper-threading permet à un cœur d'en exécuter deux à la fois |
+| UID | Identifiant numérique d'un compte sous Linux |
+| Xfce, GNOME | Environnements de bureau (interfaces graphiques) de Linux : GNOME est celui de Debian par défaut, Xfce est plus léger |
