@@ -20,6 +20,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | 2 | 3 nov. | Debian 13.7 installé en mode UEFI sur le maître : `/` de 100 Go, `/home` de 400 Go, bureau Xfce et serveur SSH ; contrôles après installation à faire |
 | — | 4 nov. | Pas de séance : le mercredi matin est occupé par des cours en période 2 ; séances désormais le lundi et le mardi, pendant la pause déjeuner |
 | 3 | 9 nov. | Contrôles des cinq postes sur le switch du cluster ; premier test de stabilité : 15 min de charge sans plantage ni ralentissement thermique, 68 °C au plus ; liaison à 100 Mbit/s sur les cinq postes, le switch prêté étant un modèle 10/100 ; heure et fuseau corrigés sur le maître, à corriger sur les nœuds |
+| 4 | 10 nov. | Fuseau horaire corrigé et contrôles complétés sur les quatre nœuds ; adresses fixes 172.20.0.1 et 172.20.0.11 à 172.20.0.14 ; 0 % de pertes au ping du maître vers chaque nœud |
 
 ---
 
@@ -144,9 +145,9 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
   - `free -h` : ligne `Swap` à `0B` ;
   - `systemctl is-active ssh` : `active` ;
   - `sudo ls /boot/efi/EFI` : `debian` et `BOOT` ; si `BOOT` manque, lancer `sudo dpkg-reconfigure grub-efi-amd64` et répondre *Yes* à « Force extra installation to the EFI removable media path? ».
-- [ ] Débrancher les nœuds du réseau de l'école et les relier au switch du cluster ; adresses fixes 172.20.0.11 à 172.20.0.14. Nœuds reliés au switch le 9 novembre (séance 3) ; adresses fixes à faire.
-- [ ] Faire sur `noeud02`, `noeud03` et `noeud04` les vérifications faites sur `noeud01` : nom, adresse, mode de démarrage, liaison, serveur SSH. En partie le 9 novembre (séance 3).
-- [ ] Relever sur chaque poste la vitesse de liaison sur le switch du cluster, l'état du disque (SMART) et son modèle (`lsblk -d -o NAME,MODEL`), ainsi que la mémoire utilisable des Dell. En partie le 9 novembre (séance 3) ; SMART en attente de smartmontools.
+- [x] Débrancher les nœuds du réseau de l'école et les relier au switch du cluster ; adresses fixes 172.20.0.11 à 172.20.0.14. Nœuds reliés au switch le 9 novembre (séance 3), adresses fixes le 10 novembre (séance 4).
+- [x] Faire sur `noeud02`, `noeud03` et `noeud04` les vérifications faites sur `noeud01` : nom, adresse, mode de démarrage, liaison, serveur SSH. Fait les 9 et 10 novembre (séances 3 et 4).
+- [ ] Relever sur chaque poste la vitesse de liaison sur le switch du cluster, l'état du disque (SMART) et son modèle (`lsblk -d -o NAME,MODEL`), ainsi que la mémoire utilisable des Dell. Fait les 9 et 10 novembre (séances 3 et 4), sauf SMART, en attente de smartmontools.
 - [ ] Harmoniser les comptes : le maître ajoute un cinquième compte d'installation, différent de ceux des nœuds.
 - [ ] Préparer le dépôt local de logiciels, nécessaire pour configurer les postes : R, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng.
 - [ ] Créer sur le maître le dépôt Git du projet (`/srv/git`) et y verser ce journal, comme prévu (voir « Les séances »).
@@ -214,11 +215,67 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 
 **À faire à la séance suivante**
 
-- [ ] Sur chaque nœud : `sudo timedatectl set-timezone Africa/Tunis`, puis vérifier avec `timedatectl` que l'heure locale est celle d'un téléphone et le temps universel une heure derrière. Les horloges des nœuds étant justes en temps universel, l'heure ne devrait pas avoir à être réglée ; sinon, comme sur le maître : `sudo timedatectl set-ntp false`, puis `sudo timedatectl set-time 'AAAA-MM-JJ HH:MM:SS'`.
+- [x] Sur chaque nœud : `sudo timedatectl set-timezone Africa/Tunis`, puis vérifier avec `timedatectl` que l'heure locale est celle d'un téléphone et le temps universel une heure derrière. Les horloges des nœuds étant justes en temps universel, l'heure ne devrait pas avoir à être réglée ; sinon, comme sur le maître : `sudo timedatectl set-ntp false`, puis `sudo timedatectl set-time 'AAAA-MM-JJ HH:MM:SS'`. Fait le 10 novembre (séance 4), sans réglage de l'heure.
 - [ ] Sur le maître : rendre la disposition française du clavier permanente (`sudo dpkg-reconfigure keyboard-configuration`).
-- [ ] Compléter les contrôles absents des photos : mode de démarrage, processeur, mémoire disponible, liaison, adresse et SSH de `noeud01`, `noeud02` et `noeud03`, modèle du disque des deux HP ; mode de démarrage et processeur de `noeud04`.
+- [x] Compléter les contrôles absents des photos : mode de démarrage, processeur, mémoire disponible, liaison, adresse et SSH de `noeud01`, `noeud02` et `noeud03`, modèle du disque des deux HP ; mode de démarrage et processeur de `noeud04`. Fait le 10 novembre (séance 4).
 - [ ] Vérifier si la clé Debian contient les paquets du dépôt local : la brancher sur le maître et l'ouvrir dans le gestionnaire de fichiers, qui la monte sous `/media`, puis `ls /media/*/*/pool/main/*/ | grep -xE 'smartmontools|stress-ng|iperf3|chrony|nfs-utils|parallel|ansible|munge|slurm-wlm|r-base'` ; chaque nom affiché est sur la clé, les autres sont à télécharger hors séance.
-- [ ] Adresses fixes : 172.20.0.1 pour le maître, 172.20.0.11 à 172.20.0.14 pour les nœuds ; `/etc/hosts` identique sur tous les postes.
+- [ ] Adresses fixes : 172.20.0.1 pour le maître, 172.20.0.11 à 172.20.0.14 pour les nœuds ; `/etc/hosts` identique sur tous les postes. Adresses fixes faites le 10 novembre (séance 4) ; `/etc/hosts` reste à faire.
+- [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les relevés de chauffe.
+
+---
+
+## Séance 4 — mardi 10 novembre 2026
+
+**Horaire** : de 13 h 20 à 14 h 10. Heures des postes, désormais justes : contrôles des nœuds de 13 h 32 à 13 h 46, puis adresses fixes et test de ping.
+
+**Présents** : Mazzez Mohamed Amine, Sarra Ayadi et Bacem Ben Hamad.
+
+**Objectif** : corriger le fuseau horaire des nœuds et compléter leurs contrôles, puis configurer les adresses fixes du réseau du cluster.
+
+**État des postes en fin de séance**
+
+%% Tableau : État des postes le 10 novembre | 15 13 15 14 43 %%
+
+| Poste | Démarre | Liaison | Disque (SMART) | Remarques |
+|---|---|---|---|---|
+| `maitre` (HP) | Oui, en UEFI | 100 Mbit/s | Non relevé | Adresse 172.20.0.1/24 sur `enp3s0`, par la connexion NetworkManager `cluster` ; joint les quatre nœuds sans perte |
+| `noeud01` (Dell) | Oui, en UEFI (7 octobre) | 100 Mbit/s | Non relevé | i5-4570 ; disque Seagate ST500DM002 (9 novembre) ; 3,8 Gio au total, 3,5 Gio disponibles au repos ; pas de swap ; SSH actif ; fuseau Africa/Tunis ; adresse 172.20.0.11/24 sur `enp2s0` |
+| `noeud02` (HP) | Oui, en UEFI | Non relevée | Non relevé | i3-4160 ; disque Western Digital WD5000AAKX ; 1,8 Gio au total, 1,5 Gio disponibles au repos ; pas de swap ; SSH actif ; fuseau Africa/Tunis ; interface `enp3s0` éteinte au contrôle, adresse 172.20.0.12/24 après configuration |
+| `noeud03` (HP) | Oui, en UEFI | 100 Mbit/s | Non relevé | i3-4160 ; disque Western Digital WD5000AAKX ; 1,8 Gio au total, 1,5 Gio disponibles au repos ; pas de swap ; SSH actif ; fuseau Africa/Tunis ; adresse 172.20.0.13/24 sur `enp3s0` |
+| `noeud04` (Dell) | Oui, en UEFI | 100 Mbit/s | Non relevé | i5-4570 ; disque Seagate ST500DM002 ; 3,8 Gio au total, 3,4 Gio disponibles au repos ; pas de swap ; SSH actif ; fuseau Africa/Tunis ; adresse 172.20.0.14/24 sur `enp2s0` |
+
+**Travail réalisé**
+
+- Fuseau Africa/Tunis réglé sur les quatre nœuds (`sudo timedatectl set-timezone Africa/Tunis`) ; l'heure locale était ensuite juste sans autre réglage, ce qui confirme que leurs horloges étaient justes en temps universel.
+- Contrôles complétés sur les quatre nœuds : nom, mode de démarrage, processeur, mémoire, disque, liaison, SSH et heure.
+- Adresses fixes : sur le maître, connexion NetworkManager `cluster` (`sudo nmcli con add type ethernet ifname enp3s0 con-name cluster ipv4.method manual ipv4.addresses 172.20.0.1/24`, puis `sudo nmcli con up cluster`) ; sur les nœuds, `inet static` et `address 172.20.0.1X/24` dans `/etc/network/interfaces`, puis redémarrage.
+- Test depuis le maître : trois `ping` vers chaque nœud.
+
+**Mesures**
+
+- Mémoire disponible au repos (`free -h`, colonne *available* ; critère FC2 : ≥ 3 Gio par Dell, ≥ 1,3 Gio par HP) : 3,5 Gio sur `noeud01`, 1,5 Gio sur `noeud02` et `noeud03`, 3,4 Gio sur `noeud04` : conforme sur les quatre nœuds. Avec la séance 3, chaque critère de FC2 a désormais une première valeur, mesurée sur le test court.
+- Pertes de paquets du maître vers chaque nœud (`ping -c 3`, critère FC1 : 0 %) : 0 % vers les quatre nœuds.
+- Disques : Seagate ST500DM002 sur les deux Dell, Western Digital WD5000AAKX sur les trois HP, maître compris, alors que le tableau 2 du cahier des charges (v5) indique un Seagate pour les HP.
+
+**Incidents et solutions**
+
+- **`nmcli` lancé sur les nœuds** : « sudo: nmcli: command not found » sur les quatre nœuds ; NetworkManager n'est installé que sur le maître, avec le bureau. Solution : adresses des nœuds dans `/etc/network/interfaces`.
+- **Interface de `noeud02` éteinte au contrôle** : `cat /sys/class/net/enp3s0/speed` répond « Invalid argument ». L'interface est active, avec son adresse, après la configuration et le redémarrage.
+- **Fautes de frappe, sans perte de mesure** : sur `noeud01`, `ls -d/sys/frimware/efi` et `lsblk -d -o NAME, MODEL` (mode de démarrage et disque non contrôlés, mais déjà connus) ; ailleurs `grep -m`, `cat cat`, `6h,`, et plusieurs noms d'utilisateur ou mots de passe mal saisis.
+
+**Décisions**
+
+- Pas de nouvelle demande de matériel : les mesures de débit se feront sur le switch 10/100 actuel, et la limite sera expliquée dans le rapport (indication de Dr Ines Abdeljaoued-Tej, rapportée le 10 novembre).
+
+**Photos et questions** : 9 photos des écrans (contrôles des quatre nœuds, adresses des nœuds et test depuis le maître), envoyées à Claude pendant la séance et juste après ; déroulé et commandes préparés avec Claude juste avant le créneau.
+
+**Fin de séance** : à 14 h 10. Aucune sauvegarde : pas de nouvelle donnée, en attendant le dépôt Git du maître.
+
+**À faire à la séance suivante**
+
+- [ ] `/etc/hosts` identique sur les cinq postes, avec les noms `maitre` et `noeud01` à `noeud04`, puis `ping -c 3 noeud01` depuis le maître.
+- [ ] Sur le maître : rendre la disposition française du clavier permanente (`sudo localectl set-x11-keymap fr`), si ce n'est pas déjà fait.
+- [ ] Vérifier si la clé Debian contient les paquets du dépôt local (commande de la séance 3) ; préparer le dépôt local hors séance.
 - [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les relevés de chauffe.
 
 ---
