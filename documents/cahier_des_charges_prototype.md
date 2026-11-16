@@ -2,7 +2,7 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Version révisée le 4 novembre 2026, qui réunit le cahier des charges et le prototype conceptuel
+> Version révisée le 16 novembre 2026, qui tient compte du switch prêté, limité à 100 Mbit/s, et des relevés des 9 et 10 novembre
 
 ---
 
@@ -12,7 +12,7 @@ L'ESSAI est une école spécialisée en statistique et en analyse de l'informati
 
 Le projet étudie une question : *des postes de TP existants, reliés par un réseau dédié, peuvent-ils former un cluster de calcul stable et utile pour les calculs pratiqués à l'ESSAI ?* Pour y répondre, l'équipe construit un prototype au labo 5, depuis le 7 octobre 2026, et le soumet à des mesures. Ces mesures serviront à établir le cahier des charges d'un cluster de calcul distribué plus puissant, qui sera communiqué au conseil scientifique de l'ESSAI avec une synthèse du rapport de recherche.
 
-L'école a donné son accord le 30 septembre 2026. Il porte sur cinq postes de TP réservés au projet, de deux modèles (2 Dell OptiPlex 3020 et 3 HP 280 G1 MT), sur l'installation de Linux et sur le prêt d'un switch Gigabit, de câbles réseau et, si nécessaire, d'un disque externe, pris sur le stock de l'école et rendus en fin de projet.
+L'école a donné son accord le 30 septembre 2026. Il porte sur cinq postes de TP réservés au projet, de deux modèles (2 Dell OptiPlex 3020 et 3 HP 280 G1 MT), sur l'installation de Linux et sur le prêt d'un switch, de câbles réseau et, si nécessaire, d'un disque externe, pris sur le stock de l'école et rendus en fin de projet. Le switch prêté, un D-Link DES-1008A à 8 ports, limite chaque liaison à 100 Mbit/s : le prototype est construit et mesuré avec lui.
 
 Le document suit la démarche d'un cahier des charges fonctionnel (norme NF EN 16271) : il exprime le besoin et ses critères de vérification (§ 2 et 3), puis décrit l'existant et la solution retenue (§ 4 à 8).
 
@@ -31,12 +31,14 @@ Le document suit la démarche d'un cahier des charges fonctionnel (norme NF EN 1
 | FS3 | Limiter la mémoire de chaque tâche, selon le modèle du nœud | Sort d'une tâche qui dépasse sa limite | Arrêtée, sans bloquer le nœud | F0 |
 | FS4 | Fournir des modèles de scripts R et Python et un guide d'utilisation court | Prise en main par les utilisateurs pilotes ; temps de calcul gagné | Valeur mesurée | F2 |
 | FS5 | Gérer une file d'attente entre plusieurs utilisateurs (Slurm) | Calculs de plusieurs utilisateurs exécutés à tour de rôle | Si le calendrier le permet | F3 |
-| FC1 | Relier les postes par un réseau dédié, sans lien permanent avec celui de l'école ni avec Internet | Débit entre deux postes ; paquets perdus ; débit de tous les nœuds vers le maître en même temps | ≥ 900 Mbit/s ; 0 % ; valeur mesurée | F1 |
+| FC1 | Relier les postes par un réseau dédié, sans lien permanent avec celui de l'école ni avec Internet | Débit entre deux postes ; paquets perdus ; débit de tous les nœuds vers le maître en même temps | ≥ 90 Mbit/s ; 0 % ; valeur mesurée | F1 |
 | FC2 | Rester stable sous charge prolongée | Postes en service ; plantages ; température du processeur sous charge ; mémoire libre des nœuds au repos | ≥ 4 sur 5 ; aucun ; < 80 °C ; ≥ 3 Gio par Dell et ≥ 1,3 Gio par HP | F1 |
 | FC3 | Installer et réinstaller les postes de façon automatisée | Postes installés ; durée de réinstallation d'un nœud par un volontaire | Tous ; ≤ 45 min | F1 |
 | FC4 | Protéger le cluster | Accès à distance ; connexions entre postes ; droits d'administration | Aucun ; SSH par clé ; réservés à l'équipe | F0 |
 
 S'y ajoutent quatre contraintes impératives (F0) : utiliser les postes existants, sans aucune modification matérielle ; n'employer que des logiciels libres et gratuits, aux versions figées pendant les mesures ; ne traiter que des données simulées ou publiques ; ne rien coûter à l'école.
+
+Pour FC1, le débit visé vaut 90 % de la vitesse de liaison : 90 Mbit/s avec le switch prêté, limité à 100 Mbit/s (§ 4), au lieu des 900 Mbit/s prévus avec un switch Gigabit.
 
 ## 3. Méthodologie
 
@@ -65,19 +67,19 @@ Les cinq postes attribués sont des postes de TP du labo 5, de deux modèles (ta
 |---|---|---|
 | Nombre | 2 | 3 |
 | Processeur | Intel Core i5-4570 : 4 cœurs, 4 threads, 3,2 GHz (3,6 GHz en turbo) | Intel Core i3-4160 : 2 cœurs, 4 threads, 3,6 GHz |
-| Mémoire vive | 4 Go | 2 Go, dont 1,77 Gio utilisables |
-| Disque | Le même que les HP (relevé sur `noeud01`) | Seagate ST500DM002, 500 Go à 7 200 tr/min, âgé d'une dizaine d'années |
+| Mémoire vive | 4 Go, dont 3,8 Gio utilisables | 2 Go, dont 1,77 Gio utilisables |
+| Disque | Seagate ST500DM002, 500 Go à 7 200 tr/min | Western Digital WD5000AAKX, 500 Go à 7 200 tr/min |
 | Carte réseau | Gigabit | Gigabit Realtek |
 | Carte graphique | Intel HD 4600 intégrée | Intel HD 4400 intégrée |
 | Système d'origine | Windows 7, démarrage en mode Legacy | Ubuntu 22.04, démarrage en mode UEFI |
 
 Trois constats orientent la solution :
 
-- **Mémoire** : avec un système allégé, il reste environ 3,3 Gio libres sur un Dell et 1,3 Gio sur un HP. La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud.
-- **Disques** : ces disques durs anciens sont lents, et leur état doit être suivi.
-- **Réseau** : les cartes sont Gigabit, mais la liaison n'atteignait que 100 Mbit/s sur un HP, puis sur `noeud01` le 7 octobre ; câbles et switch sont à contrôler.
+- **Mémoire** : sur les nœuds, sans interface graphique, il reste au repos 3,4 à 3,5 Gio disponibles sur un Dell et 1,5 Gio sur un HP (relevés du 10 novembre). La mémoire ne s'additionne pas d'un poste à l'autre : chaque tâche doit tenir dans celle d'un seul nœud.
+- **Disques** : ces disques durs, âgés d'une dizaine d'années, sont lents, et leur état doit être suivi.
+- **Réseau** : les cartes sont Gigabit, mais le switch prêté au cluster, un D-Link DES-1008A, est un modèle 10/100 : la liaison est de 100 Mbit/s sur les cinq postes (relevé du 9 novembre).
 
-Restent à relever sur chaque poste : la vitesse de liaison sur le switch du cluster, l'état du disque (SMART) et, pour les Dell, la mémoire utilisable.
+Reste à relever l'état du disque de chaque poste (SMART).
 
 ## 5. Architecture de la solution
 
@@ -88,7 +90,7 @@ flowchart LR
     ECOLE["Réseau de l'école<br/>aucun lien permanent"]
     subgraph CLUSTER["Réseau du cluster : 172.20.0.0/24"]
         M["Poste maître<br/>HP 280 G1 MT<br/>maitre, 172.20.0.1<br/>répartition des calculs, espace partagé,<br/>dépôt de logiciels, supervision"]
-        SW["Switch Gigabit<br/>8 ports"]
+        SW["Switch 10/100 Mbit/s<br/>8 ports"]
         N1["noeud01 · Dell OptiPlex 3020 · 172.20.0.11"]
         N2["noeud02 · HP 280 G1 MT · 172.20.0.12"]
         N3["noeud03 · HP 280 G1 MT · 172.20.0.13"]
@@ -104,7 +106,7 @@ flowchart LR
     class ECOLE externe
 ```
 
-Le cluster relie cinq postes par un switch Gigabit qui lui est réservé (figure 1). Un HP sert de poste maître et ne calcule pas ; les deux Dell et les deux autres HP sont les nœuds de calcul. Les adresses sont fixes et les noms des postes sont déclarés dans `/etc/hosts`, identique sur tous les postes : le cluster n'a besoin ni de serveur DHCP ni de serveur DNS. La plage 172.20.0.0/24 reste à confirmer comme distincte de celles de l'école.
+Le cluster relie cinq postes par un switch 10/100 Mbit/s qui lui est réservé (figure 1). Un HP sert de poste maître et ne calcule pas ; les deux Dell et les deux autres HP sont les nœuds de calcul. Les adresses sont fixes et les noms des postes sont déclarés dans `/etc/hosts`, identique sur tous les postes : le cluster n'a besoin ni de serveur DHCP ni de serveur DNS. La plage 172.20.0.0/24 reste à confirmer comme distincte de celles de l'école.
 
 %% Figure : Traitement d'un calcul par le cluster %%
 
@@ -179,15 +181,15 @@ Tous les postes suivent l'arborescence standard de Linux (norme FHS, annexe A). 
 
 ## 9. Discussion
 
-**Premiers résultats.** Les quatre nœuds ont été installés le 7 octobre, depuis une clé USB dont l'image avait été vérifiée octet par octet. Deux enseignements en ressortent. Le mode de démarrage doit être contrôlé avant chaque installation : lancée par erreur en mode Legacy, la première installation de `noeud01` ne démarrait pas ; l'installateur doit afficher son menu UEFI. Les comptes créés à l'installation diffèrent d'un nœud à l'autre et ont tous les droits d'administration : Ansible les remplacera par des comptes identiques, et l'administration sera réservée à l'équipe. Sur décision de la superviseure, les disques ont été effacés sans image préalable ; l'état dans lequel les postes seront rendus est à convenir avec le service informatique.
+**Premiers résultats.** Les quatre nœuds ont été installés le 7 octobre, depuis une clé USB dont l'image avait été vérifiée octet par octet. Deux enseignements en ressortent. Le mode de démarrage doit être contrôlé avant chaque installation : lancée par erreur en mode Legacy, la première installation de `noeud01` ne démarrait pas ; l'installateur doit afficher son menu UEFI. Les comptes créés à l'installation diffèrent d'un nœud à l'autre et ont tous les droits d'administration : Ansible les remplacera par des comptes identiques, et l'administration sera réservée à l'équipe. Sur décision de la superviseure, les disques ont été effacés sans image préalable ; l'état dans lequel les postes seront rendus est à convenir avec le service informatique. Les 9 et 10 novembre, les cinq postes ont tenu un premier test de 15 minutes à pleine charge, sans plantage et à 68 °C au plus ; ils ont ensuite reçu leurs adresses fixes, et le maître joint les quatre nœuds sans perte de paquets.
 
-**Limites.** Le prototype ne compte que quatre nœuds : au-delà, l'évolution de l'efficacité sera extrapolée, et non mesurée. Tout le trafic de l'espace partagé passe par le maître : le débit qu'il reçoit de tous les nœuds à la fois dira si un cluster plus grand doit confier le stockage à un poste distinct. Les disques sont anciens : leur état est relevé à chaque séance, et la panne d'un nœud n'arrête pas le cluster. Enfin, les séances durent au plus une heure, le lundi et le mardi pendant la pause déjeuner : les mesures, préparées et scriptées à l'avance, doivent tenir dans ce créneau, et le test d'endurance demande une nuit, avec l'accord de l'école.
+**Limites.** Le prototype ne compte que quatre nœuds : au-delà, l'évolution de l'efficacité sera extrapolée, et non mesurée. Le réseau est limité à 100 Mbit/s par liaison : les calculs visés échangent peu de données (§ 2), mais tout le trafic de l'espace partagé passe par le maître, dont la liaison sert les quatre nœuds à la fois. Le débit qu'il reçoit de tous les nœuds en même temps dira si le réseau freine les calculs, et si un cluster plus grand doit confier le stockage à un poste distinct. Les disques sont anciens : leur état est relevé à chaque séance, et la panne d'un nœud n'arrête pas le cluster. Enfin, les séances durent au plus une heure, le lundi et le mardi pendant la pause déjeuner : les mesures, préparées et scriptées à l'avance, doivent tenir dans ce créneau, et le test d'endurance demande une nuit, avec l'accord de l'école.
 
-**Perspectives.** Les mesures fixeront les principaux paramètres du cluster plus puissant : l'efficacité obtenue de 1 à 4 nœuds indiquera le gain à attendre de nœuds supplémentaires ; la comparaison des deux modèles chiffrera l'effet du nombre de cœurs et de la mémoire, donc la configuration de chaque nœud ; les mesures du réseau diront si un réseau Gigabit suffit ; l'usage des utilisateurs pilotes orientera le choix des logiciels.
+**Perspectives.** Les mesures fixeront les principaux paramètres du cluster plus puissant : l'efficacité obtenue de 1 à 4 nœuds indiquera le gain à attendre de nœuds supplémentaires ; la comparaison des deux modèles chiffrera l'effet du nombre de cœurs et de la mémoire, donc la configuration de chaque nœud ; les mesures faites à 100 Mbit/s diront si le réseau freine déjà les calculs visés et quel débit prévoir pour le cluster plus puissant ; l'usage des utilisateurs pilotes orientera le choix des logiciels.
 
 ## 10. Conclusion
 
-Le prototype répondra à la question de recherche par des mesures, selon des critères fixés à l'avance (tableau 1) et une méthode reproductible (§ 3). Les prochaines séances installeront le maître et relieront les postes au switch du cluster ; suivront les mesures, puis les calculs des utilisateurs pilotes. Le rapport de recherche sera remis le 9 décembre : que les niveaux visés soient atteints ou non, ses résultats fonderont le cahier des charges du cluster de calcul distribué plus puissant.
+Le prototype répondra à la question de recherche par des mesures, selon des critères fixés à l'avance (tableau 1) et une méthode reproductible (§ 3). Le maître est installé, et les cinq postes sont reliés au switch du cluster avec leurs adresses fixes ; les prochaines séances installeront les logiciels depuis le dépôt local, puis viendront les mesures et les calculs des utilisateurs pilotes. Le rapport de recherche sera remis le 9 décembre : que les niveaux visés soient atteints ou non, ses résultats fonderont le cahier des charges du cluster de calcul distribué plus puissant.
 
 %% saut de page %%
 
@@ -222,6 +224,7 @@ Les répertoires propres au cluster (`/etc`, `/home`, `/opt`, `/srv`, `/tmp`) so
 | cgroups | Mécanisme du noyau Linux qui limite les ressources d'un groupe de processus, ici la mémoire de chaque tâche |
 | chrony | Service qui synchronise l'heure des postes, par le protocole NTP |
 | DHCP, DNS | Services réseau qui attribuent automatiquement les adresses des postes (DHCP) et traduisent leurs noms en adresses (DNS) |
+| Fast Ethernet, Gigabit Ethernet | Normes de réseau filaire, à 100 Mbit/s par liaison (Fast Ethernet, matériel dit « 10/100 ») et à 1 000 Mbit/s (Gigabit Ethernet) |
 | FHS | *Filesystem Hierarchy Standard* : norme qui fixe l'arborescence des répertoires des systèmes Linux |
 | Gio | Gibioctet : $2^{30}$ octets, soit environ 1,07 Go ; unité des quantités de mémoire affichées par Linux |
 | GNU Parallel | Outil qui exécute des tâches en parallèle, sur un ou plusieurs postes |
