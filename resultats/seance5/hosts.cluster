@@ -1,0 +1,14 @@
+# /etc/hosts - identique sur les cinq postes du cluster (seance 5, 17/11/2026)
+127.0.0.1	localhost
+
+# Reseau du cluster : 172.20.0.0/24
+172.20.0.1	maitre
+172.20.0.11	noeud01
+172.20.0.12	noeud02
+172.20.0.13	noeud03
+172.20.0.14	noeud04
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters

@@ -1,0 +1,32 @@
+== Poste : noeud01    2026-11-17 13:58:57
+== Debian 13.7    noyau 6.12.107+deb13-amd64
+== Compte : uid=1000(amara) gid=1000(amara) groups=1000(amara),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev)
+== Clavier (/etc/default/keyboard)
+XKBMODEL="pc105"
+XKBLAYOUT="fr"
+XKBVARIANT="latin9"
+XKBOPTIONS=""
+== Sources de paquets (apt)
+== Memoire
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       323Mi       3.5Gi       960Ki       164Mi       3.4Gi
+Swap:             0B          0B          0B
+== Disque
+NAME   MODEL                     SIZE TYPE MOUNTPOINT
+sda    ST500DM002-1BD142       465.8G disk 
+├─sda1                           487M part /boot/efi
+└─sda2                         465.3G part /
+sr0    MATSHITA DVD+/-RW SW830  1024M rom  
+== Reseau
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             172.20.0.11/24 fe80::ca1f:66ff:fe37:113/64 
+/sys/class/net/enp2s0/speed : 100
+== Heure
+               Local time: Tue 2026-11-17 13:58:57 CET
+           Universal time: Tue 2026-11-17 12:58:57 UTC
+                 RTC time: Tue 2026-11-17 12:58:57
+                Time zone: Africa/Tunis (CET, +0100)
+System clock synchronized: no
+              NTP service: active
+          RTC in local TZ: no
+== Paquets installes : 316

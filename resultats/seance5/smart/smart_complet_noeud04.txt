@@ -1,0 +1,302 @@
+smartctl 7.4 2023-08-01 r5530 [x86_64-linux-6.12.107+deb13-amd64] (local build)
+Copyright (C) 2002-23, Bruce Allen, Christian Franke, www.smartmontools.org
+
+=== START OF INFORMATION SECTION ===
+Model Family:     Seagate Barracuda 7200.14 (AF)
+Device Model:     ST500DM002-1BD142
+Serial Number:    Z6E13366
+LU WWN Device Id: 5 000c50 06656be41
+Firmware Version: KC47
+User Capacity:    500,107,862,016 bytes [500 GB]
+Sector Sizes:     512 bytes logical, 4096 bytes physical
+Rotation Rate:    7200 rpm
+Device is:        In smartctl database 7.3/5528
+ATA Version is:   ATA8-ACS T13/1699-D revision 4
+SATA Version is:  SATA 3.0, 6.0 Gb/s (current: 6.0 Gb/s)
+Local Time is:    Tue Nov 17 13:57:58 2026 CET
+SMART support is: Available - device has SMART capability.
+SMART support is: Enabled
+AAM level is:     208 (intermediate), recommended: 208
+APM feature is:   Unavailable
+Rd look-ahead is: Enabled
+Write cache is:   Enabled
+DSN feature is:   Unavailable
+ATA Security is:  Disabled, frozen [SEC2]
+Wt Cache Reorder: Enabled
+
+=== START OF READ SMART DATA SECTION ===
+SMART overall-health self-assessment test result: PASSED
+
+General SMART Values:
+Offline data collection status:  (0x82)	Offline data collection activity
+					was completed without error.
+					Auto Offline Data Collection: Enabled.
+Self-test execution status:      (   0)	The previous self-test routine completed
+					without error or no self-test has ever 
+					been run.
+Total time to complete Offline 
+data collection: 		(  600) seconds.
+Offline data collection
+capabilities: 			 (0x7b) SMART execute Offline immediate.
+					Auto Offline data collection on/off support.
+					Suspend Offline collection upon new
+					command.
+					Offline surface scan supported.
+					Self-test supported.
+					Conveyance Self-test supported.
+					Selective Self-test supported.
+SMART capabilities:            (0x0003)	Saves SMART data before entering
+					power-saving mode.
+					Supports SMART auto save timer.
+Error logging capability:        (0x01)	Error logging supported.
+					General Purpose Logging supported.
+Short self-test routine 
+recommended polling time: 	 (   1) minutes.
+Extended self-test routine
+recommended polling time: 	 (  83) minutes.
+Conveyance self-test routine
+recommended polling time: 	 (   2) minutes.
+SCT capabilities: 	       (0x303f)	SCT Status supported.
+					SCT Error Recovery Control supported.
+					SCT Feature Control supported.
+					SCT Data Table supported.
+
+SMART Attributes Data Structure revision number: 10
+Vendor Specific SMART Attributes with Thresholds:
+ID# ATTRIBUTE_NAME          FLAGS    VALUE WORST THRESH FAIL RAW_VALUE
+  1 Raw_Read_Error_Rate     POSR--   110   099   006    -    1469392
+  3 Spin_Up_Time            PO----   100   100   000    -    0
+  4 Start_Stop_Count        -O--CK   100   100   020    -    449
+  5 Reallocated_Sector_Ct   PO--CK   100   100   036    -    0
+  7 Seek_Error_Rate         POSR--   070   060   030    -    11279114
+  9 Power_On_Hours          -O--CK   099   099   000    -    1118
+ 10 Spin_Retry_Count        PO--C-   100   100   097    -    0
+ 12 Power_Cycle_Count       -O--CK   100   100   020    -    448
+183 Runtime_Bad_Block       -O--CK   100   100   000    -    0
+184 End-to-End_Error        -O--CK   100   100   099    -    0
+187 Reported_Uncorrect      -O--CK   100   100   000    -    0
+188 Command_Timeout         -O--CK   100   100   000    -    0 0 0
+189 High_Fly_Writes         -O-RCK   100   100   000    -    0
+190 Airflow_Temperature_Cel -O---K   070   060   045    -    30 (Min/Max 22/30)
+194 Temperature_Celsius     -O---K   030   040   000    -    30 (0 12 0 0 0)
+195 Hardware_ECC_Recovered  -O-RC-   047   031   000    -    1469392
+197 Current_Pending_Sector  -O--C-   100   100   000    -    0
+198 Offline_Uncorrectable   ----C-   100   100   000    -    0
+199 UDMA_CRC_Error_Count    -OSRCK   200   200   000    -    0
+240 Head_Flying_Hours       ------   100   253   000    -    1117h+48m+44.884s
+241 Total_LBAs_Written      ------   100   253   000    -    3697340753
+242 Total_LBAs_Read         ------   100   253   000    -    1082864476
+                            ||||||_ K auto-keep
+                            |||||__ C event count
+                            ||||___ R error rate
+                            |||____ S speed/performance
+                            ||_____ O updated online
+                            |______ P prefailure warning
+
+General Purpose Log Directory Version 1
+SMART           Log Directory Version 1 [multi-sector log support]
+Address    Access  R/W   Size  Description
+0x00       GPL,SL  R/O      1  Log Directory
+0x01           SL  R/O      1  Summary SMART error log
+0x02           SL  R/O      5  Comprehensive SMART error log
+0x03       GPL     R/O      5  Ext. Comprehensive SMART error log
+0x06           SL  R/O      1  SMART self-test log
+0x07       GPL     R/O      1  Extended self-test log
+0x09           SL  R/W      1  Selective self-test log
+0x10       GPL     R/O      1  NCQ Command Error log
+0x11       GPL     R/O      1  SATA Phy Event Counters log
+0x21       GPL     R/O      1  Write stream error log
+0x22       GPL     R/O      1  Read stream error log
+0x80-0x9f  GPL,SL  R/W     16  Host vendor specific log
+0xa1       GPL,SL  VS      20  Device vendor specific log
+0xa2       GPL     VS    2248  Device vendor specific log
+0xa8       GPL,SL  VS     129  Device vendor specific log
+0xa9       GPL,SL  VS       1  Device vendor specific log
+0xab       GPL     VS       1  Device vendor specific log
+0xb0       GPL     VS    2928  Device vendor specific log
+0xbd       GPL     VS     252  Device vendor specific log
+0xbe-0xbf  GPL     VS   65535  Device vendor specific log
+0xc0       GPL,SL  VS       1  Device vendor specific log
+0xe0       GPL,SL  R/W      1  SCT Command/Status
+0xe1       GPL,SL  R/W      1  SCT Data Transfer
+
+SMART Extended Comprehensive Error Log Version: 1 (5 sectors)
+No Errors Logged
+
+SMART Extended Self-test Log Version: 1 (1 sectors)
+Num  Test_Description    Status                  Remaining  LifeTime(hours)  LBA_of_first_error
+# 1  Short offline       Completed without error       00%         0         -
+
+SMART Selective self-test log data structure revision number 1
+ SPAN  MIN_LBA  MAX_LBA  CURRENT_TEST_STATUS
+    1        0        0  Not_testing
+    2        0        0  Not_testing
+    3        0        0  Not_testing
+    4        0        0  Not_testing
+    5        0        0  Not_testing
+Selective self-test flags (0x0):
+  After scanning selected spans, do NOT read-scan remainder of disk.
+If Selective self-test is pending on power-up, resume after 0 minute delay.
+
+SCT Status Version:                  3
+SCT Version (vendor specific):       522 (0x020a)
+Device State:                        Active (0)
+Current Temperature:                    29 Celsius
+Power Cycle Min/Max Temperature:     22/29 Celsius
+Lifetime    Min/Max Temperature:     12/40 Celsius
+Under/Over Temperature Limit Count:   0/0
+
+SCT Temperature History Version:     2
+Temperature Sampling Period:         1 minute
+Temperature Logging Interval:        59 minutes
+Min/Max recommended Temperature:     14/55 Celsius
+Min/Max Temperature Limit:           10/60 Celsius
+Temperature History Size (Index):    128 (100)
+
+Index    Estimated Time   Temperature Celsius
+ 101    2026-11-12 08:28    22  ***
+ 102    2026-11-12 09:27     ?  -
+ 103    2026-11-12 10:26    22  ***
+ 104    2026-11-12 11:25     ?  -
+ 105    2026-11-12 12:24    27  ********
+ 106    2026-11-12 13:23     ?  -
+ 107    2026-11-12 14:22    26  *******
+ 108    2026-11-12 15:21     ?  -
+ 109    2026-11-12 16:20    23  ****
+ 110    2026-11-12 17:19     ?  -
+ 111    2026-11-12 18:18    21  **
+ 112    2026-11-12 19:17     ?  -
+ 113    2026-11-12 20:16    22  ***
+ 114    2026-11-12 21:15    36  *****************
+ 115    2026-11-12 22:14     ?  -
+ 116    2026-11-12 23:13    32  *************
+ 117    2026-11-13 00:12     ?  -
+ 118    2026-11-13 01:11    35  ****************
+ 119    2026-11-13 02:10    37  ******************
+ 120    2026-11-13 03:09     ?  -
+ 121    2026-11-13 04:08    26  *******
+ 122    2026-11-13 05:07     ?  -
+ 123    2026-11-13 06:06    23  ****
+ 124    2026-11-13 07:05     ?  -
+ 125    2026-11-13 08:04    31  ************
+ 126    2026-11-13 09:03     ?  -
+ 127    2026-11-13 10:02    26  *******
+   0    2026-11-13 11:01     ?  -
+   1    2026-11-13 12:00    35  ****************
+   2    2026-11-13 12:59     ?  -
+   3    2026-11-13 13:58    36  *****************
+   4    2026-11-13 14:57     ?  -
+   5    2026-11-13 15:56    32  *************
+   6    2026-11-13 16:55     ?  -
+   7    2026-11-13 17:54    26  *******
+   8    2026-11-13 18:53     ?  -
+   9    2026-11-13 19:52    31  ************
+  10    2026-11-13 20:51     ?  -
+  11    2026-11-13 21:50    27  ********
+  12    2026-11-13 22:49     ?  -
+  13    2026-11-13 23:48    24  *****
+  14    2026-11-14 00:47    37  ******************
+  15    2026-11-14 01:46     ?  -
+  16    2026-11-14 02:45    21  **
+  17    2026-11-14 03:44     ?  -
+  18    2026-11-14 04:43    21  **
+  19    2026-11-14 05:42     ?  -
+  20    2026-11-14 06:41    21  **
+  21    2026-11-14 07:40     ?  -
+  22    2026-11-14 08:39    22  ***
+  23    2026-11-14 09:38     ?  -
+  24    2026-11-14 10:37    21  **
+  25    2026-11-14 11:36    34  ***************
+  26    2026-11-14 12:35     ?  -
+  27    2026-11-14 13:34    22  ***
+  28    2026-11-14 14:33     ?  -
+  29    2026-11-14 15:32    18  -
+  30    2026-11-14 16:31     ?  -
+  31    2026-11-14 17:30    16  -
+  32    2026-11-14 18:29     ?  -
+  33    2026-11-14 19:28    15  -
+  34    2026-11-14 20:27     ?  -
+  35    2026-11-14 21:26    25  ******
+  36    2026-11-14 22:25     ?  -
+  37    2026-11-14 23:24    14  -
+  38    2026-11-15 00:23     ?  -
+  39    2026-11-15 01:22    15  -
+  40    2026-11-15 02:21     ?  -
+  41    2026-11-15 03:20    15  -
+  42    2026-11-15 04:19     ?  -
+  43    2026-11-15 05:18    16  -
+  44    2026-11-15 06:17     ?  -
+  45    2026-11-15 07:16    19  -
+  46    2026-11-15 08:15     ?  -
+  47    2026-11-15 09:14    24  *****
+  48    2026-11-15 10:13    38  *******************
+  49    2026-11-15 11:12     ?  -
+  50    2026-11-15 12:11    24  *****
+  51    2026-11-15 13:10     ?  -
+  52    2026-11-15 14:09    17  -
+  53    2026-11-15 15:08     ?  -
+  54    2026-11-15 16:07    22  ***
+  55    2026-11-15 17:06     ?  -
+  56    2026-11-15 18:05    30  ***********
+  57    2026-11-15 19:04     ?  -
+  58    2026-11-15 20:03    22  ***
+  59    2026-11-15 21:02     ?  -
+  60    2026-11-15 22:01    22  ***
+  61    2026-11-15 23:00     ?  -
+  62    2026-11-15 23:59    25  ******
+  63    2026-11-16 00:58     ?  -
+  64    2026-11-16 01:57    27  ********
+  65    2026-11-16 02:56     ?  -
+  66    2026-11-16 03:55    24  *****
+  67    2026-11-16 04:54     ?  -
+  68    2026-11-16 05:53    25  ******
+  69    2026-11-16 06:52    37  ******************
+  70    2026-11-16 07:51    37  ******************
+  71    2026-11-16 08:50     ?  -
+  72    2026-11-16 09:49    24  *****
+  73    2026-11-16 10:48     ?  -
+  74    2026-11-16 11:47    24  *****
+  75    2026-11-16 12:46     ?  -
+  76    2026-11-16 13:45    23  ****
+  77    2026-11-16 14:44     ?  -
+  78    2026-11-16 15:43    27  ********
+  79    2026-11-16 16:42     ?  -
+  80    2026-11-16 17:41    27  ********
+  81    2026-11-16 18:40    36  *****************
+  82    2026-11-16 19:39     ?  -
+  83    2026-11-16 20:38    35  ****************
+  84    2026-11-16 21:37     ?  -
+  85    2026-11-16 22:36    38  *******************
+  86    2026-11-16 23:35     ?  -
+  87    2026-11-17 00:34    36  *****************
+  88    2026-11-17 01:33     ?  -
+  89    2026-11-17 02:32    36  *****************
+  90    2026-11-17 03:31     ?  -
+  91    2026-11-17 04:30    21  **
+  92    2026-11-17 05:29     ?  -
+  93    2026-11-17 06:28    22  ***
+  94    2026-11-17 07:27    34  ***************
+  95    2026-11-17 08:26    35  ****************
+  96    2026-11-17 09:25    35  ****************
+  97    2026-11-17 10:24     ?  -
+  98    2026-11-17 11:23    24  *****
+  99    2026-11-17 12:22     ?  -
+ 100    2026-11-17 13:21    22  ***
+
+SCT Error Recovery Control:
+           Read: Disabled
+          Write: Disabled
+
+Device Statistics (GP/SMART Log 0x04) not supported
+
+Pending Defects log (GP Log 0x0c) not supported
+
+SATA Phy Event Counters (GP Log 0x11)
+ID      Size     Value  Description
+0x000a  2            3  Device-to-host register FISes sent due to a COMRESET
+0x0001  2            0  Command failed due to ICRC error
+0x0003  2            0  R_ERR response for device-to-host data FIS
+0x0004  2            0  R_ERR response for host-to-device data FIS
+0x0006  2            0  R_ERR response for device-to-host non-data FIS
+0x0007  2            0  R_ERR response for host-to-device non-data FIS
+

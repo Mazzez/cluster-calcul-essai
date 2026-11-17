@@ -21,6 +21,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | — | 4 nov. | Pas de séance : le mercredi matin est occupé par des cours en période 2 ; séances désormais le lundi et le mardi, pendant la pause déjeuner |
 | 3 | 9 nov. | Contrôles des cinq postes sur le switch du cluster ; premier test de stabilité : 15 min de charge sans plantage ni ralentissement thermique, 68 °C au plus ; liaison à 100 Mbit/s sur les cinq postes, le switch prêté étant un modèle 10/100 ; heure et fuseau corrigés sur le maître, à corriger sur les nœuds |
 | 4 | 10 nov. | Fuseau horaire corrigé et contrôles complétés sur les quatre nœuds ; adresses fixes 172.20.0.1 et 172.20.0.11 à 172.20.0.14 ; 0 % de pertes au ping du maître vers chaque nœud |
+| 5 | 17 nov. | Maître relié aux quatre nœuds par clé SSH ; `/etc/hosts` commun aux cinq postes ; cinq disques en bon état (SMART) ; 0 % de pertes, latence moyenne de 0,28 à 0,29 ms ; débit apparent par SSH de 94 Mbit/s par nœud, 94 Mbit/s au total pour les quatre nœuds ensemble |
 
 ---
 
@@ -147,7 +148,7 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
   - `sudo ls /boot/efi/EFI` : `debian` et `BOOT` ; si `BOOT` manque, lancer `sudo dpkg-reconfigure grub-efi-amd64` et répondre *Yes* à « Force extra installation to the EFI removable media path? ».
 - [x] Débrancher les nœuds du réseau de l'école et les relier au switch du cluster ; adresses fixes 172.20.0.11 à 172.20.0.14. Nœuds reliés au switch le 9 novembre (séance 3), adresses fixes le 10 novembre (séance 4).
 - [x] Faire sur `noeud02`, `noeud03` et `noeud04` les vérifications faites sur `noeud01` : nom, adresse, mode de démarrage, liaison, serveur SSH. Fait les 9 et 10 novembre (séances 3 et 4).
-- [ ] Relever sur chaque poste la vitesse de liaison sur le switch du cluster, l'état du disque (SMART) et son modèle (`lsblk -d -o NAME,MODEL`), ainsi que la mémoire utilisable des Dell. Fait les 9 et 10 novembre (séances 3 et 4), sauf SMART, en attente de smartmontools.
+- [x] Relever sur chaque poste la vitesse de liaison sur le switch du cluster, l'état du disque (SMART) et son modèle (`lsblk -d -o NAME,MODEL`), ainsi que la mémoire utilisable des Dell. Fait les 9 et 10 novembre (séances 3 et 4), et SMART le 17 novembre (séance 5).
 - [ ] Harmoniser les comptes : le maître ajoute un cinquième compte d'installation, différent de ceux des nœuds.
 - [ ] Préparer le dépôt local de logiciels, nécessaire pour configurer les postes : R, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng.
 - [ ] Créer sur le maître le dépôt Git du projet (`/srv/git`) et y verser ce journal, comme prévu (voir « Les séances »).
@@ -216,10 +217,10 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 **À faire à la séance suivante**
 
 - [x] Sur chaque nœud : `sudo timedatectl set-timezone Africa/Tunis`, puis vérifier avec `timedatectl` que l'heure locale est celle d'un téléphone et le temps universel une heure derrière. Les horloges des nœuds étant justes en temps universel, l'heure ne devrait pas avoir à être réglée ; sinon, comme sur le maître : `sudo timedatectl set-ntp false`, puis `sudo timedatectl set-time 'AAAA-MM-JJ HH:MM:SS'`. Fait le 10 novembre (séance 4), sans réglage de l'heure.
-- [ ] Sur le maître : rendre la disposition française du clavier permanente (`sudo dpkg-reconfigure keyboard-configuration`).
+- [x] Sur le maître : rendre la disposition française du clavier permanente (`sudo dpkg-reconfigure keyboard-configuration`). Fait le 17 novembre (séance 5), pour la session ; l'écran de connexion garde sa disposition.
 - [x] Compléter les contrôles absents des photos : mode de démarrage, processeur, mémoire disponible, liaison, adresse et SSH de `noeud01`, `noeud02` et `noeud03`, modèle du disque des deux HP ; mode de démarrage et processeur de `noeud04`. Fait le 10 novembre (séance 4).
-- [ ] Vérifier si la clé Debian contient les paquets du dépôt local : la brancher sur le maître et l'ouvrir dans le gestionnaire de fichiers, qui la monte sous `/media`, puis `ls /media/*/*/pool/main/*/ | grep -xE 'smartmontools|stress-ng|iperf3|chrony|nfs-utils|parallel|ansible|munge|slurm-wlm|r-base'` ; chaque nom affiché est sur la clé, les autres sont à télécharger hors séance.
-- [ ] Adresses fixes : 172.20.0.1 pour le maître, 172.20.0.11 à 172.20.0.14 pour les nœuds ; `/etc/hosts` identique sur tous les postes. Adresses fixes faites le 10 novembre (séance 4) ; `/etc/hosts` reste à faire.
+- [x] Vérifier si la clé Debian contient les paquets du dépôt local : la brancher sur le maître et l'ouvrir dans le gestionnaire de fichiers, qui la monte sous `/media`, puis `ls /media/*/*/pool/main/*/ | grep -xE 'smartmontools|stress-ng|iperf3|chrony|nfs-utils|parallel|ansible|munge|slurm-wlm|r-base'` ; chaque nom affiché est sur la clé, les autres sont à télécharger hors séance. Vérifié hors séance le 17 novembre, sur la liste officielle des paquets de l'image DVD-1 : parmi les logiciels prévus, seuls smartmontools et Git y sont.
+- [x] Adresses fixes : 172.20.0.1 pour le maître, 172.20.0.11 à 172.20.0.14 pour les nœuds ; `/etc/hosts` identique sur tous les postes. Adresses fixes faites le 10 novembre (séance 4), `/etc/hosts` le 17 novembre (séance 5).
 - [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les relevés de chauffe.
 
 ---
@@ -273,10 +274,73 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 
 **À faire à la séance suivante**
 
-- [ ] `/etc/hosts` identique sur les cinq postes, avec les noms `maitre` et `noeud01` à `noeud04`, puis `ping -c 3 noeud01` depuis le maître.
-- [ ] Sur le maître : rendre la disposition française du clavier permanente (`sudo localectl set-x11-keymap fr`), si ce n'est pas déjà fait.
-- [ ] Vérifier si la clé Debian contient les paquets du dépôt local (commande de la séance 3) ; préparer le dépôt local hors séance.
+- [x] `/etc/hosts` identique sur les cinq postes, avec les noms `maitre` et `noeud01` à `noeud04`, puis `ping -c 3 noeud01` depuis le maître. Fait le 17 novembre (séance 5).
+- [x] Sur le maître : rendre la disposition française du clavier permanente (`sudo localectl set-x11-keymap fr`), si ce n'est pas déjà fait. Fait le 17 novembre (séance 5), par un réglage de session plutôt que `localectl`, pour ne pas changer l'écran de connexion.
+- [x] Vérifier si la clé Debian contient les paquets du dépôt local (commande de la séance 3) ; préparer le dépôt local hors séance. Vérifié le 17 novembre : seuls smartmontools et Git y sont ; le dépôt local reste à préparer (séance 5).
 - [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les relevés de chauffe.
+
+---
+
+## Séance 5 — mardi 17 novembre 2026
+
+**Horaire** : de 13 h 30 à 14 h 20. Heures du maître, d'après le journal du script (`journal_seance5.txt`) : script lancé à 13 h 52 ; clavier à 13 h 52, noms des postes à 13 h 54, clé SSH de 13 h 55 à 13 h 56, nœuds de 13 h 56 à 13 h 57, relevés de 13 h 58 à 14 h, disque du maître à 14 h, bilan et copie à 14 h 01, arrêt des nœuds de 14 h 01 à 14 h 03.
+
+**Présents** : Mazzez Mohamed Amine et Bacem Ben Hamad.
+
+**Objectif** : piloter les quatre nœuds depuis le maître : noms des postes communs, connexion SSH par clé, état des disques ; premiers relevés du réseau. Toutes les commandes sont réunies dans un script, `seance5.sh`, lancé sur le maître depuis une clé USB.
+
+**État des postes en fin de séance**
+
+%% Tableau : État des postes le 17 novembre | 15 13 15 14 43 %%
+
+| Poste | Démarre | Liaison | Disque (SMART) | Remarques |
+|---|---|---|---|---|
+| `maitre` (HP) | Oui | 100 Mbit/s | PASSED ; 522 h ; 32 °C | `/etc/hosts` commun ; clé SSH vers les quatre nœuds ; clavier français à l'ouverture de session ; smartmontools installé ; 1 431 paquets |
+| `noeud01` (Dell) | Oui | 100 Mbit/s | PASSED ; 4 258 h ; 29 °C | `/etc/hosts` commun ; accès par clé depuis le maître (compte `amara`) ; smartmontools installé ; 316 paquets ; arrêté depuis le maître |
+| `noeud02` (HP) | Oui | 100 Mbit/s | PASSED ; 13 579 h ; 31 °C | `/etc/hosts` commun ; accès par clé (compte `touati`) ; smartmontools installé ; 316 paquets ; arrêté depuis le maître |
+| `noeud03` (HP) | Oui | 100 Mbit/s | PASSED ; 9 893 h ; 31 °C | `/etc/hosts` commun ; accès par clé (compte `maalla`) ; smartmontools installé ; 316 paquets ; arrêté depuis le maître |
+| `noeud04` (Dell) | Oui | 100 Mbit/s | PASSED ; 1 118 h ; 30 °C | `/etc/hosts` commun ; accès par clé (compte `bhouri`) ; smartmontools installé ; 317 paquets ; arrêté depuis le maître |
+
+**Travail réalisé**
+
+- Préparation, avant la séance : script `seance5.sh` (un menu de huit étapes, chacune vérifiant son résultat), fiche de séance et paquet smartmontools 7.4-3 de Debian 13.7, dont l'empreinte a été vérifiée avec l'index signé de Debian. Le script a d'abord été essayé sur cinq postes Debian 13.7 simulés, avec des pannes volontaires. Les fichiers ont été copiés sur une clé USB (« sarra »), puis le script a été lancé sur le maître depuis un terminal ouvert dans la clé.
+- Étape 1 : clavier français à chaque ouverture de session sur le maître (`~/.config/autostart/clavier-fr.desktop`) ; l'écran de connexion garde sa disposition.
+- Étape 2 : `/etc/hosts` commun aux cinq postes, installé sur le maître (ancien fichier gardé sous `/etc/hosts.avant-seance5`) ; ping des quatre nœuds par leur nom.
+- Étape 3 : clé SSH créée sur le maître (`~/.ssh/id_ed25519`) et installée sur les quatre nœuds ; comptes des nœuds déclarés dans `~/.ssh/config`, de sorte que `ssh noeud01` suffit. Chaque mot de passe a été accepté au premier essai.
+- Étape 4 : depuis le maître, sur chaque nœud, avec un seul mot de passe par nœud pour `sudo` : même `/etc/hosts` (ancien fichier gardé), smartmontools installé, état du disque `/dev/sda` relevé ; chaque nœud joint le maître par son nom.
+- Étape 5 : relevés de chauffe du 9 novembre copiés sur le maître (un par poste) ; inventaire et liste des paquets installés sur chaque poste ; latence (100 pings vers chaque nœud, en même temps) ; débit apparent par SSH, en attendant iperf3.
+- Étape 6 : smartmontools installé sur le maître et état de son disque relevé.
+- Étape 7 : bilan, puis 61 fichiers copiés sur la clé, dans le dossier `resultats_seance5`.
+- Étape 8 : arrêt des quatre nœuds depuis le maître (`sudo poweroff` par SSH), vérifié par ping.
+
+**Mesures**
+
+- Pertes et latence du maître vers chaque nœud (`ping -c 100 -i 0.2`, vers les quatre nœuds en même temps ; critère FC1 : 0 % de pertes) : 0 % de pertes. Latence moyenne de 0,286 ms (`noeud01`), 0,290 ms (`noeud02`), 0,282 ms (`noeud03`) et 0,278 ms (`noeud04`) ; minimum 0,170 ms (`noeud04`), maximum 0,483 ms (`noeud03`).
+- Débit apparent par SSH, de chaque nœud seul vers le maître (100 Mo ; critère FC1 : ≥ 90 Mbit/s, à confirmer avec iperf3) : 94,2 Mbit/s (`noeud01`), 94,1 Mbit/s (`noeud02`), 94,3 Mbit/s (`noeud03`) et 93,9 Mbit/s (`noeud04`).
+- Débit des quatre nœuds vers le maître en même temps (50 Mo chacun) : 23,5 à 23,6 Mbit/s par nœud, 94,2 Mbit/s au total. La liaison du maître, à 100 Mbit/s, est partagée à parts égales entre les quatre nœuds.
+- État des disques (`smartctl -i -H -A`) : « PASSED » sur les cinq postes ; aucun secteur réalloué, en attente ou illisible, aucune erreur CRC. Durée de marche : 522 h sur le maître, 4 258 h sur `noeud01`, 13 579 h sur `noeud02`, 9 893 h sur `noeud03`, 1 118 h sur `noeud04`. Température au repos : 29 à 32 °C.
+- Détail des disques (`smartctl -x`) : Western Digital WD5000AAKX (micrologiciel 18.01H18) sur les trois HP, Seagate ST500DM002 (KC47) sur les deux Dell ; aucune erreur dans le journal d'erreurs des cinq disques ; 365 à 826 mises sous tension ; température la plus haute depuis la fabrication : 40 à 44 °C. Les compteurs bruts de lecture et de positionnement des deux Seagate sont élevés, comme d'habitude sur cette marque, mais leurs valeurs normalisées restent loin des seuils. Ces disques ont peu servi : le plus usé, celui de `noeud02`, totalise environ un an et demi de marche.
+- Paquets installés : 1 431 sur le maître, avec le bureau Xfce ; 316 sur `noeud01`, `noeud02` et `noeud03`, aux mêmes versions ; 317 sur `noeud04`, qui a en plus dosfstools.
+- Configuration relevée sur les cinq postes : Debian 13.7, noyau 6.12.107 ; liaison à 100 Mbit/s ; aucune source de paquets déclarée pour apt ; clavier du système en anglais britannique (`gb`) sur le maître, en français (`fr`, variante `latin9`) sur les nœuds.
+- Horloges, comparées à celle du maître pendant les inventaires (13 h 58, à 1 s près) : `noeud01` avance d'environ 21 s, `noeud02` retarde d'environ 12 s, `noeud03` est à l'heure, `noeud04` avance d'environ 30 s ; plus de 40 s séparent donc `noeud02` et `noeud04`. Les heures notées à l'étape 4 donnent les mêmes écarts. Aucun poste n'est synchronisé (« System clock synchronized: no ») : il manque un serveur de temps.
+
+**Incidents et solutions**
+
+- Aucun : les huit étapes ont réussi au premier essai, sans faute de frappe ni mot de passe refusé.
+
+**Décisions**
+
+- Aucune nouvelle décision.
+
+**Photos et questions** : 14 photos de l'écran du maître, de 13 h 52 à 14 h 04, envoyées à Claude juste après la séance. Script, fiche de séance et paquet smartmontools préparés avec Claude le matin.
+
+**Fin de séance** : à 14 h 20. Nœuds arrêtés depuis le maître à 14 h 03, puis menu fermé. Sauvegarde : résultats copiés sur la clé USB (dossier `resultats_seance5`, 61 fichiers).
+
+**À faire à la séance suivante**
+
+- [ ] Préparer hors séance le dépôt local de logiciels (R et bibliothèques Python, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng), à partir des listes de paquets relevées le 17 novembre ; aucune source de paquets n'étant déclarée sur les postes, le dépôt local sera leur seule source.
+- [ ] Une fois le dépôt prêt : heure commune donnée par le maître (chrony), puis mesure du débit avec iperf3, pour confirmer les 94 Mbit/s.
+- [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et le dossier `resultats_seance5`.
 
 ---
 

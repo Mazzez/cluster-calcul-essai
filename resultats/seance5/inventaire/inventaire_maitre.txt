@@ -1,0 +1,35 @@
+== Poste : maitre    2026-11-17 13:58:34
+== Debian 13.7    noyau 6.12.107+deb13-amd64
+== Compte : uid=1000(achour) gid=1000(achour) groups=1000(achour),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev),102(scanner),106(lpadmin)
+== Clavier (/etc/default/keyboard)
+XKBMODEL="pc105"
+XKBLAYOUT="gb"
+XKBVARIANT=""
+XKBOPTIONS=""
+== Sources de paquets (apt)
+== Memoire
+               total        used        free      shared  buff/cache   available
+Mem:           1.8Gi       653Mi       907Mi        70Mi       533Mi       1.1Gi
+Swap:             0B          0B          0B
+== Disque
+NAME   MODEL                    SIZE TYPE MOUNTPOINT
+sda    WDC WD5000AAKX-60U6AA0 465.8G disk 
+├─sda1                          487M part /boot/efi
+├─sda2                         93.1G part /
+└─sda3                        372.2G part /home
+sdb    STORE N GO              28.8G disk 
+└─sdb1                         28.8G part /media/achour/sarra
+sr0    hp DVD-RAM GHC0N        1024M rom  
+== Reseau
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp3s0           UP             172.20.0.1/24 fe80::919e:b30a:78be:532e/64 
+/sys/class/net/enp3s0/speed : 100
+== Heure
+               Local time: Tue 2026-11-17 13:58:35 CET
+           Universal time: Tue 2026-11-17 12:58:35 UTC
+                 RTC time: Tue 2026-11-17 12:58:35
+                Time zone: Africa/Tunis (CET, +0100)
+System clock synchronized: no
+              NTP service: inactive
+          RTC in local TZ: no
+== Paquets installes : 1431

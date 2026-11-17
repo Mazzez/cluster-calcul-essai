@@ -1,0 +1,5 @@
+PING noeud02 (172.20.0.12) 56(84) bytes of data.
+
+--- noeud02 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 20200ms
+rtt min/avg/max/mdev = 0.204/0.290/0.314/0.014 ms

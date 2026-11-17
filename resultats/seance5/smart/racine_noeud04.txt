@@ -1,0 +1,4 @@
+== 2026-11-17 13:57:51 sur noeud04
+/etc/hosts : remplacé (ancien fichier : /etc/hosts.avant-seance5)
+smartmontools : installé
+disque relevé : /dev/sda

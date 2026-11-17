@@ -1,0 +1,5 @@
+PING noeud01 (172.20.0.11) 56(84) bytes of data.
+
+--- noeud01 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 20200ms
+rtt min/avg/max/mdev = 0.218/0.286/0.315/0.016 ms

@@ -1,0 +1,21 @@
+BILAN - séance 5 du cluster - 17/11/2026 14:00
+  1  Clavier français (maître)              fait
+  2  Noms des postes sur le maître          fait
+  3  Clé SSH du maître vers les nœuds       fait
+  4  Nœuds : noms, smartmontools, disque    fait
+  5  Relevés : chauffe, paquets, réseau     fait
+  6  Maître : état du disque                fait
+
+Réseau, depuis le maître (100 pings ; débit apparent par SSH, avant iperf3) :
+  noeud01  pertes 0 %   latence min/moy/max 0.218 / 0.286 / 0.315 ms   débit seul 94.2 Mbit/s   ensemble 23.6 Mbit/s
+  noeud02  pertes 0 %   latence min/moy/max 0.204 / 0.290 / 0.314 ms   débit seul 94.1 Mbit/s   ensemble 23.5 Mbit/s
+  noeud03  pertes 0 %   latence min/moy/max 0.239 / 0.282 / 0.483 ms   débit seul 94.3 Mbit/s   ensemble 23.6 Mbit/s
+  noeud04  pertes 0 %   latence min/moy/max 0.170 / 0.278 / 0.294 ms   débit seul 93.9 Mbit/s   ensemble 23.5 Mbit/s
+  Débit total vers le maître, nœuds ensemble : 94.2 Mbit/s
+
+Disques (SMART) :
+  maitre   bon état : PASSED, 522 h de marche, réalloués 0, en attente 0, illisibles 0, erreurs CRC 0, 32 °C
+  noeud01  bon état : PASSED, 4258 h de marche, réalloués 0, en attente 0, illisibles 0, erreurs CRC 0, 29 °C
+  noeud02  bon état : PASSED, 13579 h de marche, réalloués 0, en attente 0, illisibles 0, erreurs CRC 0, 31 °C
+  noeud03  bon état : PASSED, 9893 h de marche, réalloués 0, en attente 0, illisibles 0, erreurs CRC 0, 31 °C
+  noeud04  bon état : PASSED, 1118 h de marche, réalloués 0, en attente 0, illisibles 0, erreurs CRC 0, 30 °C

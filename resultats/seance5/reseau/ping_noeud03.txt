@@ -1,0 +1,5 @@
+PING noeud03 (172.20.0.13) 56(84) bytes of data.
+
+--- noeud03 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 20196ms
+rtt min/avg/max/mdev = 0.239/0.282/0.483/0.022 ms
