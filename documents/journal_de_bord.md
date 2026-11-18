@@ -332,13 +332,13 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 
 - Aucune nouvelle décision.
 
-**Photos et questions** : 14 photos de l'écran du maître, de 13 h 52 à 14 h 04, envoyées à Claude juste après la séance. Script, fiche de séance et paquet smartmontools préparés avec Claude le matin.
+**Photos et questions** : 14 photos de l'écran du maître, de 13 h 52 à 14 h 04, envoyées à Claude juste après la séance. Script, fiche de séance et paquet smartmontools préparés avec Claude le matin. Le 18 novembre, dossier `resultats_seance5` envoyé à Claude : journal horodaté du script, inventaires, listes de paquets, relevés SMART complets et relevés de chauffe du 9 novembre, conformes aux valeurs de l'annexe du 15 novembre.
 
 **Fin de séance** : à 14 h 20. Nœuds arrêtés depuis le maître à 14 h 03, puis menu fermé. Sauvegarde : résultats copiés sur la clé USB (dossier `resultats_seance5`, 61 fichiers).
 
 **À faire à la séance suivante**
 
-- [ ] Préparer hors séance le dépôt local de logiciels (R et bibliothèques Python, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng), à partir des listes de paquets relevées le 17 novembre ; aucune source de paquets n'étant déclarée sur les postes, le dépôt local sera leur seule source.
+- [ ] Préparer hors séance le dépôt local de logiciels (R et bibliothèques Python, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng), à partir des listes de paquets relevées le 17 novembre ; aucune source de paquets n'étant déclarée sur les postes, le dépôt local sera leur seule source. Kit de téléchargement préparé et testé le 18 novembre : 176 paquets, 212 Mo ; installation hors ligne vérifiée sur un nœud simulé et, par simulation, sur le maître. Reste à télécharger les paquets sur un ordinateur relié à Internet et à les copier sur la clé.
 - [ ] Une fois le dépôt prêt : heure commune donnée par le maître (chrony), puis mesure du débit avec iperf3, pour confirmer les 94 Mbit/s.
 - [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et le dossier `resultats_seance5`.
 
