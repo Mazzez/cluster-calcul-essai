@@ -2,7 +2,7 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Rédigé après chaque séance, à partir de la feuille remplie sur place
+> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 19 novembre 2026
 
 ---
 
@@ -338,7 +338,7 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 
 **À faire à la séance suivante**
 
-- [ ] Préparer hors séance le dépôt local de logiciels (R et bibliothèques Python, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng), à partir des listes de paquets relevées le 17 novembre ; aucune source de paquets n'étant déclarée sur les postes, le dépôt local sera leur seule source. Kit de téléchargement préparé et testé le 18 novembre : 176 paquets, 212 Mo ; installation hors ligne vérifiée sur un nœud simulé et, par simulation, sur le maître. Reste à télécharger les paquets sur un ordinateur relié à Internet et à les copier sur la clé.
+- [x] Préparer hors séance le dépôt local de logiciels (R et bibliothèques Python, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng), à partir des listes de paquets relevées le 17 novembre ; aucune source de paquets n'étant déclarée sur les postes, le dépôt local sera leur seule source. Kit de téléchargement préparé et testé le 18 novembre : 176 paquets, 212 Mo ; installation hors ligne vérifiée sur un nœud simulé et, par simulation, sur le maître. Paquets téléchargés le 19 novembre, directement sur la clé « sarra » (dossier `kit_depot/depot`) : 176 sur 176, tous vérifiés, aucun échec.
 - [ ] Une fois le dépôt prêt : heure commune donnée par le maître (chrony), puis mesure du débit avec iperf3, pour confirmer les 94 Mbit/s.
 - [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et le dossier `resultats_seance5`.
 
