@@ -1,0 +1,9 @@
+jeton=17955247471992
+date=13:52:30
+par=achour
+sudo_avant=maalla,achour
+sudo_apres=achour
+root=L
+sudoers_d=
+code=0
+message=administration reservee a achour

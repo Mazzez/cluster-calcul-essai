@@ -1,0 +1,14 @@
+debut=13:49:59
+pid=2076
+inst=bhouri
+n=1001
+avant=bhouri 1000:1000 achour -:-
+etape=attente
+etape=groupes
+etape=compte
+mdp=copie
+etape=numero
+apres=bhouri 1001:1001 achour 1000:1000
+code=0
+message=achour pret (1000:1000, sudo, cle du maitre) ; bhouri passe a 1001:1001
+fin=13:50:02

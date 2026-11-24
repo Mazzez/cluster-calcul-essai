@@ -1,0 +1,11 @@
+hote=maitre
+moi=achour
+eq_uid=1000
+eq_gid=1000
+eq_groupes= achour cdrom floppy sudo audio dip video plugdev users netdev scanner lpadmin 
+eq_mdp=P
+eq_cle=
+uid_u0=achour
+gid_g0=achour
+sudo=achour
+comptes=achour(1000:1000)

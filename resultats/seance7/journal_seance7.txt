@@ -1,0 +1,130 @@
+13:31:30 Lancement : seance7.sh, version du 24 novembre 2026, depuis /media/achour/sarra
+13:32:20 ===== Étape 1 — noeud02 et noeud03 : fichiers vérifiés (dpkg --verify)
+13:32:21         noeud02 : mot de passe de touati (celui de noeud02) :
+13:32:53 ECHEC   noeud02 : vérification non lancée
+13:32:53         -> mot de passe refusé ? relancer l'étape 1 ; s'il marche sur noeud02 lui-même : choix 9, puis étape 1
+13:32:55         noeud03 : mot de passe de maalla (celui de noeud03) :
+13:33:00 REUSSI  noeud03 : vérification lancée
+13:33:00         dpkg --verify relit tous les fichiers installés (2 à 6 minutes sur ces disques), puis réinstalle ce qui est abîmé.
+13:33:00         Une ligne toutes les 20 s (Entrée : retour au menu ; la vérification continue) :
+13:33:01         suivi :  noeud02 —                     noeud03 contrôle 2 s        
+13:33:22         suivi :  noeud02 —                     noeud03 contrôle 23 s       
+13:33:42         suivi :  noeud02 —                     noeud03 contrôle 43 s       
+13:34:03         suivi :  noeud02 —                     noeud03 contrôle 1 min 04 s 
+13:34:24         suivi :  noeud02 —                     noeud03 fini                
+13:34:25 REUSSI  noeud03 : dpkg --verify en 1 min 02 s : aucun fichier abîmé
+13:34:47 ===== Étape 2 — Compte achour sur les quatre nœuds
+13:34:47         Sur le maître : achour porte le numéro 1000 (groupe 1000). Il aura le même numéro sur chaque nœud.
+13:34:47         Mot de passe de achour (le compte du maître) :
+13:35:07         noeud01 : mot de passe de amara (celui de noeud01) :
+13:35:15         noeud02 : mot de passe de touati (celui de noeud02) :
+13:35:23 ECHEC   noeud03 ne répond pas
+13:35:23         -> allumé ? câble branché au switch ? puis relancer l'étape 2
+13:35:24         noeud04 : mot de passe de bhouri (celui de noeud04) :
+13:36:20         Le changement se fait sur chaque nœud dès que plus personne n'y est connecté (moins d'une minute)...
+13:38:15 ECHEC   noeud01 : rien n'a changé : une session reste ouverte avec amara (systemd(887) (sd-pam)(889) bash(896))
+13:38:15         -> sur l'écran de noeud01, fermer la session de amara (exit), puis relancer l'étape 2
+13:38:15 ECHEC   noeud02 : rien n'a changé : une session reste ouverte avec touati (systemd(859) (sd-pam)(861) bash(868))
+13:38:15         -> sur l'écran de noeud02, fermer la session de touati (exit), puis relancer l'étape 2
+13:38:15 ECHEC   noeud04 : rien n'a changé : une session reste ouverte avec bhouri (systemd(890) (sd-pam)(892) bash(899))
+13:38:15         -> sur l'écran de noeud04, fermer la session de bhouri (exit), puis relancer l'étape 2
+13:38:20         ~/.ssh/config du maître : « ssh noeudXX » entre avec achour là où il existe (ancien fichier : ~/.ssh/config.avant-seance7).
+13:38:50 ===== Étape 3 — Contrôle des comptes sur les cinq postes
+          Poste     achour (numéro:groupe)                        compte d'installation
+13:38:50 REUSSI  maitre    1000:1000, sudo, mot de passe                  —
+13:38:51 ECHEC   noeud01   absent:, N'ENTRE PAS par clé                  amara 1000:1000, sudo
+13:38:51         -> achour absent de noeud01 : étape 2
+13:38:51 ECHEC   noeud02   absent:, N'ENTRE PAS par clé                  touati 1000:1000, sudo
+13:38:51         -> achour absent de noeud02 : étape 2
+13:38:57 ECHEC   noeud03 : pas de réponse par SSH
+13:38:57         -> allumé ? câble branché au switch ?
+13:38:57 ECHEC   noeud04   absent:, N'ENTRE PAS par clé                  bhouri 1000:1000, sudo
+13:38:57         -> achour absent de noeud04 : étape 2
+13:38:57         Administrateurs (groupe sudo) : maitre achour ; noeud01 amara ; noeud02 touati ; noeud03  ; noeud04 bhouri
+13:39:14 ===== Étape 4 — Dépôt Git du projet sur le maître (/srv/git/cluster-calcul-essai.git)
+13:39:15         Dépôt créé à partir de cluster-calcul-essai.bundle : 22 commits de GitHub.
+13:39:15         Journal : /media/achour/sarra/journal_de_bord.md
+13:39:15         Résultats de la séance 5 : /media/achour/sarra/resultats_seance5 (61 fichiers)
+13:39:15         Résultats de la séance 6 : /media/achour/sarra/resultats_seance6 (118 fichiers)
+13:39:16 REUSSI  dépôt /srv/git/cluster-calcul-essai.git : 23 commits, dont 1 nouveau ; dernier : fe2d4e3 du 24/11/2026 13:39 : Séance 7 : journal de bord et résultats des séances 5 et 6
+13:39:16         Fichier pour GitHub : seance7/git/cluster-calcul-essai_maitre.bundle (copié sur la clé à l'étape 7).
+13:40:42 ===== Étape 5 — Débit de noeud04 vers le maître (iperf3)
+13:47:20 Lancement : seance7.sh, version du 24 novembre 2026, depuis /media/achour/sarra
+13:47:28 ===== Étape 1 — noeud02 et noeud03 : fichiers vérifiés (dpkg --verify)
+13:47:29         noeud02 : mot de passe de touati (celui de noeud02) :
+13:47:38 REUSSI  noeud02 : vérification lancée
+13:47:39         dpkg --verify relit tous les fichiers installés (2 à 6 minutes sur ces disques), puis réinstalle ce qui est abîmé.
+13:47:39         Une ligne toutes les 20 s (Entrée : retour au menu ; la vérification continue) :
+13:47:40         suivi :  noeud02 contrôle 2 s          noeud03 fini                
+13:48:00         suivi :  noeud02 contrôle 23 s         noeud03 fini                
+13:48:21         suivi :  noeud02 contrôle 44 s         noeud03 fini                
+13:48:43         suivi :  noeud02 contrôle 1 min 05 s   noeud03 fini                
+13:49:04         suivi :  noeud02 fini                  noeud03 fini                
+13:49:04 REUSSI  noeud02 : dpkg --verify en 1 min 06 s : aucun fichier abîmé
+13:49:05 REUSSI  noeud03 : dpkg --verify en 1 min 02 s : aucun fichier abîmé
+13:49:27 ===== Étape 2 — Compte achour sur les quatre nœuds
+13:49:27         Sur le maître : achour porte le numéro 1000 (groupe 1000). Il aura le même numéro sur chaque nœud.
+13:49:27         Mot de passe de achour (le compte du maître) :
+13:49:40         noeud01 : mot de passe de amara (celui de noeud01) :
+13:49:46         noeud02 : mot de passe de touati (celui de noeud02) :
+13:49:52         noeud03 : mot de passe de maalla (celui de noeud03) :
+13:49:56         noeud04 : mot de passe de bhouri (celui de noeud04) :
+13:49:59         Le changement se fait sur chaque nœud dès que plus personne n'y est connecté (moins d'une minute)...
+13:50:10 REUSSI  noeud01 : achour 1000:1000, sudo, entre par clé ; amara passe au numéro 1001, garde sa clé
+13:50:10 REUSSI  noeud02 : achour 1000:1000, sudo, entre par clé ; touati passe au numéro 1001, garde sa clé
+13:50:10 REUSSI  noeud03 : achour 1000:1000, sudo, entre par clé ; maalla passe au numéro 1001, garde sa clé
+13:50:11 REUSSI  noeud04 : achour 1000:1000, sudo, entre par clé ; bhouri passe au numéro 1001, garde sa clé
+13:50:11         ~/.ssh/config du maître : « ssh noeudXX » entre avec achour là où il existe (ancien fichier : ~/.ssh/config.avant-seance7).
+13:50:25 ===== Étape 3 — Contrôle des comptes sur les cinq postes
+          Poste     achour (numéro:groupe)                        compte d'installation
+13:50:25 REUSSI  maitre    1000:1000, sudo, mot de passe                  —
+13:50:26 REUSSI  noeud01   1000:1000, sudo, entre par clé, mot de passe  amara 1001:1001, sudo
+13:50:26 REUSSI  noeud02   1000:1000, sudo, entre par clé, mot de passe  touati 1001:1001, sudo
+13:50:26 REUSSI  noeud03   1000:1000, sudo, entre par clé, mot de passe  maalla 1001:1001, sudo
+13:50:27 REUSSI  noeud04   1000:1000, sudo, entre par clé, mot de passe  bhouri 1001:1001, sudo
+13:50:27         Administrateurs (groupe sudo) : maitre achour ; noeud01 amara, achour ; noeud02 touati, achour ; noeud03 maalla, achour ; noeud04 bhouri, achour
+13:50:27         Le compte achour est le même sur les cinq postes : même numéro, même mot de passe, même clé.
+13:50:40 ===== Étape 4 — Dépôt Git du projet sur le maître (/srv/git/cluster-calcul-essai.git)
+13:50:40         Dépôt déjà présent : 23 commits.
+13:50:40         Journal : /media/achour/sarra/journal_de_bord.md
+13:50:40         Résultats de la séance 5 : /media/achour/sarra/resultats_seance5 (61 fichiers)
+13:50:40         Résultats de la séance 6 : /media/achour/sarra/resultats_seance6 (118 fichiers)
+13:50:40         Rien de nouveau : le dépôt contient déjà ces fichiers.
+13:50:40 REUSSI  dépôt /srv/git/cluster-calcul-essai.git : 23 commits, dont 0 nouveau ; dernier : fe2d4e3 du 24/11/2026 13:39 : Séance 7 : journal de bord et résultats des séances 5 et 6
+13:50:40         Fichier pour GitHub : seance7/git/cluster-calcul-essai_maitre.bundle (copié sur la clé à l'étape 7).
+13:50:47 ===== Étape 5 — Débit de noeud04 vers le maître (iperf3)
+13:50:50         Changement noté : aucun. Mesures de 10 s : noeud01 (témoin), puis 3 fois noeud04, vers le maître (environ 1 minute)...
+13:51:00         noeud01 -> maître (témoin) : 94,1 Mbit/s, 84 retransmissions
+13:51:11         noeud04 -> maître, mesure 1 : 94,1 Mbit/s, 0 retransmission
+13:51:21         noeud04 -> maître, mesure 2 : 94,1 Mbit/s, 0 retransmission
+13:51:32         noeud04 -> maître, mesure 3 : 94,1 Mbit/s, 0 retransmission
+13:51:32         Cartes réseau : maître enp3s0 100 Mbit/s full ; noeud04 enp2s0 100 Mbit/s full
+13:51:32         Erreurs pendant les mesures : maître, en réception 0 (dont CRC 0), perdus 0 ; noeud04, en envoi 0, collisions 0
+13:51:32 REUSSI  noeud04 -> maître : 3 mesures sur 3 à 90 Mbit/s ou plus (FC1)
+13:51:32 REUSSI  aucune retransmission de noeud04 vers le maître (745 le 23 novembre)
+13:51:54 ===== Étape 6 — Administration réservée au compte achour
+13:51:54         Sur chaque nœud : achour utilise sudo avec son mot de passe ; s'il y arrive, le compte d'installation perd sudo.
+13:51:54         Les comptes d'installation gardent leur clé et leur mot de passe, sans droits d'administration.
+13:52:18 REUSSI  maître : administrateurs : achour ; root verrouillé
+13:52:18         noeud01 : mot de passe de achour (le même que sur le maître) :
+13:52:24 REUSSI  noeud01 : sudo d'achour vérifié ; administrateurs : achour (avant : amara,achour) ; root verrouillé
+13:52:24         noeud02 : mot de passe de achour (le même que sur le maître) :
+13:52:27 REUSSI  noeud02 : sudo d'achour vérifié ; administrateurs : achour (avant : touati,achour) ; root verrouillé
+13:52:27         noeud03 : mot de passe de achour (le même que sur le maître) :
+13:52:30 REUSSI  noeud03 : sudo d'achour vérifié ; administrateurs : achour (avant : maalla,achour) ; root verrouillé
+13:52:30         noeud04 : mot de passe de achour (le même que sur le maître) :
+13:52:33 REUSSI  noeud04 : sudo d'achour vérifié ; administrateurs : achour (avant : bhouri,achour) ; root verrouillé
+13:52:33         Pour la suite : seul achour administre, avec le même mot de passe sur les cinq postes.
+13:52:49 ===== Étape 7 — Bilan et copie sur la clé USB
+13:53:19 REUSSI  91 fichiers copiés sur la clé, dossier resultats_seance7
+13:53:19         Éjecter la clé dans le gestionnaire de fichiers avant de la retirer.
+13:57:11 ===== Arrêter les quatre nœuds
+13:57:15         noeud01 : mot de passe de achour (le même que sur le maître) :
+13:57:18         noeud02 : mot de passe de achour (le même que sur le maître) :
+13:57:21         noeud03 : mot de passe de achour (le même que sur le maître) :
+13:57:28         noeud04 : mot de passe de achour (le même que sur le maître) :
+13:57:30         Vérification de l'arrêt (jusqu'à 45 secondes)...
+13:57:43 REUSSI  noeud01 arrêté
+13:57:43 REUSSI  noeud02 arrêté
+13:57:43 REUSSI  noeud03 arrêté
+13:57:43 REUSSI  noeud04 arrêté

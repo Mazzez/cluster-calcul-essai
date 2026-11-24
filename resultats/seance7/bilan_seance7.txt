@@ -1,0 +1,28 @@
+BILAN - séance 7 du cluster - 24/11/2026 13:52
+  1  noeud02, noeud03 : fichiers vérifiés   fait
+  2  Compte achour sur les quatre nœuds     fait
+  3  Contrôle des comptes (cinq postes)     fait
+  4  Dépôt Git du projet (/srv/git)         fait
+  5  Débit de noeud04 vers le maître        fait
+  6  Administration réservée à achour       fait
+
+Fichiers de noeud02 et noeud03 (dpkg --verify) :
+  noeud02  dpkg --verify en 1 min 06 s : aucun fichier abîmé
+  noeud03  dpkg --verify en 1 min 02 s : aucun fichier abîmé
+
+Comptes (numéro:groupe) :
+  maitre   achour 1000:1000 ; administrateurs : achour
+  noeud01  amara 1001:1001 ; achour 1000:1000 ; administrateurs : achour
+  noeud02  touati 1001:1001 ; achour 1000:1000 ; administrateurs : achour
+  noeud03  maalla 1001:1001 ; achour 1000:1000 ; administrateurs : achour
+  noeud04  bhouri 1001:1001 ; achour 1000:1000 ; administrateurs : achour
+Administration réservée à achour (étape 6) : maitre fait ; noeud01 fait ; noeud02 fait ; noeud03 fait ; noeud04 fait
+  achour est le seul administrateur des cinq postes ; root est verrouillé partout.
+
+Dépôt Git : /srv/git/cluster-calcul-essai.git, 23 commits ; dernier : fe2d4e3 Séance 7 : journal de bord et résultats des séances 5 et 6
+
+Débit de noeud04 vers le maître (iperf3, 10 s par mesure) :
+  13:51:00  noeud01  mesure 1 : 94,1 Mbit/s, 84 retransmissions ; changement : aucun
+  13:51:11  noeud04  mesure 1 : 94,1 Mbit/s, 0 retransmission ; changement : aucun
+  13:51:21  noeud04  mesure 2 : 94,1 Mbit/s, 0 retransmission ; changement : aucun
+  13:51:32  noeud04  mesure 3 : 94,1 Mbit/s, 0 retransmission ; changement : aucun

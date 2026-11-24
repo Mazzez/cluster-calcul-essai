@@ -1,0 +1,4 @@
+135050 avant maitre carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_frame_errors=0 rx_dropped=0 rx_missed_errors=0 tx_errors=0 tx_dropped=0 tx_carrier_errors=0 collisions=0
+135050 apres maitre carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_frame_errors=0 rx_dropped=0 rx_missed_errors=0 tx_errors=0 tx_dropped=0 tx_carrier_errors=0 collisions=0
+135050 avant noeud04 carte=enp2s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_frame_errors=0 rx_dropped=0 rx_missed_errors=0 tx_errors=0 tx_dropped=1 tx_carrier_errors=0 collisions=0
+135050 apres noeud04 carte=enp2s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_frame_errors=0 rx_dropped=0 rx_missed_errors=0 tx_errors=0 tx_dropped=1 tx_carrier_errors=0 collisions=0

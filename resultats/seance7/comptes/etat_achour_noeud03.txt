@@ -1,0 +1,14 @@
+debut=13:49:55
+pid=1748
+inst=maalla
+n=1001
+avant=maalla 1000:1000 achour -:-
+etape=attente
+etape=groupes
+etape=compte
+mdp=copie
+etape=numero
+apres=maalla 1001:1001 achour 1000:1000
+code=0
+message=achour pret (1000:1000, sudo, cle du maitre) ; maalla passe a 1001:1001
+fin=13:49:59

@@ -1,0 +1,14 @@
+debut=13:49:44
+pid=2120
+inst=amara
+n=1001
+avant=amara 1000:1000 achour -:-
+etape=attente
+etape=groupes
+etape=compte
+mdp=copie
+etape=numero
+apres=amara 1001:1001 achour 1000:1000
+code=0
+message=achour pret (1000:1000, sudo, cle du maitre) ; amara passe a 1001:1001
+fin=13:49:48

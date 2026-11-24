@@ -1,0 +1,15 @@
+hote=noeud02
+moi=achour
+eq_uid=1000
+eq_gid=1000
+eq_groupes= achour sudo 
+eq_mdp=P
+eq_cle=1
+inst=touati
+inst_uid=1001
+inst_gid=1001
+inst_groupes= touati cdrom floppy audio dip video plugdev users netdev 
+uid_u0=achour
+gid_g0=achour
+sudo=achour
+comptes=touati(1001:1001) achour(1000:1000)

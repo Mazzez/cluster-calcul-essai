@@ -2,13 +2,13 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 23 novembre 2026
+> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 24 novembre 2026
 
 ---
 
 ## Les séances
 
-Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état des postes, les mesures, les incidents et leurs solutions, et les décisions prises. Chaque entrée reprend les rubriques de la feuille de séance. Une fois le maître installé, le journal est versionné dans son dépôt Git, avec les configurations (prototype conceptuel, § 9).
+Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état des postes, les mesures, les incidents et leurs solutions, et les décisions prises. Chaque entrée reprend les rubriques de la feuille de séance. Depuis la séance 7, le journal est versionné dans le dépôt Git du projet, sur le maître (`/srv/git`), avec les résultats des séances (prototype conceptuel, § 9).
 
 %% Tableau : Séances au labo 5 | 8 17 75 %%
 
@@ -23,6 +23,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | 4 | 10 nov. | Fuseau horaire corrigé et contrôles complétés sur les quatre nœuds ; adresses fixes 172.20.0.1 et 172.20.0.11 à 172.20.0.14 ; 0 % de pertes au ping du maître vers chaque nœud |
 | 5 | 17 nov. | Maître relié aux quatre nœuds par clé SSH ; `/etc/hosts` commun aux cinq postes ; cinq disques en bon état (SMART) ; 0 % de pertes, latence moyenne de 0,28 à 0,29 ms ; débit apparent par SSH de 94 Mbit/s par nœud, 94 Mbit/s au total pour les quatre nœuds ensemble |
 | 6 | 23 nov. | Dépôt local et logiciels installés sur les cinq postes (R, Python, JAGS, Dask, Octave, Slurm, MUNGE, Jupyter…) ; coupure de courant sur `noeud02` et `noeud03` pendant l'installation, reprise et terminée ; nœuds à l'heure du maître (chrony) ; iperf3 : 94,1 Mbit/s entre le maître et chaque nœud, 94,2 Mbit/s au total pour les quatre nœuds ensemble |
+| 7 | 24 nov. | Fichiers de `noeud02` et `noeud03` vérifiés après la coupure : aucun fichier abîmé ; un seul compte, `achour` (numéro 1000), sur les cinq postes, seul administrateur ; dépôt Git du projet sur le maître (`/srv/git`), copié du dépôt GitHub ; iperf3 de `noeud04` vers le maître : 94,1 Mbit/s, sans retransmission |
 
 ---
 
@@ -402,12 +403,86 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 
 **À faire à la séance suivante**
 
-- [ ] Sur `noeud02` et `noeud03` : vérifier les fichiers installés (`sudo dpkg --verify`), à cause de la coupure ; réinstaller depuis le dépôt local les paquets signalés (`sudo apt-get install --reinstall …`).
+- [x] Sur `noeud02` et `noeud03` : vérifier les fichiers installés (`sudo dpkg --verify`), à cause de la coupure ; réinstaller depuis le dépôt local les paquets signalés (`sudo apt-get install --reinstall …`). Fait le 24 novembre (séance 7) : aucun fichier abîmé, rien à réinstaller.
 - [ ] Vérifier les multiprises qui alimentent `noeud02` et `noeud03`, ou les brancher sur une autre prise.
-- [ ] Refaire la mesure iperf3 de `noeud04` vers le maître (745 retransmissions TCP).
-- [ ] Harmoniser les comptes : mêmes comptes et mêmes UID sur les cinq postes, administration réservée à l'équipe.
-- [ ] Créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les dossiers `resultats_seance5` et `resultats_seance6`.
+- [x] Refaire la mesure iperf3 de `noeud04` vers le maître (745 retransmissions TCP). Fait le 24 novembre (séance 7) : trois mesures à 94,1 Mbit/s, sans retransmission.
+- [x] Harmoniser les comptes : mêmes comptes et mêmes UID sur les cinq postes, administration réservée à l'équipe. Fait le 24 novembre (séance 7) : un seul compte, `achour` (1000:1000), sur les cinq postes, seul administrateur.
+- [x] Créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les dossiers `resultats_seance5` et `resultats_seance6`. Fait le 24 novembre (séance 7) : `/srv/git/cluster-calcul-essai.git`, 23 commits.
 - [ ] Clé MUNGE commune aux cinq postes, puis configuration de Slurm ; partage NFS de `/home`, et de `/srv/depot` en lecture seule.
+
+---
+
+## Séance 7 — mardi 24 novembre 2026
+
+**Horaire** : de 13 h 20 à 14 h. Sessions ouvertes sur les écrans des quatre nœuds à 13 h 20, comme à chaque séance. Heures du maître, d'après le journal du script (`journal_seance7.txt`) : script lancé à 13 h 31 ; vérification de `noeud03` de 13 h 33 à 13 h 34 ; premier essai des comptes de 13 h 35 à 13 h 38, sans effet ; dépôt Git à 13 h 39 ; script quitté à 13 h 40, puis relancé à 13 h 47 ; vérification de `noeud02` de 13 h 47 à 13 h 49 ; compte `achour` sur les quatre nœuds et contrôle des comptes à 13 h 50 ; iperf3 à 13 h 51 ; administration réservée à `achour` à 13 h 52 ; bilan et copie à 13 h 53 ; arrêt des nœuds à 13 h 57 ; menu fermé à 13 h 58.
+
+**Présents** : Mazzez Mohamed Amine, Bacem Ben Hamad et Sarra Ayadi.
+
+**Objectif** : vérifier les fichiers installés sur `noeud02` et `noeud03` après la coupure du 23 novembre, et réinstaller depuis le dépôt local ce qui serait abîmé ; le même compte, avec le même numéro (UID), sur les cinq postes, et l'administration réservée à l'équipe ; le dépôt Git du projet sur le maître ; une nouvelle mesure iperf3 de `noeud04` vers le maître. Toutes les commandes sont réunies dans un script, `seance7.sh`, lancé sur le maître depuis la clé « sarra ».
+
+**État des postes en fin de séance**
+
+%% Tableau : État des postes le 24 novembre | 15 13 15 14 43 %%
+
+| Poste | Démarre | Liaison | Disque (SMART) | Remarques |
+|---|---|---|---|---|
+| `maitre` (HP) | Oui | 100 Mbit/s | Non relevé | Compte `achour` (1000:1000), seul administrateur ; root verrouillé ; dépôt Git du projet, `/srv/git/cluster-calcul-essai.git` (23 commits) ; `ssh noeud01` à `ssh noeud04` entrent avec `achour` (`~/.ssh/config`) |
+| `noeud01` (Dell) | Oui | 100 Mbit/s | Non relevé | `achour` (1000:1000), seul administrateur, entre par la clé du maître ; `amara` passé à 1001:1001, sans `sudo`, garde sa clé et son mot de passe ; root verrouillé ; arrêté depuis le maître |
+| `noeud02` (HP) | Oui | Non relevée | Non relevé | `dpkg --verify` : aucun fichier abîmé ; `achour` (1000:1000), seul administrateur ; `touati` passé à 1001:1001, sans `sudo` ; root verrouillé ; arrêté depuis le maître |
+| `noeud03` (HP) | Oui | Non relevée | Non relevé | `dpkg --verify` : aucun fichier abîmé ; sans réponse à 13 h 35 et 13 h 39 (câble) ; `achour` (1000:1000), seul administrateur ; `maalla` passé à 1001:1001, sans `sudo` ; root verrouillé ; arrêté depuis le maître |
+| `noeud04` (Dell) | Oui | 100 Mbit/s | Non relevé | iperf3 vers le maître : 94,1 Mbit/s sans retransmission, trois fois ; carte sans erreur ; `achour` (1000:1000), seul administrateur ; `bhouri` passé à 1001:1001, sans `sudo` ; root verrouillé ; arrêté depuis le maître |
+
+**Travail réalisé**
+
+- Préparation, avant la séance : script `seance7.sh` (un menu de sept étapes, plus l'arrêt des nœuds ; chaque étape vérifie son résultat et peut être relancée) et fiche de séance, préparés avec Claude les 23 et 24 novembre. Le script a d'abord été essayé sur les cinq postes simulés, dans l'état laissé par la séance 6, avec des pannes volontaires : fichiers abîmés par une coupure, nœud éteint, mot de passe refusé, étape relancée deux fois. Le labo n'ayant pas Internet, le dépôt GitHub du projet a été copié sur la clé « sarra » sous la forme d'un seul fichier (`cluster-calcul-essai.bundle`, créé sur le Mac avec `git bundle`), à côté du script et de ce journal.
+- Étape 1 : `sudo dpkg --verify` sur `noeud02` et `noeud03`, lancé depuis le maître : chaque nœud relit tous ses fichiers installés et les compare aux empreintes gardées par dpkg. Le script était prêt à réinstaller depuis le dépôt local les paquets signalés, sans l'option `--force-unsafe-io` : il n'y a rien eu à réinstaller.
+- Étape 2 : compte `achour` créé sur les quatre nœuds, avec le numéro 1000 et le groupe 1000 comme sur le maître, le même mot de passe et la clé SSH du maître ; une fois les sessions fermées, 3 à 4 s par nœud. Le compte d'installation de chaque nœud (`amara`, `touati`, `maalla`, `bhouri`) passe au numéro 1001 (groupe 1001) et garde sa clé et son mot de passe : l'accès du maître aux nœuds n'a jamais été coupé. Dans `~/.ssh/config` du maître, `ssh noeud01` entre désormais avec `achour` (ancien fichier gardé sous `~/.ssh/config.avant-seance7`).
+- Étape 3 : contrôle des comptes sur les cinq postes : numéro, groupe, `sudo`, mot de passe et entrée par clé.
+- Étape 4 : dépôt Git du projet créé sur le maître, `/srv/git/cluster-calcul-essai.git`, à partir de la copie du dépôt GitHub (22 commits). Ce journal et les dossiers `resultats_seance5` (61 fichiers) et `resultats_seance6` (118 fichiers) y ont été ajoutés en un commit, dans `documents/` et `resultats/` : `fe2d4e3`, « Séance 7 : journal de bord et résultats des séances 5 et 6 », auteur « Équipe cluster ESSAI ». Dépôt vérifié (`git fsck`) : aucune erreur. Un fichier de retour, `cluster-calcul-essai_maitre.bundle`, a été copié sur la clé, pour reporter ce commit sur GitHub depuis le Mac.
+- Étape 5 : débit de `noeud04` vers le maître (iperf3, 10 s par mesure) : une mesure de `noeud01` pour comparer, puis trois de `noeud04` ; vitesse, duplex et compteurs d'erreurs des cartes du maître et de `noeud04`, avant et après. Aucun câble ni port n'avait été changé depuis le 23 novembre.
+- Étape 6 : administration réservée à `achour` : sur chaque nœud, `achour` a d'abord utilisé `sudo` avec son mot de passe ; ensuite seulement, le compte d'installation a été retiré du groupe `sudo`, sans perdre sa clé ni son mot de passe.
+- Étape 7 : bilan, puis 91 fichiers copiés sur la clé, dans le dossier `resultats_seance7`.
+- Arrêt des quatre nœuds depuis le maître (`sudo poweroff` par SSH, avec `achour`), vérifié.
+- Relance du script à 13 h 47 (voir les incidents) : les étapes déjà réussies n'ont rien refait (vérification de `noeud03` gardée, dépôt Git inchangé) ; étapes 1 à 7 terminées à 13 h 53.
+
+**Mesures**
+
+- Fichiers installés (`sudo dpkg --verify`, après la coupure du 23 novembre) : vérifiés en 1 min 06 s sur `noeud02` et 1 min 02 s sur `noeud03`, plus vite que les 2 à 6 min prévues ; aucun fichier abîmé, vide ou absent, aucun paquet resté à moitié installé : la coupure n'a laissé aucune trace dans les fichiers installés.
+- Comptes (contrôle de l'étape 3, sur les cinq postes) : `achour` a le numéro 1000 et le groupe 1000 partout, et il est le seul à porter ce numéro ; mot de passe utilisable et clé du maître sur chaque nœud ; groupe `sudo` réduit à `achour` (au début de la séance : le compte d'installation seul, sur chaque nœud) ; comptes d'installation à 1001:1001 ; root verrouillé sur les cinq postes (aucun mot de passe utilisable).
+- Débit iperf3 vers le maître (10 s par mesure ; critère FC1 : ≥ 90 Mbit/s) : `noeud04`, 94,1 Mbit/s et aucune retransmission, trois fois (745 retransmissions le 23 novembre) ; `noeud01`, mesuré juste avant pour comparer, 94,1 Mbit/s et 84 retransmissions, toutes dans la dernière seconde, sans baisse du débit. Fenêtre d'envoi de TCP (données envoyées sans attendre de réponse) : jusqu'à 122 Kio pour `noeud01`, 52 Kio au plus pour `noeud04`.
+- Cartes réseau (`/sys/class/net`, avant et après les mesures) : maître (`enp3s0`) et `noeud04` (`enp2s0`) à 100 Mbit/s en full duplex (envoi et réception en même temps) ; aucune erreur pendant les mesures : en réception sur le maître, 0 erreur, dont 0 erreur CRC (trame abîmée en route), et 0 paquet perdu ; en envoi sur `noeud04`, 0 erreur et 0 collision.
+- Les retransmissions changent donc de nœud d'une mesure à l'autre, sans erreur sur les cartes ni baisse du débit : ce n'est pas un défaut du câble ou du port de `noeud04`. Cause probable : TCP envoie de plus en plus vite jusqu'à remplir la file d'attente de la liaison, puis perd quelques paquets et les renvoie, ce qui est normal sur une liaison pleine (non confirmé).
+
+**Incidents et solutions**
+
+- **Mot de passe de `touati` refusé sur `noeud02`** (étape 1, 13 h 32) : « noeud02 : vérification non lancée ». Faute de frappe. Solution : étape 1 relancée à 13 h 47, mot de passe accepté ; la vérification de `noeud03`, déjà faite, n'a pas été refaite.
+- **`noeud03` sans réponse** à 13 h 35 (étape 2 : « noeud03 ne répond pas ») et à 13 h 39 (étape 3 : « pas de réponse par SSH »), alors qu'il avait répondu à l'étape 1, de 13 h 33 à 13 h 34. Cause : un problème de câble. Solution : câble réglé avant la relance de 13 h 47 ; `noeud03` a ensuite répondu à toutes les étapes.
+- **Comptes inchangés sur `noeud01`, `noeud02` et `noeud04`** (étape 2, premier essai, 13 h 38) : « rien n'a changé : une session reste ouverte avec amara (systemd(887) (sd-pam)(889) bash(896)) », de même avec `touati` et `bhouri`. Cause : les sessions ouvertes à 13 h 20 sur les écrans des nœuds ; le numéro d'un compte ne peut changer que si aucun programme de ce compte ne tourne, et le script, après deux minutes d'attente, abandonne sans rien modifier : l'accès du maître est resté intact. L'étape 3, lancée ensuite, montrait bien `achour` absent des nœuds (elle affiche « absent:, », un défaut d'affichage sans conséquence). Solution : script quitté à 13 h 40, `exit` sur l'écran de chaque nœud, puis script relancé à 13 h 47 ; étape 2 réussie sur les quatre nœuds à 13 h 50.
+- **Mots de passe ressaisis, sans conséquence** : celui d'`achour` sur le maître (deux fois au premier essai de l'étape 2, une fois au second) et sur `noeud03`, à l'arrêt des nœuds.
+
+**Décisions**
+
+Prises par Mazzez Mohamed Amine en préparant la séance :
+
+- Un seul compte pour l'équipe, `achour` (le compte du maître, numéro 1000), sur les cinq postes, au lieu de comptes nominatifs, un par membre.
+- Les comptes d'installation (`amara`, `touati`, `maalla`, `bhouri`) restent à côté, sans droits d'administration, avec leur clé et leur mot de passe ; ils passent au numéro 1001.
+- Le dépôt Git du maître part d'une copie du dépôt GitHub (fichier `git bundle` sur la clé), pour garder le même historique ; les commits faits sur le maître reviennent sur GitHub par le même chemin, depuis le Mac.
+- Plus d'option `--force-unsafe-io` dans les installations : elles sont plus lentes, mais une coupure ne peut plus laisser de fichier vide.
+
+**Photos et questions** : 26 photos envoyées à Claude pendant la séance et juste après : écran du maître pendant le premier essai et après la relance, écrans des quatre nœuds après la fermeture des sessions, puis arrêt des nœuds et menu fermé à 13 h 58. Entre les deux essais, conduite à tenir convenue avec Claude : fermer les sessions des nœuds (`exit`), puis relancer le script. Avant la séance : fichier `git bundle` créé sur le Mac et vérifié (`git bundle verify`), empreinte du script contrôlée sur la clé (`shasum`). Après la séance, dossier `resultats_seance7` envoyé à Claude : journal horodaté du script, bilan, états des nœuds, contrôles des comptes, mesures iperf3, compteurs des cartes réseau et contenu du dépôt Git.
+
+**Fin de séance** : étapes 1 à 7 réussies à 13 h 53 ; nœuds arrêtés depuis le maître à 13 h 57 (arrêt vérifié), menu fermé à 13 h 58 ; fin de la séance à 14 h. Sauvegarde : résultats copiés sur la clé USB (dossier `resultats_seance7`, 91 fichiers), dont le fichier `git/cluster-calcul-essai_maitre.bundle`, à reporter sur GitHub.
+
+**À faire à la séance suivante**
+
+- [ ] Sur le Mac : reporter sur GitHub le commit du maître (`fe2d4e3`) : `git pull` depuis `resultats_seance7/git/cluster-calcul-essai_maitre.bundle`, puis `git push` (commandes de la fiche de séance) ; puis verser dans le dépôt ce journal mis à jour et le dossier `resultats_seance7`.
+- [ ] Clé MUNGE commune aux cinq postes, puis configuration de Slurm.
+- [ ] Partage NFS de `/home`, et de `/srv/depot` en lecture seule. Avant de partager `/home`, vérifier que `~/.ssh/authorized_keys` du compte `achour` du maître contient la clé du maître : les nœuds liront ensuite ce fichier-là.
+- [ ] Comptes d'installation : leurs dossiers, avec leurs clés, seront cachés par le partage de `/home`. Les déplacer hors de `/home`, ou supprimer ces comptes, une fois l'accès d'`achour` vérifié.
+- [ ] Ne plus ouvrir de session sur les écrans des nœuds en début de séance : tout se fait depuis le maître. Sinon, taper `exit` sur chaque écran avant de lancer le script.
+- [ ] Vérifier les multiprises qui alimentent `noeud02` et `noeud03` (reporté de la séance 6), et le câble de `noeud03`.
+- [ ] Retransmissions TCP : les relever de nouveau pour les quatre nœuds à la prochaine mesure de débit ; changer de câble ou de port seulement si un même nœud en a souvent, ou si sa carte compte des erreurs.
+- [ ] Mettre à jour le cahier des charges (v6, § 7 et § 9) et le prototype conceptuel (§ 8) : un seul compte, `achour`, créé par un script et non par Ansible, au lieu de comptes nominatifs.
 
 ---
 
