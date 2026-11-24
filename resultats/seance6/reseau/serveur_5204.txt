@@ -1,0 +1,19 @@
+-----------------------------------------------------------
+Server listening on 5204 (test #1)
+-----------------------------------------------------------
+Accepted connection from 172.20.0.14, port 53242
+[  5] local 172.20.0.1 port 5204 connected to 172.20.0.14 port 53252
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  3.25 MBytes  27.2 Mbits/sec   54   24.0 KBytes       
+[  5]   1.00-2.00   sec  2.75 MBytes  23.1 Mbits/sec   42   26.9 KBytes       
+[  5]   2.00-3.00   sec  2.75 MBytes  23.1 Mbits/sec   41   32.5 KBytes       
+[  5]   3.00-4.00   sec  2.88 MBytes  24.1 Mbits/sec   48   22.6 KBytes       
+[  5]   4.00-5.00   sec  2.88 MBytes  24.1 Mbits/sec   40   26.9 KBytes       
+[  5]   5.00-6.00   sec  2.75 MBytes  23.1 Mbits/sec   41   25.5 KBytes       
+[  5]   6.00-7.00   sec  2.88 MBytes  24.1 Mbits/sec   41   26.9 KBytes       
+[  5]   7.00-8.00   sec  2.75 MBytes  23.1 Mbits/sec   47   21.2 KBytes       
+[  5]   8.00-9.00   sec  2.75 MBytes  23.1 Mbits/sec   44   25.5 KBytes       
+[  5]   9.00-10.00  sec  2.88 MBytes  24.1 Mbits/sec   40   25.5 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  28.5 MBytes  23.9 Mbits/sec  438            sender

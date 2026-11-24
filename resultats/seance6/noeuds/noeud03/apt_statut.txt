@@ -1,0 +1,2054 @@
+dlstatus:1:0.0000:Retrieving file 1 of 228
+dlstatus:1:0.0000:Retrieving file 1 of 228
+dlstatus:2:0.1281:Retrieving file 2 of 228
+dlstatus:2:0.1281:Retrieving file 2 of 228
+dlstatus:2:0.1281:Retrieving file 2 of 228
+dlstatus:3:0.2266:Retrieving file 3 of 228
+dlstatus:3:0.2266:Retrieving file 3 of 228
+dlstatus:3:0.2266:Retrieving file 3 of 228
+dlstatus:4:0.5206:Retrieving file 4 of 228
+dlstatus:4:0.5206:Retrieving file 4 of 228
+dlstatus:4:0.5206:Retrieving file 4 of 228
+dlstatus:5:0.6260:Retrieving file 5 of 228
+dlstatus:5:0.6260:Retrieving file 5 of 228
+dlstatus:5:0.6260:Retrieving file 5 of 228
+dlstatus:6:0.7320:Retrieving file 6 of 228
+dlstatus:6:0.7320:Retrieving file 6 of 228
+dlstatus:6:0.7320:Retrieving file 6 of 228
+dlstatus:7:0.8354:Retrieving file 7 of 228
+dlstatus:7:0.8354:Retrieving file 7 of 228
+dlstatus:7:0.8354:Retrieving file 7 of 228
+dlstatus:8:1.1717:Retrieving file 8 of 228
+dlstatus:8:1.1717:Retrieving file 8 of 228
+dlstatus:8:1.1717:Retrieving file 8 of 228
+dlstatus:9:1.3560:Retrieving file 9 of 228
+dlstatus:9:1.3560:Retrieving file 9 of 228
+dlstatus:9:1.3560:Retrieving file 9 of 228
+dlstatus:10:1.4697:Retrieving file 10 of 228
+dlstatus:10:1.4697:Retrieving file 10 of 228
+dlstatus:10:1.4697:Retrieving file 10 of 228
+dlstatus:11:1.6080:Retrieving file 11 of 228
+dlstatus:11:1.6080:Retrieving file 11 of 228
+dlstatus:11:1.6080:Retrieving file 11 of 228
+dlstatus:12:1.7071:Retrieving file 12 of 228
+dlstatus:12:1.7071:Retrieving file 12 of 228
+dlstatus:12:1.7071:Retrieving file 12 of 228
+dlstatus:13:1.8174:Retrieving file 13 of 228
+dlstatus:13:1.8174:Retrieving file 13 of 228
+dlstatus:13:1.8174:Retrieving file 13 of 228
+dlstatus:14:1.9992:Retrieving file 14 of 228
+dlstatus:14:1.9992:Retrieving file 14 of 228
+dlstatus:14:1.9992:Retrieving file 14 of 228
+dlstatus:15:2.2346:Retrieving file 15 of 228
+dlstatus:15:2.2346:Retrieving file 15 of 228
+dlstatus:15:2.2346:Retrieving file 15 of 228
+dlstatus:16:2.4726:Retrieving file 16 of 228
+dlstatus:16:2.4726:Retrieving file 16 of 228
+dlstatus:16:2.4726:Retrieving file 16 of 228
+dlstatus:17:2.5958:Retrieving file 17 of 228
+dlstatus:17:2.5958:Retrieving file 17 of 228
+dlstatus:17:2.5958:Retrieving file 17 of 228
+dlstatus:18:2.6982:Retrieving file 18 of 228
+dlstatus:18:2.6982:Retrieving file 18 of 228
+dlstatus:18:2.6982:Retrieving file 18 of 228
+dlstatus:19:3.0003:Retrieving file 19 of 228
+dlstatus:19:3.0003:Retrieving file 19 of 228
+dlstatus:19:3.0003:Retrieving file 19 of 228
+dlstatus:20:3.1610:Retrieving file 20 of 228
+dlstatus:20:3.1610:Retrieving file 20 of 228
+dlstatus:20:3.1610:Retrieving file 20 of 228
+dlstatus:21:3.2669:Retrieving file 21 of 228
+dlstatus:21:3.2669:Retrieving file 21 of 228
+dlstatus:21:3.2669:Retrieving file 21 of 228
+dlstatus:22:3.3706:Retrieving file 22 of 228
+dlstatus:22:3.3706:Retrieving file 22 of 228
+dlstatus:22:3.3706:Retrieving file 22 of 228
+dlstatus:23:3.4615:Retrieving file 23 of 228
+dlstatus:23:3.4615:Retrieving file 23 of 228
+dlstatus:23:3.4615:Retrieving file 23 of 228
+dlstatus:24:3.5642:Retrieving file 24 of 228
+dlstatus:24:3.5642:Retrieving file 24 of 228
+dlstatus:24:3.5642:Retrieving file 24 of 228
+dlstatus:25:3.6606:Retrieving file 25 of 228
+dlstatus:25:3.6606:Retrieving file 25 of 228
+dlstatus:25:3.6606:Retrieving file 25 of 228
+dlstatus:26:3.7730:Retrieving file 26 of 228
+dlstatus:26:3.7730:Retrieving file 26 of 228
+dlstatus:26:3.7730:Retrieving file 26 of 228
+dlstatus:27:3.9124:Retrieving file 27 of 228
+dlstatus:27:3.9124:Retrieving file 27 of 228
+dlstatus:27:3.9124:Retrieving file 27 of 228
+dlstatus:28:4.0133:Retrieving file 28 of 228
+dlstatus:28:4.0133:Retrieving file 28 of 228
+dlstatus:28:4.0133:Retrieving file 28 of 228
+dlstatus:29:7.3866:Retrieving file 29 of 228
+dlstatus:29:7.3866:Retrieving file 29 of 228
+dlstatus:29:7.3866:Retrieving file 29 of 228
+dlstatus:30:17.4455:Retrieving file 30 of 228
+dlstatus:30:17.4455:Retrieving file 30 of 228
+dlstatus:30:17.4455:Retrieving file 30 of 228
+dlstatus:31:17.5395:Retrieving file 31 of 228
+dlstatus:31:17.5395:Retrieving file 31 of 228
+dlstatus:31:17.5395:Retrieving file 31 of 228
+dlstatus:32:17.6416:Retrieving file 32 of 228
+dlstatus:32:17.6416:Retrieving file 32 of 228
+dlstatus:32:17.6416:Retrieving file 32 of 228
+dlstatus:33:17.8241:Retrieving file 33 of 228
+dlstatus:33:17.8241:Retrieving file 33 of 228
+dlstatus:33:17.8241:Retrieving file 33 of 228
+dlstatus:34:17.9529:Retrieving file 34 of 228
+dlstatus:34:17.9529:Retrieving file 34 of 228
+dlstatus:34:17.9529:Retrieving file 34 of 228
+dlstatus:35:18.0811:Retrieving file 35 of 228
+dlstatus:35:18.0811:Retrieving file 35 of 228
+dlstatus:35:18.0811:Retrieving file 35 of 228
+dlstatus:36:18.2137:Retrieving file 36 of 228
+dlstatus:36:18.2137:Retrieving file 36 of 228
+dlstatus:36:18.2137:Retrieving file 36 of 228
+dlstatus:37:18.3431:Retrieving file 37 of 228
+dlstatus:37:18.3431:Retrieving file 37 of 228
+dlstatus:37:18.3431:Retrieving file 37 of 228
+dlstatus:38:18.4728:Retrieving file 38 of 228
+dlstatus:38:18.4728:Retrieving file 38 of 228
+dlstatus:38:18.4728:Retrieving file 38 of 228
+dlstatus:39:18.5647:Retrieving file 39 of 228
+dlstatus:39:18.5647:Retrieving file 39 of 228
+dlstatus:39:18.5647:Retrieving file 39 of 228
+dlstatus:40:22.3487:Retrieving file 40 of 228
+dlstatus:40:22.3487:Retrieving file 40 of 228
+dlstatus:40:22.3487:Retrieving file 40 of 228
+dlstatus:41:22.4536:Retrieving file 41 of 228
+dlstatus:41:22.4536:Retrieving file 41 of 228
+dlstatus:41:22.4536:Retrieving file 41 of 228
+dlstatus:42:22.5516:Retrieving file 42 of 228
+dlstatus:42:22.5516:Retrieving file 42 of 228
+dlstatus:42:22.5516:Retrieving file 42 of 228
+dlstatus:43:22.6886:Retrieving file 43 of 228
+dlstatus:43:22.6886:Retrieving file 43 of 228
+dlstatus:43:22.6886:Retrieving file 43 of 228
+dlstatus:44:22.7887:Retrieving file 44 of 228
+dlstatus:44:22.7887:Retrieving file 44 of 228
+dlstatus:44:22.7887:Retrieving file 44 of 228
+dlstatus:45:23.1764:Retrieving file 45 of 228
+dlstatus:45:23.1764:Retrieving file 45 of 228
+dlstatus:45:23.1764:Retrieving file 45 of 228
+dlstatus:46:23.5747:Retrieving file 46 of 228
+dlstatus:46:23.5747:Retrieving file 46 of 228
+dlstatus:46:23.5747:Retrieving file 46 of 228
+dlstatus:47:23.6716:Retrieving file 47 of 228
+dlstatus:47:23.6716:Retrieving file 47 of 228
+dlstatus:47:23.6716:Retrieving file 47 of 228
+dlstatus:48:23.8397:Retrieving file 48 of 228
+dlstatus:48:23.8397:Retrieving file 48 of 228
+dlstatus:48:23.8397:Retrieving file 48 of 228
+dlstatus:49:23.9352:Retrieving file 49 of 228
+dlstatus:49:23.9352:Retrieving file 49 of 228
+dlstatus:49:23.9352:Retrieving file 49 of 228
+dlstatus:50:24.0382:Retrieving file 50 of 228
+dlstatus:50:24.0382:Retrieving file 50 of 228
+dlstatus:50:24.0382:Retrieving file 50 of 228
+dlstatus:51:24.1468:Retrieving file 51 of 228
+dlstatus:51:24.1468:Retrieving file 51 of 228
+dlstatus:51:24.1468:Retrieving file 51 of 228
+dlstatus:52:24.2407:Retrieving file 52 of 228
+dlstatus:52:24.2407:Retrieving file 52 of 228
+dlstatus:52:24.2407:Retrieving file 52 of 228
+dlstatus:53:24.5428:Retrieving file 53 of 228
+dlstatus:53:24.5428:Retrieving file 53 of 228
+dlstatus:53:24.5428:Retrieving file 53 of 228
+dlstatus:54:24.6505:Retrieving file 54 of 228
+dlstatus:54:24.6505:Retrieving file 54 of 228
+dlstatus:54:24.6505:Retrieving file 54 of 228
+dlstatus:55:24.7852:Retrieving file 55 of 228
+dlstatus:55:24.7852:Retrieving file 55 of 228
+dlstatus:55:24.7852:Retrieving file 55 of 228
+dlstatus:56:24.8803:Retrieving file 56 of 228
+dlstatus:56:24.8803:Retrieving file 56 of 228
+dlstatus:56:24.8803:Retrieving file 56 of 228
+dlstatus:57:25.0180:Retrieving file 57 of 228
+dlstatus:57:25.0180:Retrieving file 57 of 228
+dlstatus:57:25.0180:Retrieving file 57 of 228
+dlstatus:58:25.1234:Retrieving file 58 of 228
+dlstatus:58:25.1234:Retrieving file 58 of 228
+dlstatus:58:25.1234:Retrieving file 58 of 228
+dlstatus:59:25.2662:Retrieving file 59 of 228
+dlstatus:59:25.2662:Retrieving file 59 of 228
+dlstatus:59:25.2662:Retrieving file 59 of 228
+dlstatus:60:25.3673:Retrieving file 60 of 228
+dlstatus:60:25.3673:Retrieving file 60 of 228
+dlstatus:60:25.3673:Retrieving file 60 of 228
+dlstatus:61:25.4894:Retrieving file 61 of 228
+dlstatus:61:25.4894:Retrieving file 61 of 228
+dlstatus:61:25.4894:Retrieving file 61 of 228
+dlstatus:62:25.6019:Retrieving file 62 of 228
+dlstatus:62:25.6019:Retrieving file 62 of 228
+dlstatus:62:25.6019:Retrieving file 62 of 228
+dlstatus:63:25.6998:Retrieving file 63 of 228
+dlstatus:63:25.6998:Retrieving file 63 of 228
+dlstatus:63:25.6998:Retrieving file 63 of 228
+dlstatus:64:25.8034:Retrieving file 64 of 228
+dlstatus:64:25.8034:Retrieving file 64 of 228
+dlstatus:64:25.8034:Retrieving file 64 of 228
+dlstatus:65:25.8977:Retrieving file 65 of 228
+dlstatus:65:25.8977:Retrieving file 65 of 228
+dlstatus:65:25.8977:Retrieving file 65 of 228
+dlstatus:66:26.5693:Retrieving file 66 of 228
+dlstatus:66:26.5693:Retrieving file 66 of 228
+dlstatus:66:26.5693:Retrieving file 66 of 228
+dlstatus:67:26.8108:Retrieving file 67 of 228
+dlstatus:67:26.8108:Retrieving file 67 of 228
+dlstatus:67:26.8108:Retrieving file 67 of 228
+dlstatus:68:26.9104:Retrieving file 68 of 228
+dlstatus:68:26.9104:Retrieving file 68 of 228
+dlstatus:68:26.9104:Retrieving file 68 of 228
+dlstatus:69:27.0689:Retrieving file 69 of 228
+dlstatus:69:27.0689:Retrieving file 69 of 228
+dlstatus:69:27.0689:Retrieving file 69 of 228
+dlstatus:70:27.2010:Retrieving file 70 of 228
+dlstatus:70:27.2010:Retrieving file 70 of 228
+dlstatus:70:27.2010:Retrieving file 70 of 228
+dlstatus:71:27.2968:Retrieving file 71 of 228
+dlstatus:71:27.2968:Retrieving file 71 of 228
+dlstatus:71:27.2968:Retrieving file 71 of 228
+dlstatus:72:27.3935:Retrieving file 72 of 228
+dlstatus:72:27.3935:Retrieving file 72 of 228
+dlstatus:72:27.3935:Retrieving file 72 of 228
+dlstatus:73:27.7991:Retrieving file 73 of 228
+dlstatus:73:27.7991:Retrieving file 73 of 228
+dlstatus:73:27.7991:Retrieving file 73 of 228
+dlstatus:74:27.8991:Retrieving file 74 of 228
+dlstatus:74:27.8991:Retrieving file 74 of 228
+dlstatus:74:27.8991:Retrieving file 74 of 228
+dlstatus:75:28.0514:Retrieving file 75 of 228
+dlstatus:75:28.0514:Retrieving file 75 of 228
+dlstatus:75:28.0514:Retrieving file 75 of 228
+dlstatus:76:28.3986:Retrieving file 76 of 228
+dlstatus:76:28.3986:Retrieving file 76 of 228
+dlstatus:76:28.3986:Retrieving file 76 of 228
+dlstatus:77:28.5478:Retrieving file 77 of 228
+dlstatus:77:28.5478:Retrieving file 77 of 228
+dlstatus:77:28.5478:Retrieving file 77 of 228
+dlstatus:78:29.0706:Retrieving file 78 of 228
+dlstatus:78:29.0706:Retrieving file 78 of 228
+dlstatus:78:29.0706:Retrieving file 78 of 228
+dlstatus:79:29.2285:Retrieving file 79 of 228
+dlstatus:79:29.2285:Retrieving file 79 of 228
+dlstatus:79:29.2285:Retrieving file 79 of 228
+dlstatus:80:29.4383:Retrieving file 80 of 228
+dlstatus:80:29.4383:Retrieving file 80 of 228
+dlstatus:80:29.4383:Retrieving file 80 of 228
+dlstatus:81:29.6586:Retrieving file 81 of 228
+dlstatus:81:29.6586:Retrieving file 81 of 228
+dlstatus:81:29.6586:Retrieving file 81 of 228
+dlstatus:82:29.7947:Retrieving file 82 of 228
+dlstatus:82:29.7947:Retrieving file 82 of 228
+dlstatus:82:29.7947:Retrieving file 82 of 228
+dlstatus:83:29.9115:Retrieving file 83 of 228
+dlstatus:83:29.9115:Retrieving file 83 of 228
+dlstatus:83:29.9115:Retrieving file 83 of 228
+dlstatus:84:30.4684:Retrieving file 84 of 228
+dlstatus:84:30.4684:Retrieving file 84 of 228
+dlstatus:84:30.4684:Retrieving file 84 of 228
+dlstatus:85:30.6016:Retrieving file 85 of 228
+dlstatus:85:30.6016:Retrieving file 85 of 228
+dlstatus:85:30.6016:Retrieving file 85 of 228
+dlstatus:86:30.7182:Retrieving file 86 of 228
+dlstatus:86:30.7182:Retrieving file 86 of 228
+dlstatus:86:30.7182:Retrieving file 86 of 228
+dlstatus:87:30.8115:Retrieving file 87 of 228
+dlstatus:87:30.8115:Retrieving file 87 of 228
+dlstatus:87:30.8115:Retrieving file 87 of 228
+dlstatus:88:31.0830:Retrieving file 88 of 228
+dlstatus:88:31.0830:Retrieving file 88 of 228
+dlstatus:88:31.0830:Retrieving file 88 of 228
+dlstatus:89:31.1738:Retrieving file 89 of 228
+dlstatus:89:31.1738:Retrieving file 89 of 228
+dlstatus:89:31.1738:Retrieving file 89 of 228
+dlstatus:90:31.7774:Retrieving file 90 of 228
+dlstatus:90:31.7774:Retrieving file 90 of 228
+dlstatus:90:31.7774:Retrieving file 90 of 228
+dlstatus:91:31.9484:Retrieving file 91 of 228
+dlstatus:91:31.9484:Retrieving file 91 of 228
+dlstatus:91:31.9484:Retrieving file 91 of 228
+dlstatus:92:32.0612:Retrieving file 92 of 228
+dlstatus:92:32.0612:Retrieving file 92 of 228
+dlstatus:92:32.0612:Retrieving file 92 of 228
+dlstatus:93:35.8805:Retrieving file 93 of 228
+dlstatus:93:35.8805:Retrieving file 93 of 228
+dlstatus:93:35.8805:Retrieving file 93 of 228
+dlstatus:94:36.0077:Retrieving file 94 of 228
+dlstatus:94:36.0077:Retrieving file 94 of 228
+dlstatus:94:36.0077:Retrieving file 94 of 228
+dlstatus:95:36.1051:Retrieving file 95 of 228
+dlstatus:95:36.1051:Retrieving file 95 of 228
+dlstatus:95:36.1051:Retrieving file 95 of 228
+dlstatus:96:36.2031:Retrieving file 96 of 228
+dlstatus:96:36.2031:Retrieving file 96 of 228
+dlstatus:96:36.2031:Retrieving file 96 of 228
+dlstatus:97:36.2995:Retrieving file 97 of 228
+dlstatus:97:36.2995:Retrieving file 97 of 228
+dlstatus:97:36.2995:Retrieving file 97 of 228
+dlstatus:98:36.4423:Retrieving file 98 of 228
+dlstatus:98:36.4423:Retrieving file 98 of 228
+dlstatus:98:36.4423:Retrieving file 98 of 228
+dlstatus:99:36.8572:Retrieving file 99 of 228
+dlstatus:99:36.8572:Retrieving file 99 of 228
+dlstatus:99:36.8572:Retrieving file 99 of 228
+dlstatus:100:38.0396:Retrieving file 100 of 228
+dlstatus:100:38.0396:Retrieving file 100 of 228
+dlstatus:100:38.0396:Retrieving file 100 of 228
+dlstatus:101:38.4920:Retrieving file 101 of 228
+dlstatus:101:38.4920:Retrieving file 101 of 228
+dlstatus:101:38.4920:Retrieving file 101 of 228
+dlstatus:102:38.6897:Retrieving file 102 of 228
+dlstatus:102:38.6897:Retrieving file 102 of 228
+dlstatus:102:38.6897:Retrieving file 102 of 228
+dlstatus:103:38.8163:Retrieving file 103 of 228
+dlstatus:103:38.8163:Retrieving file 103 of 228
+dlstatus:103:38.8163:Retrieving file 103 of 228
+dlstatus:104:38.9228:Retrieving file 104 of 228
+dlstatus:104:38.9228:Retrieving file 104 of 228
+dlstatus:104:38.9228:Retrieving file 104 of 228
+dlstatus:105:39.1498:Retrieving file 105 of 228
+dlstatus:105:39.1498:Retrieving file 105 of 228
+dlstatus:105:39.1498:Retrieving file 105 of 228
+dlstatus:106:39.5174:Retrieving file 106 of 228
+dlstatus:106:39.5174:Retrieving file 106 of 228
+dlstatus:106:39.5174:Retrieving file 106 of 228
+dlstatus:107:39.6624:Retrieving file 107 of 228
+dlstatus:107:39.6624:Retrieving file 107 of 228
+dlstatus:107:39.6624:Retrieving file 107 of 228
+dlstatus:108:39.8144:Retrieving file 108 of 228
+dlstatus:108:39.8144:Retrieving file 108 of 228
+dlstatus:108:39.8144:Retrieving file 108 of 228
+dlstatus:109:39.9211:Retrieving file 109 of 228
+dlstatus:109:39.9211:Retrieving file 109 of 228
+dlstatus:109:39.9211:Retrieving file 109 of 228
+dlstatus:110:40.0957:Retrieving file 110 of 228
+dlstatus:110:40.0957:Retrieving file 110 of 228
+dlstatus:110:40.0957:Retrieving file 110 of 228
+dlstatus:111:40.2047:Retrieving file 111 of 228
+dlstatus:111:40.2047:Retrieving file 111 of 228
+dlstatus:111:40.2047:Retrieving file 111 of 228
+dlstatus:112:40.3062:Retrieving file 112 of 228
+dlstatus:112:40.3062:Retrieving file 112 of 228
+dlstatus:112:40.3062:Retrieving file 112 of 228
+dlstatus:113:40.4003:Retrieving file 113 of 228
+dlstatus:113:40.4003:Retrieving file 113 of 228
+dlstatus:113:40.4003:Retrieving file 113 of 228
+dlstatus:114:40.4943:Retrieving file 114 of 228
+dlstatus:114:40.4943:Retrieving file 114 of 228
+dlstatus:114:40.4943:Retrieving file 114 of 228
+dlstatus:115:40.6902:Retrieving file 115 of 228
+dlstatus:115:40.6902:Retrieving file 115 of 228
+dlstatus:115:40.6902:Retrieving file 115 of 228
+dlstatus:116:40.8028:Retrieving file 116 of 228
+dlstatus:116:40.8028:Retrieving file 116 of 228
+dlstatus:116:40.8028:Retrieving file 116 of 228
+dlstatus:117:40.9006:Retrieving file 117 of 228
+dlstatus:117:40.9006:Retrieving file 117 of 228
+dlstatus:117:40.9006:Retrieving file 117 of 228
+dlstatus:118:41.0837:Retrieving file 118 of 228
+dlstatus:118:41.0837:Retrieving file 118 of 228
+dlstatus:118:41.0837:Retrieving file 118 of 228
+dlstatus:119:41.1867:Retrieving file 119 of 228
+dlstatus:119:41.1867:Retrieving file 119 of 228
+dlstatus:119:41.1867:Retrieving file 119 of 228
+dlstatus:120:41.3146:Retrieving file 120 of 228
+dlstatus:120:41.3146:Retrieving file 120 of 228
+dlstatus:120:41.3146:Retrieving file 120 of 228
+dlstatus:121:41.6940:Retrieving file 121 of 228
+dlstatus:121:41.6940:Retrieving file 121 of 228
+dlstatus:121:41.6940:Retrieving file 121 of 228
+dlstatus:122:42.4891:Retrieving file 122 of 228
+dlstatus:122:42.4891:Retrieving file 122 of 228
+dlstatus:122:42.4891:Retrieving file 122 of 228
+dlstatus:123:42.5901:Retrieving file 123 of 228
+dlstatus:123:42.5901:Retrieving file 123 of 228
+dlstatus:123:42.5901:Retrieving file 123 of 228
+dlstatus:124:42.7798:Retrieving file 124 of 228
+dlstatus:124:42.7798:Retrieving file 124 of 228
+dlstatus:124:42.7798:Retrieving file 124 of 228
+dlstatus:125:42.8818:Retrieving file 125 of 228
+dlstatus:125:42.8818:Retrieving file 125 of 228
+dlstatus:125:42.8818:Retrieving file 125 of 228
+dlstatus:126:42.9932:Retrieving file 126 of 228
+dlstatus:126:42.9932:Retrieving file 126 of 228
+dlstatus:126:42.9932:Retrieving file 126 of 228
+dlstatus:127:43.0900:Retrieving file 127 of 228
+dlstatus:127:43.0900:Retrieving file 127 of 228
+dlstatus:127:43.0900:Retrieving file 127 of 228
+dlstatus:128:43.1862:Retrieving file 128 of 228
+dlstatus:128:43.1862:Retrieving file 128 of 228
+dlstatus:128:43.1862:Retrieving file 128 of 228
+dlstatus:129:43.2810:Retrieving file 129 of 228
+dlstatus:129:43.2810:Retrieving file 129 of 228
+dlstatus:129:43.2810:Retrieving file 129 of 228
+dlstatus:130:43.3753:Retrieving file 130 of 228
+dlstatus:130:43.3753:Retrieving file 130 of 228
+dlstatus:130:43.3753:Retrieving file 130 of 228
+dlstatus:131:43.4735:Retrieving file 131 of 228
+dlstatus:131:43.4735:Retrieving file 131 of 228
+dlstatus:131:43.4735:Retrieving file 131 of 228
+dlstatus:132:43.5677:Retrieving file 132 of 228
+dlstatus:132:43.5677:Retrieving file 132 of 228
+dlstatus:132:43.5677:Retrieving file 132 of 228
+dlstatus:133:43.6959:Retrieving file 133 of 228
+dlstatus:133:43.6959:Retrieving file 133 of 228
+dlstatus:133:43.6959:Retrieving file 133 of 228
+dlstatus:134:43.8337:Retrieving file 134 of 228
+dlstatus:134:43.8337:Retrieving file 134 of 228
+dlstatus:134:43.8337:Retrieving file 134 of 228
+dlstatus:135:43.9713:Retrieving file 135 of 228
+dlstatus:135:43.9713:Retrieving file 135 of 228
+dlstatus:135:43.9713:Retrieving file 135 of 228
+dlstatus:136:44.1023:Retrieving file 136 of 228
+dlstatus:136:44.1023:Retrieving file 136 of 228
+dlstatus:136:44.1023:Retrieving file 136 of 228
+dlstatus:137:44.1962:Retrieving file 137 of 228
+dlstatus:137:44.1962:Retrieving file 137 of 228
+dlstatus:137:44.1962:Retrieving file 137 of 228
+dlstatus:138:45.4934:Retrieving file 138 of 228
+dlstatus:138:45.4934:Retrieving file 138 of 228
+dlstatus:138:45.4934:Retrieving file 138 of 228
+dlstatus:139:46.5955:Retrieving file 139 of 228
+dlstatus:139:46.5955:Retrieving file 139 of 228
+dlstatus:139:46.5955:Retrieving file 139 of 228
+dlstatus:140:46.7670:Retrieving file 140 of 228
+dlstatus:140:46.7670:Retrieving file 140 of 228
+dlstatus:140:46.7670:Retrieving file 140 of 228
+dlstatus:141:47.3054:Retrieving file 141 of 228
+dlstatus:141:47.3054:Retrieving file 141 of 228
+dlstatus:141:47.3054:Retrieving file 141 of 228
+dlstatus:142:47.4457:Retrieving file 142 of 228
+dlstatus:142:47.4457:Retrieving file 142 of 228
+dlstatus:142:47.4457:Retrieving file 142 of 228
+dlstatus:143:47.5889:Retrieving file 143 of 228
+dlstatus:143:47.5889:Retrieving file 143 of 228
+dlstatus:143:47.5889:Retrieving file 143 of 228
+dlstatus:144:47.7480:Retrieving file 144 of 228
+dlstatus:144:47.7480:Retrieving file 144 of 228
+dlstatus:144:47.7480:Retrieving file 144 of 228
+dlstatus:145:48.1441:Retrieving file 145 of 228
+dlstatus:145:48.1441:Retrieving file 145 of 228
+dlstatus:145:48.1441:Retrieving file 145 of 228
+dlstatus:146:48.3897:Retrieving file 146 of 228
+dlstatus:146:48.3897:Retrieving file 146 of 228
+dlstatus:146:48.3897:Retrieving file 146 of 228
+dlstatus:147:48.4966:Retrieving file 147 of 228
+dlstatus:147:48.4966:Retrieving file 147 of 228
+dlstatus:147:48.4966:Retrieving file 147 of 228
+dlstatus:148:48.6173:Retrieving file 148 of 228
+dlstatus:148:48.6173:Retrieving file 148 of 228
+dlstatus:148:48.6173:Retrieving file 148 of 228
+dlstatus:149:48.7396:Retrieving file 149 of 228
+dlstatus:149:48.7396:Retrieving file 149 of 228
+dlstatus:149:48.7396:Retrieving file 149 of 228
+dlstatus:150:48.8562:Retrieving file 150 of 228
+dlstatus:150:48.8562:Retrieving file 150 of 228
+dlstatus:150:48.8562:Retrieving file 150 of 228
+dlstatus:151:49.0204:Retrieving file 151 of 228
+dlstatus:151:49.0204:Retrieving file 151 of 228
+dlstatus:151:49.0204:Retrieving file 151 of 228
+dlstatus:152:49.1674:Retrieving file 152 of 228
+dlstatus:152:49.1674:Retrieving file 152 of 228
+dlstatus:152:49.1674:Retrieving file 152 of 228
+dlstatus:153:49.6551:Retrieving file 153 of 228
+dlstatus:153:49.6551:Retrieving file 153 of 228
+dlstatus:153:49.6551:Retrieving file 153 of 228
+dlstatus:154:49.7817:Retrieving file 154 of 228
+dlstatus:154:49.7817:Retrieving file 154 of 228
+dlstatus:154:49.7817:Retrieving file 154 of 228
+dlstatus:155:49.8760:Retrieving file 155 of 228
+dlstatus:155:49.8760:Retrieving file 155 of 228
+dlstatus:155:49.8760:Retrieving file 155 of 228
+dlstatus:156:50.2681:Retrieving file 156 of 228
+dlstatus:156:50.2681:Retrieving file 156 of 228
+dlstatus:156:50.2681:Retrieving file 156 of 228
+dlstatus:157:50.4666:Retrieving file 157 of 228
+dlstatus:157:50.4666:Retrieving file 157 of 228
+dlstatus:157:50.4666:Retrieving file 157 of 228
+dlstatus:158:50.5601:Retrieving file 158 of 228
+dlstatus:158:50.5601:Retrieving file 158 of 228
+dlstatus:158:50.5601:Retrieving file 158 of 228
+dlstatus:159:50.6557:Retrieving file 159 of 228
+dlstatus:159:50.6557:Retrieving file 159 of 228
+dlstatus:159:50.6557:Retrieving file 159 of 228
+dlstatus:160:50.7640:Retrieving file 160 of 228
+dlstatus:160:50.7640:Retrieving file 160 of 228
+dlstatus:160:50.7640:Retrieving file 160 of 228
+dlstatus:161:50.9721:Retrieving file 161 of 228
+dlstatus:161:50.9721:Retrieving file 161 of 228
+dlstatus:161:50.9721:Retrieving file 161 of 228
+dlstatus:162:51.1320:Retrieving file 162 of 228
+dlstatus:162:51.1320:Retrieving file 162 of 228
+dlstatus:162:51.1320:Retrieving file 162 of 228
+dlstatus:163:51.2585:Retrieving file 163 of 228
+dlstatus:163:51.2585:Retrieving file 163 of 228
+dlstatus:163:51.2585:Retrieving file 163 of 228
+dlstatus:164:51.4355:Retrieving file 164 of 228
+dlstatus:164:51.4355:Retrieving file 164 of 228
+dlstatus:164:51.4355:Retrieving file 164 of 228
+dlstatus:165:51.5345:Retrieving file 165 of 228
+dlstatus:165:51.5345:Retrieving file 165 of 228
+dlstatus:165:51.5345:Retrieving file 165 of 228
+dlstatus:166:52.2950:Retrieving file 166 of 228
+dlstatus:166:52.2950:Retrieving file 166 of 228
+dlstatus:166:52.2950:Retrieving file 166 of 228
+dlstatus:167:54.9133:Retrieving file 167 of 228
+dlstatus:167:54.9133:Retrieving file 167 of 228
+dlstatus:167:54.9133:Retrieving file 167 of 228
+dlstatus:168:58.7393:Retrieving file 168 of 228
+dlstatus:168:58.7393:Retrieving file 168 of 228
+dlstatus:168:58.7393:Retrieving file 168 of 228
+dlstatus:169:58.8636:Retrieving file 169 of 228
+dlstatus:169:58.8636:Retrieving file 169 of 228
+dlstatus:169:58.8636:Retrieving file 169 of 228
+dlstatus:170:58.9616:Retrieving file 170 of 228
+dlstatus:170:58.9616:Retrieving file 170 of 228
+dlstatus:170:58.9616:Retrieving file 170 of 228
+dlstatus:171:59.1323:Retrieving file 171 of 228
+dlstatus:171:59.1323:Retrieving file 171 of 228
+dlstatus:171:59.1323:Retrieving file 171 of 228
+dlstatus:172:59.2370:Retrieving file 172 of 228
+dlstatus:172:59.2370:Retrieving file 172 of 228
+dlstatus:172:59.2370:Retrieving file 172 of 228
+dlstatus:173:59.3464:Retrieving file 173 of 228
+dlstatus:173:59.3464:Retrieving file 173 of 228
+dlstatus:173:59.3464:Retrieving file 173 of 228
+dlstatus:174:59.4364:Retrieving file 174 of 228
+dlstatus:174:59.4364:Retrieving file 174 of 228
+dlstatus:174:59.4364:Retrieving file 174 of 228
+dlstatus:175:59.5300:Retrieving file 175 of 228
+dlstatus:175:59.5300:Retrieving file 175 of 228
+dlstatus:175:59.5300:Retrieving file 175 of 228
+dlstatus:176:59.6701:Retrieving file 176 of 228
+dlstatus:176:59.6701:Retrieving file 176 of 228
+dlstatus:176:59.6701:Retrieving file 176 of 228
+dlstatus:177:60.1355:Retrieving file 177 of 228
+dlstatus:177:60.1355:Retrieving file 177 of 228
+dlstatus:177:60.1355:Retrieving file 177 of 228
+dlstatus:178:60.2537:Retrieving file 178 of 228
+dlstatus:178:60.2537:Retrieving file 178 of 228
+dlstatus:178:60.2537:Retrieving file 178 of 228
+dlstatus:179:60.3540:Retrieving file 179 of 228
+dlstatus:179:60.3540:Retrieving file 179 of 228
+dlstatus:179:60.3540:Retrieving file 179 of 228
+dlstatus:180:60.4471:Retrieving file 180 of 228
+dlstatus:180:60.4471:Retrieving file 180 of 228
+dlstatus:180:60.4471:Retrieving file 180 of 228
+dlstatus:181:60.5761:Retrieving file 181 of 228
+dlstatus:181:60.5761:Retrieving file 181 of 228
+dlstatus:181:60.5761:Retrieving file 181 of 228
+dlstatus:182:60.6962:Retrieving file 182 of 228
+dlstatus:182:60.6962:Retrieving file 182 of 228
+dlstatus:182:60.6962:Retrieving file 182 of 228
+dlstatus:183:60.8685:Retrieving file 183 of 228
+dlstatus:183:60.8685:Retrieving file 183 of 228
+dlstatus:183:60.8685:Retrieving file 183 of 228
+dlstatus:184:60.9685:Retrieving file 184 of 228
+dlstatus:184:60.9685:Retrieving file 184 of 228
+dlstatus:184:60.9685:Retrieving file 184 of 228
+dlstatus:185:61.0615:Retrieving file 185 of 228
+dlstatus:185:61.0615:Retrieving file 185 of 228
+dlstatus:185:61.0615:Retrieving file 185 of 228
+dlstatus:186:61.2840:Retrieving file 186 of 228
+dlstatus:186:61.2840:Retrieving file 186 of 228
+dlstatus:186:61.2840:Retrieving file 186 of 228
+dlstatus:187:61.3831:Retrieving file 187 of 228
+dlstatus:187:61.3831:Retrieving file 187 of 228
+dlstatus:187:61.3831:Retrieving file 187 of 228
+dlstatus:188:61.9168:Retrieving file 188 of 228
+dlstatus:188:61.9168:Retrieving file 188 of 228
+dlstatus:188:61.9168:Retrieving file 188 of 228
+dlstatus:189:62.0875:Retrieving file 189 of 228
+dlstatus:189:62.0875:Retrieving file 189 of 228
+dlstatus:189:62.0875:Retrieving file 189 of 228
+dlstatus:190:62.2335:Retrieving file 190 of 228
+dlstatus:190:62.2335:Retrieving file 190 of 228
+dlstatus:190:62.2335:Retrieving file 190 of 228
+dlstatus:191:64.0851:Retrieving file 191 of 228
+dlstatus:191:64.0851:Retrieving file 191 of 228
+dlstatus:191:64.0851:Retrieving file 191 of 228
+dlstatus:192:65.3615:Retrieving file 192 of 228
+dlstatus:192:65.3615:Retrieving file 192 of 228
+dlstatus:192:65.3615:Retrieving file 192 of 228
+dlstatus:193:71.7216:Retrieving file 193 of 228
+dlstatus:193:71.7216:Retrieving file 193 of 228
+dlstatus:193:71.7216:Retrieving file 193 of 228
+dlstatus:194:71.8174:Retrieving file 194 of 228
+dlstatus:194:71.8174:Retrieving file 194 of 228
+dlstatus:194:71.8174:Retrieving file 194 of 228
+dlstatus:195:73.4329:Retrieving file 195 of 228
+dlstatus:195:73.4329:Retrieving file 195 of 228
+dlstatus:195:73.4329:Retrieving file 195 of 228
+dlstatus:196:74.3834:Retrieving file 196 of 228
+dlstatus:196:74.3834:Retrieving file 196 of 228
+dlstatus:196:74.3834:Retrieving file 196 of 228
+dlstatus:197:74.5613:Retrieving file 197 of 228
+dlstatus:197:74.5613:Retrieving file 197 of 228
+dlstatus:197:74.5613:Retrieving file 197 of 228
+dlstatus:198:74.7154:Retrieving file 198 of 228
+dlstatus:198:74.7154:Retrieving file 198 of 228
+dlstatus:198:74.7154:Retrieving file 198 of 228
+dlstatus:199:74.8323:Retrieving file 199 of 228
+dlstatus:199:74.8323:Retrieving file 199 of 228
+dlstatus:199:74.8323:Retrieving file 199 of 228
+dlstatus:200:85.9075:Retrieving file 200 of 228
+dlstatus:200:85.9075:Retrieving file 200 of 228
+dlstatus:200:85.9075:Retrieving file 200 of 228
+dlstatus:201:86.2406:Retrieving file 201 of 228
+dlstatus:201:86.2406:Retrieving file 201 of 228
+dlstatus:201:86.2406:Retrieving file 201 of 228
+dlstatus:202:86.7555:Retrieving file 202 of 228
+dlstatus:202:86.7555:Retrieving file 202 of 228
+dlstatus:202:86.7555:Retrieving file 202 of 228
+dlstatus:203:86.8777:Retrieving file 203 of 228
+dlstatus:203:86.8777:Retrieving file 203 of 228
+dlstatus:203:86.8777:Retrieving file 203 of 228
+dlstatus:204:87.1899:Retrieving file 204 of 228
+dlstatus:204:87.1899:Retrieving file 204 of 228
+dlstatus:204:87.1899:Retrieving file 204 of 228
+dlstatus:205:87.8219:Retrieving file 205 of 228
+dlstatus:205:87.8219:Retrieving file 205 of 228
+dlstatus:205:87.8219:Retrieving file 205 of 228
+dlstatus:206:88.0358:Retrieving file 206 of 228
+dlstatus:206:88.0358:Retrieving file 206 of 228
+dlstatus:206:88.0358:Retrieving file 206 of 228
+dlstatus:207:88.1585:Retrieving file 207 of 228
+dlstatus:207:88.1585:Retrieving file 207 of 228
+dlstatus:207:88.1585:Retrieving file 207 of 228
+dlstatus:208:88.3253:Retrieving file 208 of 228
+dlstatus:208:88.3253:Retrieving file 208 of 228
+dlstatus:208:88.3253:Retrieving file 208 of 228
+dlstatus:209:88.5423:Retrieving file 209 of 228
+dlstatus:209:88.5423:Retrieving file 209 of 228
+dlstatus:209:88.5423:Retrieving file 209 of 228
+dlstatus:210:88.6767:Retrieving file 210 of 228
+dlstatus:210:88.6767:Retrieving file 210 of 228
+dlstatus:210:88.6767:Retrieving file 210 of 228
+dlstatus:211:88.8367:Retrieving file 211 of 228
+dlstatus:211:88.8367:Retrieving file 211 of 228
+dlstatus:211:88.8367:Retrieving file 211 of 228
+dlstatus:212:89.0216:Retrieving file 212 of 228
+dlstatus:212:89.0216:Retrieving file 212 of 228
+dlstatus:212:89.0216:Retrieving file 212 of 228
+dlstatus:213:89.1556:Retrieving file 213 of 228
+dlstatus:213:89.1556:Retrieving file 213 of 228
+dlstatus:213:89.1556:Retrieving file 213 of 228
+dlstatus:214:89.2864:Retrieving file 214 of 228
+dlstatus:214:89.2864:Retrieving file 214 of 228
+dlstatus:214:89.2864:Retrieving file 214 of 228
+dlstatus:215:89.5819:Retrieving file 215 of 228
+dlstatus:215:89.5819:Retrieving file 215 of 228
+dlstatus:215:89.5819:Retrieving file 215 of 228
+dlstatus:216:89.9186:Retrieving file 216 of 228
+dlstatus:216:89.9186:Retrieving file 216 of 228
+dlstatus:216:89.9186:Retrieving file 216 of 228
+dlstatus:217:90.0735:Retrieving file 217 of 228
+dlstatus:217:90.0735:Retrieving file 217 of 228
+dlstatus:217:90.0735:Retrieving file 217 of 228
+dlstatus:218:90.1969:Retrieving file 218 of 228
+dlstatus:218:90.1969:Retrieving file 218 of 228
+dlstatus:218:90.1969:Retrieving file 218 of 228
+dlstatus:219:91.8385:Retrieving file 219 of 228
+dlstatus:219:91.8385:Retrieving file 219 of 228
+dlstatus:219:91.8385:Retrieving file 219 of 228
+dlstatus:220:92.8200:Retrieving file 220 of 228
+dlstatus:220:92.8200:Retrieving file 220 of 228
+dlstatus:220:92.8200:Retrieving file 220 of 228
+dlstatus:221:94.2042:Retrieving file 221 of 228
+dlstatus:221:94.2042:Retrieving file 221 of 228
+dlstatus:221:94.2042:Retrieving file 221 of 228
+dlstatus:222:94.3350:Retrieving file 222 of 228
+dlstatus:222:94.3350:Retrieving file 222 of 228
+dlstatus:222:94.3350:Retrieving file 222 of 228
+dlstatus:223:94.4735:Retrieving file 223 of 228
+dlstatus:223:94.4735:Retrieving file 223 of 228
+dlstatus:223:94.4735:Retrieving file 223 of 228
+dlstatus:224:97.7335:Retrieving file 224 of 228
+dlstatus:224:97.7335:Retrieving file 224 of 228
+dlstatus:224:97.7335:Retrieving file 224 of 228
+dlstatus:225:98.0858:Retrieving file 225 of 228
+dlstatus:225:98.0858:Retrieving file 225 of 228
+dlstatus:225:98.0858:Retrieving file 225 of 228
+dlstatus:226:98.2233:Retrieving file 226 of 228
+dlstatus:226:98.2233:Retrieving file 226 of 228
+dlstatus:226:98.2233:Retrieving file 226 of 228
+dlstatus:227:98.3120:Retrieving file 227 of 228
+dlstatus:227:98.3120:Retrieving file 227 of 228
+dlstatus:227:98.3120:Retrieving file 227 of 228
+dlstatus:228:98.7231:Retrieving file 228 of 228
+dlstatus:228:98.7231:Retrieving file 228 of 228
+dlstatus:228:98.7231:Retrieving file 228 of 228
+dlstatus:228:100.0000:Retrieving file 228 of 228
+pmstatus:dpkg-exec:0.0000:Running dpkg
+pmstatus:libxcb-shm0:0.0000:Preparing libxcb-shm0 (amd64)
+pmstatus:libxcb-shm0:0.1095:Unpacking libxcb-shm0 (amd64)
+pmstatus:libxcb-shm0:0.2191:Installing libxcb-shm0 (amd64)
+pmstatus:libxrender1:0.2191:Preparing libxrender1 (amd64)
+pmstatus:libxrender1:0.3286:Unpacking libxrender1 (amd64)
+pmstatus:libxrender1:0.4381:Installing libxrender1 (amd64)
+pmstatus:libcairo2:0.4381:Preparing libcairo2 (amd64)
+pmstatus:libcairo2:0.5476:Unpacking libcairo2 (amd64)
+pmstatus:libcairo2:0.6572:Installing libcairo2 (amd64)
+pmstatus:libcamd3:0.6572:Preparing libcamd3 (amd64)
+pmstatus:libcamd3:0.7667:Unpacking libcamd3 (amd64)
+pmstatus:libcamd3:0.8762:Installing libcamd3 (amd64)
+pmstatus:libccolamd3:0.8762:Preparing libccolamd3 (amd64)
+pmstatus:libccolamd3:0.9858:Unpacking libccolamd3 (amd64)
+pmstatus:libccolamd3:1.0953:Installing libccolamd3 (amd64)
+pmstatus:libcolamd3:1.0953:Preparing libcolamd3 (amd64)
+pmstatus:libcolamd3:1.2048:Unpacking libcolamd3 (amd64)
+pmstatus:libcolamd3:1.3143:Installing libcolamd3 (amd64)
+pmstatus:libcholmod5:1.3143:Preparing libcholmod5 (amd64)
+pmstatus:libcholmod5:1.4239:Unpacking libcholmod5 (amd64)
+pmstatus:libcholmod5:1.5334:Installing libcholmod5 (amd64)
+pmstatus:libcups2t64:1.5334:Preparing libcups2t64 (amd64)
+pmstatus:libcups2t64:1.6429:Unpacking libcups2t64 (amd64)
+pmstatus:libcups2t64:1.7525:Installing libcups2t64 (amd64)
+pmstatus:libnghttp3-9:1.7525:Preparing libnghttp3-9 (amd64)
+pmstatus:libnghttp3-9:1.8620:Unpacking libnghttp3-9 (amd64)
+pmstatus:libnghttp3-9:1.9715:Installing libnghttp3-9 (amd64)
+pmstatus:libngtcp2-16:1.9715:Preparing libngtcp2-16 (amd64)
+pmstatus:libngtcp2-16:2.0811:Unpacking libngtcp2-16 (amd64)
+pmstatus:libngtcp2-16:2.1906:Installing libngtcp2-16 (amd64)
+pmstatus:libngtcp2-crypto-gnutls8:2.1906:Preparing libngtcp2-crypto-gnutls8 (amd64)
+pmstatus:libngtcp2-crypto-gnutls8:2.3001:Unpacking libngtcp2-crypto-gnutls8 (amd64)
+pmstatus:libngtcp2-crypto-gnutls8:2.4096:Installing libngtcp2-crypto-gnutls8 (amd64)
+pmstatus:librtmp1:2.4096:Preparing librtmp1 (amd64)
+pmstatus:librtmp1:2.5192:Unpacking librtmp1 (amd64)
+pmstatus:librtmp1:2.6287:Installing librtmp1 (amd64)
+pmstatus:libssh2-1t64:2.6287:Preparing libssh2-1t64 (amd64)
+pmstatus:libssh2-1t64:2.7382:Unpacking libssh2-1t64 (amd64)
+pmstatus:libssh2-1t64:2.8478:Installing libssh2-1t64 (amd64)
+pmstatus:libcurl3t64-gnutls:2.8478:Preparing libcurl3t64-gnutls (amd64)
+pmstatus:libcurl3t64-gnutls:2.9573:Unpacking libcurl3t64-gnutls (amd64)
+pmstatus:libcurl3t64-gnutls:3.0668:Installing libcurl3t64-gnutls (amd64)
+pmstatus:libcurl4t64:3.0668:Preparing libcurl4t64 (amd64)
+pmstatus:libcurl4t64:3.1763:Unpacking libcurl4t64 (amd64)
+pmstatus:libcurl4t64:3.2859:Installing libcurl4t64 (amd64)
+pmstatus:libcxsparse4:3.2859:Preparing libcxsparse4 (amd64)
+pmstatus:libcxsparse4:3.3954:Unpacking libcxsparse4 (amd64)
+pmstatus:libcxsparse4:3.5049:Installing libcxsparse4 (amd64)
+pmstatus:libdatrie1:3.5049:Preparing libdatrie1 (amd64)
+pmstatus:libdatrie1:3.6145:Unpacking libdatrie1 (amd64)
+pmstatus:libdatrie1:3.7240:Installing libdatrie1 (amd64)
+pmstatus:libdav1d7:3.7240:Preparing libdav1d7 (amd64)
+pmstatus:libdav1d7:3.8335:Unpacking libdav1d7 (amd64)
+pmstatus:libdav1d7:3.9430:Installing libdav1d7 (amd64)
+pmstatus:libde265-0:3.9430:Preparing libde265-0 (amd64)
+pmstatus:libde265-0:4.0526:Unpacking libde265-0 (amd64)
+pmstatus:libde265-0:4.1621:Installing libde265-0 (amd64)
+pmstatus:libdeflate0:4.1621:Preparing libdeflate0 (amd64)
+pmstatus:libdeflate0:4.2716:Unpacking libdeflate0 (amd64)
+pmstatus:libdeflate0:4.3812:Installing libdeflate0 (amd64)
+pmstatus:libdouble-conversion3:4.3812:Preparing libdouble-conversion3 (amd64)
+pmstatus:libdouble-conversion3:4.4907:Unpacking libdouble-conversion3 (amd64)
+pmstatus:libdouble-conversion3:4.6002:Installing libdouble-conversion3 (amd64)
+pmstatus:libdrm-common:4.6002:Preparing libdrm-common (amd64)
+pmstatus:libdrm-common:4.7097:Unpacking libdrm-common (amd64)
+pmstatus:libdrm-common:4.8193:Installing libdrm-common (amd64)
+pmstatus:libdrm2:4.8193:Preparing libdrm2 (amd64)
+pmstatus:libdrm2:4.9288:Unpacking libdrm2 (amd64)
+pmstatus:libdrm2:5.0383:Installing libdrm2 (amd64)
+pmstatus:libdrm-amdgpu1:5.0383:Preparing libdrm-amdgpu1 (amd64)
+pmstatus:libdrm-amdgpu1:5.1479:Unpacking libdrm-amdgpu1 (amd64)
+pmstatus:libdrm-amdgpu1:5.2574:Installing libdrm-amdgpu1 (amd64)
+pmstatus:libdrm-intel1:5.2574:Preparing libdrm-intel1 (amd64)
+pmstatus:libdrm-intel1:5.3669:Unpacking libdrm-intel1 (amd64)
+pmstatus:libdrm-intel1:5.4765:Installing libdrm-intel1 (amd64)
+pmstatus:libduktape207:5.4765:Preparing libduktape207 (amd64)
+pmstatus:libduktape207:5.5860:Unpacking libduktape207 (amd64)
+pmstatus:libduktape207:5.6955:Installing libduktape207 (amd64)
+pmstatus:libwayland-server0:5.6955:Preparing libwayland-server0 (amd64)
+pmstatus:libwayland-server0:5.8050:Unpacking libwayland-server0 (amd64)
+pmstatus:libwayland-server0:5.9146:Installing libwayland-server0 (amd64)
+pmstatus:libz3-4:5.9146:Preparing libz3-4 (amd64)
+pmstatus:libz3-4:6.0241:Unpacking libz3-4 (amd64)
+pmstatus:libz3-4:6.1336:Installing libz3-4 (amd64)
+pmstatus:libllvm19:6.1336:Preparing libllvm19 (amd64)
+pmstatus:libllvm19:6.2432:Unpacking libllvm19 (amd64)
+pmstatus:libllvm19:6.3527:Installing libllvm19 (amd64)
+pmstatus:libsensors-config:6.3527:Preparing libsensors-config (amd64)
+pmstatus:libsensors-config:6.4622:Unpacking libsensors-config (amd64)
+pmstatus:libsensors-config:6.5717:Installing libsensors-config (amd64)
+pmstatus:libsensors5:6.5717:Preparing libsensors5 (amd64)
+pmstatus:libsensors5:6.6813:Unpacking libsensors5 (amd64)
+pmstatus:libsensors5:6.7908:Installing libsensors5 (amd64)
+pmstatus:libx11-xcb1:6.7908:Preparing libx11-xcb1 (amd64)
+pmstatus:libx11-xcb1:6.9003:Unpacking libx11-xcb1 (amd64)
+pmstatus:libx11-xcb1:7.0099:Installing libx11-xcb1 (amd64)
+pmstatus:libxcb-dri3-0:7.0099:Preparing libxcb-dri3-0 (amd64)
+pmstatus:libxcb-dri3-0:7.1194:Unpacking libxcb-dri3-0 (amd64)
+pmstatus:libxcb-dri3-0:7.2289:Installing libxcb-dri3-0 (amd64)
+pmstatus:libxcb-present0:7.2289:Preparing libxcb-present0 (amd64)
+pmstatus:libxcb-present0:7.3384:Unpacking libxcb-present0 (amd64)
+pmstatus:libxcb-present0:7.4480:Installing libxcb-present0 (amd64)
+pmstatus:libxcb-randr0:7.4480:Preparing libxcb-randr0 (amd64)
+pmstatus:libxcb-randr0:7.5575:Unpacking libxcb-randr0 (amd64)
+pmstatus:libxcb-randr0:7.6670:Installing libxcb-randr0 (amd64)
+pmstatus:libxcb-sync1:7.6670:Preparing libxcb-sync1 (amd64)
+pmstatus:libxcb-sync1:7.7766:Unpacking libxcb-sync1 (amd64)
+pmstatus:libxcb-sync1:7.8861:Installing libxcb-sync1 (amd64)
+pmstatus:libxcb-xfixes0:7.8861:Preparing libxcb-xfixes0 (amd64)
+pmstatus:libxcb-xfixes0:7.9956:Unpacking libxcb-xfixes0 (amd64)
+pmstatus:libxcb-xfixes0:8.1051:Installing libxcb-xfixes0 (amd64)
+pmstatus:libxshmfence1:8.1051:Preparing libxshmfence1 (amd64)
+pmstatus:libxshmfence1:8.2147:Unpacking libxshmfence1 (amd64)
+pmstatus:libxshmfence1:8.3242:Installing libxshmfence1 (amd64)
+pmstatus:mesa-libgallium:8.3242:Preparing mesa-libgallium (amd64)
+pmstatus:mesa-libgallium:8.4337:Unpacking mesa-libgallium (amd64)
+pmstatus:mesa-libgallium:8.5433:Installing mesa-libgallium (amd64)
+pmstatus:libgbm1:8.5433:Preparing libgbm1 (amd64)
+pmstatus:libgbm1:8.6528:Unpacking libgbm1 (amd64)
+pmstatus:libgbm1:8.7623:Installing libgbm1 (amd64)
+pmstatus:libwayland-client0:8.7623:Preparing libwayland-client0 (amd64)
+pmstatus:libwayland-client0:8.8719:Unpacking libwayland-client0 (amd64)
+pmstatus:libwayland-client0:8.9814:Installing libwayland-client0 (amd64)
+pmstatus:libegl-mesa0:8.9814:Preparing libegl-mesa0 (amd64)
+pmstatus:libegl-mesa0:9.0909:Unpacking libegl-mesa0 (amd64)
+pmstatus:libegl-mesa0:9.2004:Installing libegl-mesa0 (amd64)
+pmstatus:libevdev2:9.2004:Preparing libevdev2 (amd64)
+pmstatus:libevdev2:9.3100:Unpacking libevdev2 (amd64)
+pmstatus:libevdev2:9.4195:Installing libevdev2 (amd64)
+pmstatus:libfftw3-double3:9.4195:Preparing libfftw3-double3 (amd64)
+pmstatus:libfftw3-double3:9.5290:Unpacking libfftw3-double3 (amd64)
+pmstatus:libfftw3-double3:9.6386:Installing libfftw3-double3 (amd64)
+pmstatus:libfftw3-single3:9.6386:Preparing libfftw3-single3 (amd64)
+pmstatus:libfftw3-single3:9.7481:Unpacking libfftw3-single3 (amd64)
+pmstatus:libfftw3-single3:9.8576:Installing libfftw3-single3 (amd64)
+pmstatus:libogg0:9.8576:Preparing libogg0 (amd64)
+pmstatus:libogg0:9.9671:Unpacking libogg0 (amd64)
+pmstatus:libogg0:10.0767:Installing libogg0 (amd64)
+pmstatus:libflac14:10.0767:Preparing libflac14 (amd64)
+pmstatus:libflac14:10.1862:Unpacking libflac14 (amd64)
+pmstatus:libflac14:10.2957:Installing libflac14 (amd64)
+pmstatus:libxfixes3:10.2957:Preparing libxfixes3 (amd64)
+pmstatus:libxfixes3:10.4053:Unpacking libxfixes3 (amd64)
+pmstatus:libxfixes3:10.5148:Installing libxfixes3 (amd64)
+pmstatus:libxcursor1:10.5148:Preparing libxcursor1 (amd64)
+pmstatus:libxcursor1:10.6243:Unpacking libxcursor1 (amd64)
+pmstatus:libxcursor1:10.7338:Installing libxcursor1 (amd64)
+pmstatus:libxft2:10.7338:Preparing libxft2 (amd64)
+pmstatus:libxft2:10.8434:Unpacking libxft2 (amd64)
+pmstatus:libxft2:10.9529:Installing libxft2 (amd64)
+pmstatus:libxinerama1:10.9529:Preparing libxinerama1 (amd64)
+pmstatus:libxinerama1:11.0624:Unpacking libxinerama1 (amd64)
+pmstatus:libxinerama1:11.1720:Installing libxinerama1 (amd64)
+pmstatus:libfltk1.3t64:11.1720:Preparing libfltk1.3t64 (amd64)
+pmstatus:libfltk1.3t64:11.2815:Unpacking libfltk1.3t64 (amd64)
+pmstatus:libfltk1.3t64:11.3910:Installing libfltk1.3t64 (amd64)
+pmstatus:libglvnd0:11.3910:Preparing libglvnd0 (amd64)
+pmstatus:libglvnd0:11.5005:Unpacking libglvnd0 (amd64)
+pmstatus:libglvnd0:11.6101:Installing libglvnd0 (amd64)
+pmstatus:libxcb-glx0:11.6101:Preparing libxcb-glx0 (amd64)
+pmstatus:libxcb-glx0:11.7196:Unpacking libxcb-glx0 (amd64)
+pmstatus:libxcb-glx0:11.8291:Installing libxcb-glx0 (amd64)
+pmstatus:libxxf86vm1:11.8291:Preparing libxxf86vm1 (amd64)
+pmstatus:libxxf86vm1:11.9387:Unpacking libxxf86vm1 (amd64)
+pmstatus:libxxf86vm1:12.0482:Installing libxxf86vm1 (amd64)
+pmstatus:libvulkan1:12.0482:Preparing libvulkan1 (amd64)
+pmstatus:libvulkan1:12.1577:Unpacking libvulkan1 (amd64)
+pmstatus:libvulkan1:12.2673:Installing libvulkan1 (amd64)
+pmstatus:libgl1-mesa-dri:12.2673:Preparing libgl1-mesa-dri (amd64)
+pmstatus:libgl1-mesa-dri:12.3768:Unpacking libgl1-mesa-dri (amd64)
+pmstatus:libgl1-mesa-dri:12.4863:Installing libgl1-mesa-dri (amd64)
+pmstatus:libglx-mesa0:12.4863:Preparing libglx-mesa0 (amd64)
+pmstatus:libglx-mesa0:12.5958:Unpacking libglx-mesa0 (amd64)
+pmstatus:libglx-mesa0:12.7054:Installing libglx-mesa0 (amd64)
+pmstatus:libglx0:12.7054:Preparing libglx0 (amd64)
+pmstatus:libglx0:12.8149:Unpacking libglx0 (amd64)
+pmstatus:libglx0:12.9244:Installing libglx0 (amd64)
+pmstatus:libgl1:12.9244:Preparing libgl1 (amd64)
+pmstatus:libgl1:13.0340:Unpacking libgl1 (amd64)
+pmstatus:libgl1:13.1435:Installing libgl1 (amd64)
+pmstatus:libfltk-gl1.3t64:13.1435:Preparing libfltk-gl1.3t64 (amd64)
+pmstatus:libfltk-gl1.3t64:13.2530:Unpacking libfltk-gl1.3t64 (amd64)
+pmstatus:libfltk-gl1.3t64:13.3625:Installing libfltk-gl1.3t64 (amd64)
+pmstatus:libfribidi0:13.3625:Preparing libfribidi0 (amd64)
+pmstatus:libfribidi0:13.4721:Unpacking libfribidi0 (amd64)
+pmstatus:libfribidi0:13.5816:Installing libfribidi0 (amd64)
+pmstatus:libgl2ps1.4:13.5816:Preparing libgl2ps1.4 (amd64)
+pmstatus:libgl2ps1.4:13.6911:Unpacking libgl2ps1.4 (amd64)
+pmstatus:libgl2ps1.4:13.8007:Installing libgl2ps1.4 (amd64)
+pmstatus:libgles2:13.8007:Preparing libgles2 (amd64)
+pmstatus:libgles2:13.9102:Unpacking libgles2 (amd64)
+pmstatus:libgles2:14.0197:Installing libgles2 (amd64)
+pmstatus:libglib2.0-0t64:14.0197:Preparing libglib2.0-0t64 (amd64)
+pmstatus:libglib2.0-0t64:14.1292:Unpacking libglib2.0-0t64 (amd64)
+pmstatus:libglib2.0-0t64:14.2388:Installing libglib2.0-0t64 (amd64)
+pmstatus:libglpk40:14.2388:Preparing libglpk40 (amd64)
+pmstatus:libglpk40:14.3483:Unpacking libglpk40 (amd64)
+pmstatus:libglpk40:14.4578:Installing libglpk40 (amd64)
+pmstatus:libopengl0:14.4578:Preparing libopengl0 (amd64)
+pmstatus:libopengl0:14.5674:Unpacking libopengl0 (amd64)
+pmstatus:libopengl0:14.6769:Installing libopengl0 (amd64)
+pmstatus:libglu1-mesa:14.6769:Preparing libglu1-mesa (amd64)
+pmstatus:libglu1-mesa:14.7864:Unpacking libglu1-mesa (amd64)
+pmstatus:libglu1-mesa:14.8959:Installing libglu1-mesa (amd64)
+pmstatus:libsharpyuv0:14.8959:Preparing libsharpyuv0 (amd64)
+pmstatus:libsharpyuv0:15.0055:Unpacking libsharpyuv0 (amd64)
+pmstatus:libsharpyuv0:15.1150:Installing libsharpyuv0 (amd64)
+pmstatus:libheif-plugin-libde265:15.1150:Preparing libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:15.2245:Unpacking libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:15.3341:Installing libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-dav1d:15.3341:Preparing libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:15.4436:Unpacking libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:15.5531:Installing libheif-plugin-dav1d (amd64)
+pmstatus:libheif1:15.5531:Preparing libheif1 (amd64)
+pmstatus:libheif1:15.6627:Unpacking libheif1 (amd64)
+pmstatus:libheif1:15.7722:Installing libheif1 (amd64)
+pmstatus:libjbig0:15.7722:Preparing libjbig0 (amd64)
+pmstatus:libjbig0:15.8817:Unpacking libjbig0 (amd64)
+pmstatus:libjbig0:15.9912:Installing libjbig0 (amd64)
+pmstatus:libjpeg62-turbo:15.9912:Preparing libjpeg62-turbo (amd64)
+pmstatus:libjpeg62-turbo:16.1008:Unpacking libjpeg62-turbo (amd64)
+pmstatus:libjpeg62-turbo:16.2103:Installing libjpeg62-turbo (amd64)
+pmstatus:libhwy1t64:16.2103:Preparing libhwy1t64 (amd64)
+pmstatus:libhwy1t64:16.3198:Unpacking libhwy1t64 (amd64)
+pmstatus:libhwy1t64:16.4294:Installing libhwy1t64 (amd64)
+pmstatus:liblcms2-2:16.4294:Preparing liblcms2-2 (amd64)
+pmstatus:liblcms2-2:16.5389:Unpacking liblcms2-2 (amd64)
+pmstatus:liblcms2-2:16.6484:Installing liblcms2-2 (amd64)
+pmstatus:libjxl0.11:16.6484:Preparing libjxl0.11 (amd64)
+pmstatus:libjxl0.11:16.7579:Unpacking libjxl0.11 (amd64)
+pmstatus:libjxl0.11:16.8675:Installing libjxl0.11 (amd64)
+pmstatus:liblerc4:16.8675:Preparing liblerc4 (amd64)
+pmstatus:liblerc4:16.9770:Unpacking liblerc4 (amd64)
+pmstatus:liblerc4:17.0865:Installing liblerc4 (amd64)
+pmstatus:libwebp7:17.0865:Preparing libwebp7 (amd64)
+pmstatus:libwebp7:17.1961:Unpacking libwebp7 (amd64)
+pmstatus:libwebp7:17.3056:Installing libwebp7 (amd64)
+pmstatus:libtiff6:17.3056:Preparing libtiff6 (amd64)
+pmstatus:libtiff6:17.4151:Unpacking libtiff6 (amd64)
+pmstatus:libtiff6:17.5246:Installing libtiff6 (amd64)
+pmstatus:libwebpmux3:17.5246:Preparing libwebpmux3 (amd64)
+pmstatus:libwebpmux3:17.6342:Unpacking libwebpmux3 (amd64)
+pmstatus:libwebpmux3:17.7437:Installing libwebpmux3 (amd64)
+pmstatus:libwmflite-0.2-7:17.7437:Preparing libwmflite-0.2-7 (amd64)
+pmstatus:libwmflite-0.2-7:17.8532:Unpacking libwmflite-0.2-7 (amd64)
+pmstatus:libwmflite-0.2-7:17.9628:Installing libwmflite-0.2-7 (amd64)
+pmstatus:libgraphicsmagick-q16-3t64:17.9628:Preparing libgraphicsmagick-q16-3t64 (amd64)
+pmstatus:libgraphicsmagick-q16-3t64:18.0723:Unpacking libgraphicsmagick-q16-3t64 (amd64)
+pmstatus:libgraphicsmagick-q16-3t64:18.1818:Installing libgraphicsmagick-q16-3t64 (amd64)
+pmstatus:libgraphicsmagick++-q16-12t64:18.1818:Preparing libgraphicsmagick++-q16-12t64 (amd64)
+pmstatus:libgraphicsmagick++-q16-12t64:18.2913:Unpacking libgraphicsmagick++-q16-12t64 (amd64)
+pmstatus:libgraphicsmagick++-q16-12t64:18.4009:Installing libgraphicsmagick++-q16-12t64 (amd64)
+pmstatus:libgraphite2-3:18.4009:Preparing libgraphite2-3 (amd64)
+pmstatus:libgraphite2-3:18.5104:Unpacking libgraphite2-3 (amd64)
+pmstatus:libgraphite2-3:18.6199:Installing libgraphite2-3 (amd64)
+pmstatus:libgudev-1.0-0:18.6199:Preparing libgudev-1.0-0 (amd64)
+pmstatus:libgudev-1.0-0:18.7295:Unpacking libgudev-1.0-0 (amd64)
+pmstatus:libgudev-1.0-0:18.8390:Installing libgudev-1.0-0 (amd64)
+pmstatus:libharfbuzz0b:18.8390:Preparing libharfbuzz0b (amd64)
+pmstatus:libharfbuzz0b:18.9485:Unpacking libharfbuzz0b (amd64)
+pmstatus:libharfbuzz0b:19.0581:Installing libharfbuzz0b (amd64)
+pmstatus:libsz2:19.0581:Preparing libsz2 (amd64)
+pmstatus:libsz2:19.1676:Unpacking libsz2 (amd64)
+pmstatus:libsz2:19.2771:Installing libsz2 (amd64)
+pmstatus:libhdf5-310:19.2771:Preparing libhdf5-310 (amd64)
+pmstatus:libhdf5-310:19.3866:Unpacking libhdf5-310 (amd64)
+pmstatus:libhdf5-310:19.4962:Installing libhdf5-310 (amd64)
+pmstatus:x11-common:19.4962:Preparing x11-common (amd64)
+pmstatus:x11-common:19.6057:Unpacking x11-common (amd64)
+pmstatus:x11-common:19.7152:Installing x11-common (amd64)
+pmstatus:libice6:19.7152:Preparing libice6 (amd64)
+pmstatus:libice6:19.8248:Unpacking libice6 (amd64)
+pmstatus:libice6:19.9343:Installing libice6 (amd64)
+pmstatus:libicu76:19.9343:Preparing libicu76 (amd64)
+pmstatus:libicu76:20.0438:Unpacking libicu76 (amd64)
+pmstatus:libicu76:20.1533:Installing libicu76 (amd64)
+pmstatus:libwacom-common:20.1533:Preparing libwacom-common (amd64)
+pmstatus:libwacom-common:20.2629:Unpacking libwacom-common (amd64)
+pmstatus:libwacom-common:20.3724:Installing libwacom-common (amd64)
+pmstatus:libwacom9:20.3724:Preparing libwacom9 (amd64)
+pmstatus:libwacom9:20.4819:Unpacking libwacom9 (amd64)
+pmstatus:libwacom9:20.5915:Installing libwacom9 (amd64)
+pmstatus:libinput-bin:20.5915:Preparing libinput-bin (amd64)
+pmstatus:libinput-bin:20.7010:Unpacking libinput-bin (amd64)
+pmstatus:libinput-bin:20.8105:Installing libinput-bin (amd64)
+pmstatus:libmtdev1t64:20.8105:Preparing libmtdev1t64 (amd64)
+pmstatus:libmtdev1t64:20.9200:Unpacking libmtdev1t64 (amd64)
+pmstatus:libmtdev1t64:21.0296:Installing libmtdev1t64 (amd64)
+pmstatus:libinput10:21.0296:Preparing libinput10 (amd64)
+pmstatus:libinput10:21.1391:Unpacking libinput10 (amd64)
+pmstatus:libinput10:21.2486:Installing libinput10 (amd64)
+pmstatus:libipsec-mb2:21.2486:Preparing libipsec-mb2 (amd64)
+pmstatus:libipsec-mb2:21.3582:Unpacking libipsec-mb2 (amd64)
+pmstatus:libipsec-mb2:21.4677:Installing libipsec-mb2 (amd64)
+pmstatus:libopus0:21.4677:Preparing libopus0 (amd64)
+pmstatus:libopus0:21.5772:Unpacking libopus0 (amd64)
+pmstatus:libopus0:21.6867:Installing libopus0 (amd64)
+pmstatus:libsamplerate0:21.6867:Preparing libsamplerate0 (amd64)
+pmstatus:libsamplerate0:21.7963:Unpacking libsamplerate0 (amd64)
+pmstatus:libsamplerate0:21.9058:Installing libsamplerate0 (amd64)
+pmstatus:libjack-jackd2-0:21.9058:Preparing libjack-jackd2-0 (amd64)
+pmstatus:libjack-jackd2-0:22.0153:Unpacking libjack-jackd2-0 (amd64)
+pmstatus:libjack-jackd2-0:22.1249:Installing libjack-jackd2-0 (amd64)
+pmstatus:libjudydebian1:22.1249:Preparing libjudydebian1 (amd64)
+pmstatus:libjudydebian1:22.2344:Unpacking libjudydebian1 (amd64)
+pmstatus:libjudydebian1:22.3439:Installing libjudydebian1 (amd64)
+pmstatus:libmd4c0:22.3439:Preparing libmd4c0 (amd64)
+pmstatus:libmd4c0:22.4534:Unpacking libmd4c0 (amd64)
+pmstatus:libmd4c0:22.5630:Installing libmd4c0 (amd64)
+pmstatus:libmp3lame0:22.5630:Preparing libmp3lame0 (amd64)
+pmstatus:libmp3lame0:22.6725:Unpacking libmp3lame0 (amd64)
+pmstatus:libmp3lame0:22.7820:Installing libmp3lame0 (amd64)
+pmstatus:libmpfr6:22.7820:Preparing libmpfr6 (amd64)
+pmstatus:libmpfr6:22.8916:Unpacking libmpfr6 (amd64)
+pmstatus:libmpfr6:23.0011:Installing libmpfr6 (amd64)
+pmstatus:libmpg123-0t64:23.0011:Preparing libmpg123-0t64 (amd64)
+pmstatus:libmpg123-0t64:23.1106:Unpacking libmpg123-0t64 (amd64)
+pmstatus:libmpg123-0t64:23.2202:Installing libmpg123-0t64 (amd64)
+pmstatus:libthai-data:23.2202:Preparing libthai-data (amd64)
+pmstatus:libthai-data:23.3297:Unpacking libthai-data (amd64)
+pmstatus:libthai-data:23.4392:Installing libthai-data (amd64)
+pmstatus:libthai0:23.4392:Preparing libthai0 (amd64)
+pmstatus:libthai0:23.5487:Unpacking libthai0 (amd64)
+pmstatus:libthai0:23.6583:Installing libthai0 (amd64)
+pmstatus:libpango-1.0-0:23.6583:Preparing libpango-1.0-0 (amd64)
+pmstatus:libpango-1.0-0:23.7678:Unpacking libpango-1.0-0 (amd64)
+pmstatus:libpango-1.0-0:23.8773:Installing libpango-1.0-0 (amd64)
+pmstatus:libpangoft2-1.0-0:23.8773:Preparing libpangoft2-1.0-0 (amd64)
+pmstatus:libpangoft2-1.0-0:23.9869:Unpacking libpangoft2-1.0-0 (amd64)
+pmstatus:libpangoft2-1.0-0:24.0964:Installing libpangoft2-1.0-0 (amd64)
+pmstatus:libpangocairo-1.0-0:24.0964:Preparing libpangocairo-1.0-0 (amd64)
+pmstatus:libpangocairo-1.0-0:24.2059:Unpacking libpangocairo-1.0-0 (amd64)
+pmstatus:libpangocairo-1.0-0:24.3154:Installing libpangocairo-1.0-0 (amd64)
+pmstatus:libpaper2:24.3154:Preparing libpaper2 (amd64)
+pmstatus:libpaper2:24.4250:Unpacking libpaper2 (amd64)
+pmstatus:libpaper2:24.5345:Installing libpaper2 (amd64)
+pmstatus:libpaper-utils:24.5345:Preparing libpaper-utils (amd64)
+pmstatus:libpaper-utils:24.6440:Unpacking libpaper-utils (amd64)
+pmstatus:libpaper-utils:24.7536:Installing libpaper-utils (amd64)
+pmstatus:libpcre2-16-0:24.7536:Preparing libpcre2-16-0 (amd64)
+pmstatus:libpcre2-16-0:24.8631:Unpacking libpcre2-16-0 (amd64)
+pmstatus:libpcre2-16-0:24.9726:Installing libpcre2-16-0 (amd64)
+pmstatus:libportaudio2:24.9726:Preparing libportaudio2 (amd64)
+pmstatus:libportaudio2:25.0821:Unpacking libportaudio2 (amd64)
+pmstatus:libportaudio2:25.1917:Installing libportaudio2 (amd64)
+pmstatus:libproxy1v5:25.1917:Preparing libproxy1v5 (amd64)
+pmstatus:libproxy1v5:25.3012:Unpacking libproxy1v5 (amd64)
+pmstatus:libproxy1v5:25.4107:Installing libproxy1v5 (amd64)
+pmstatus:libqhull-r8.0:25.4107:Preparing libqhull-r8.0 (amd64)
+pmstatus:libqhull-r8.0:25.5203:Unpacking libqhull-r8.0 (amd64)
+pmstatus:libqhull-r8.0:25.6298:Installing libqhull-r8.0 (amd64)
+pmstatus:libqrupdate1:25.6298:Preparing libqrupdate1 (amd64)
+pmstatus:libqrupdate1:25.7393:Unpacking libqrupdate1 (amd64)
+pmstatus:libqrupdate1:25.8489:Installing libqrupdate1 (amd64)
+pmstatus:libqscintilla2-qt6-l10n:25.8489:Preparing libqscintilla2-qt6-l10n (amd64)
+pmstatus:libqscintilla2-qt6-l10n:25.9584:Unpacking libqscintilla2-qt6-l10n (amd64)
+pmstatus:libqscintilla2-qt6-l10n:26.0679:Installing libqscintilla2-qt6-l10n (amd64)
+pmstatus:shared-mime-info:26.0679:Preparing shared-mime-info (amd64)
+pmstatus:shared-mime-info:26.1774:Unpacking shared-mime-info (amd64)
+pmstatus:shared-mime-info:26.2870:Installing shared-mime-info (amd64)
+pmstatus:libqt6core6t64:26.2870:Preparing libqt6core6t64 (amd64)
+pmstatus:libqt6core6t64:26.3965:Unpacking libqt6core6t64 (amd64)
+pmstatus:libqt6core6t64:26.5060:Installing libqt6core6t64 (amd64)
+pmstatus:libegl1:26.5060:Preparing libegl1 (amd64)
+pmstatus:libegl1:26.6156:Unpacking libegl1 (amd64)
+pmstatus:libegl1:26.7251:Installing libegl1 (amd64)
+pmstatus:libqt6dbus6:26.7251:Preparing libqt6dbus6 (amd64)
+pmstatus:libqt6dbus6:26.8346:Unpacking libqt6dbus6 (amd64)
+pmstatus:libqt6dbus6:26.9441:Installing libqt6dbus6 (amd64)
+pmstatus:libsm6:26.9441:Preparing libsm6 (amd64)
+pmstatus:libsm6:27.0537:Unpacking libsm6 (amd64)
+pmstatus:libsm6:27.1632:Installing libsm6 (amd64)
+pmstatus:libts0t64:27.1632:Preparing libts0t64 (amd64)
+pmstatus:libts0t64:27.2727:Unpacking libts0t64 (amd64)
+pmstatus:libts0t64:27.3823:Installing libts0t64 (amd64)
+pmstatus:libxcb-util1:27.3823:Preparing libxcb-util1 (amd64)
+pmstatus:libxcb-util1:27.4918:Unpacking libxcb-util1 (amd64)
+pmstatus:libxcb-util1:27.6013:Installing libxcb-util1 (amd64)
+pmstatus:libxcb-image0:27.6013:Preparing libxcb-image0 (amd64)
+pmstatus:libxcb-image0:27.7108:Unpacking libxcb-image0 (amd64)
+pmstatus:libxcb-image0:27.8204:Installing libxcb-image0 (amd64)
+pmstatus:libxcb-render-util0:27.8204:Preparing libxcb-render-util0 (amd64)
+pmstatus:libxcb-render-util0:27.9299:Unpacking libxcb-render-util0 (amd64)
+pmstatus:libxcb-render-util0:28.0394:Installing libxcb-render-util0 (amd64)
+pmstatus:libxcb-cursor0:28.0394:Preparing libxcb-cursor0 (amd64)
+pmstatus:libxcb-cursor0:28.1490:Unpacking libxcb-cursor0 (amd64)
+pmstatus:libxcb-cursor0:28.2585:Installing libxcb-cursor0 (amd64)
+pmstatus:libxcb-icccm4:28.2585:Preparing libxcb-icccm4 (amd64)
+pmstatus:libxcb-icccm4:28.3680:Unpacking libxcb-icccm4 (amd64)
+pmstatus:libxcb-icccm4:28.4775:Installing libxcb-icccm4 (amd64)
+pmstatus:libxcb-keysyms1:28.4775:Preparing libxcb-keysyms1 (amd64)
+pmstatus:libxcb-keysyms1:28.5871:Unpacking libxcb-keysyms1 (amd64)
+pmstatus:libxcb-keysyms1:28.6966:Installing libxcb-keysyms1 (amd64)
+pmstatus:libxcb-shape0:28.6966:Preparing libxcb-shape0 (amd64)
+pmstatus:libxcb-shape0:28.8061:Unpacking libxcb-shape0 (amd64)
+pmstatus:libxcb-shape0:28.9157:Installing libxcb-shape0 (amd64)
+pmstatus:libxcb-xinput0:28.9157:Preparing libxcb-xinput0 (amd64)
+pmstatus:libxcb-xinput0:29.0252:Unpacking libxcb-xinput0 (amd64)
+pmstatus:libxcb-xinput0:29.1347:Installing libxcb-xinput0 (amd64)
+pmstatus:libxcb-xkb1:29.1347:Preparing libxcb-xkb1 (amd64)
+pmstatus:libxcb-xkb1:29.2442:Unpacking libxcb-xkb1 (amd64)
+pmstatus:libxcb-xkb1:29.3538:Installing libxcb-xkb1 (amd64)
+pmstatus:libxkbcommon0:29.3538:Preparing libxkbcommon0 (amd64)
+pmstatus:libxkbcommon0:29.4633:Unpacking libxkbcommon0 (amd64)
+pmstatus:libxkbcommon0:29.5728:Installing libxkbcommon0 (amd64)
+pmstatus:libxkbcommon-x11-0:29.5728:Preparing libxkbcommon-x11-0 (amd64)
+pmstatus:libxkbcommon-x11-0:29.6824:Unpacking libxkbcommon-x11-0 (amd64)
+pmstatus:libxkbcommon-x11-0:29.7919:Installing libxkbcommon-x11-0 (amd64)
+pmstatus:libqt6gui6:29.7919:Preparing libqt6gui6 (amd64)
+pmstatus:libqt6gui6:29.9014:Unpacking libqt6gui6 (amd64)
+pmstatus:libqt6gui6:30.0110:Installing libqt6gui6 (amd64)
+pmstatus:libqt6widgets6:30.0110:Preparing libqt6widgets6 (amd64)
+pmstatus:libqt6widgets6:30.1205:Unpacking libqt6widgets6 (amd64)
+pmstatus:libqt6widgets6:30.2300:Installing libqt6widgets6 (amd64)
+pmstatus:libqt6printsupport6:30.2300:Preparing libqt6printsupport6 (amd64)
+pmstatus:libqt6printsupport6:30.3395:Unpacking libqt6printsupport6 (amd64)
+pmstatus:libqt6printsupport6:30.4491:Installing libqt6printsupport6 (amd64)
+pmstatus:libqscintilla2-qt6-15:30.4491:Preparing libqscintilla2-qt6-15 (amd64)
+pmstatus:libqscintilla2-qt6-15:30.5586:Unpacking libqscintilla2-qt6-15 (amd64)
+pmstatus:libqscintilla2-qt6-15:30.6681:Installing libqscintilla2-qt6-15 (amd64)
+pmstatus:libqt6core5compat6:30.6681:Preparing libqt6core5compat6 (amd64)
+pmstatus:libqt6core5compat6:30.7777:Unpacking libqt6core5compat6 (amd64)
+pmstatus:libqt6core5compat6:30.8872:Installing libqt6core5compat6 (amd64)
+pmstatus:libqt6sql6:30.8872:Preparing libqt6sql6 (amd64)
+pmstatus:libqt6sql6:30.9967:Unpacking libqt6sql6 (amd64)
+pmstatus:libqt6sql6:31.1062:Installing libqt6sql6 (amd64)
+pmstatus:libqt6help6:31.1062:Preparing libqt6help6 (amd64)
+pmstatus:libqt6help6:31.2158:Unpacking libqt6help6 (amd64)
+pmstatus:libqt6help6:31.3253:Installing libqt6help6 (amd64)
+pmstatus:libqt6network6:31.3253:Preparing libqt6network6 (amd64)
+pmstatus:libqt6network6:31.4348:Unpacking libqt6network6 (amd64)
+pmstatus:libqt6network6:31.5444:Installing libqt6network6 (amd64)
+pmstatus:libqt6opengl6:31.5444:Preparing libqt6opengl6 (amd64)
+pmstatus:libqt6opengl6:31.6539:Unpacking libqt6opengl6 (amd64)
+pmstatus:libqt6opengl6:31.7634:Installing libqt6opengl6 (amd64)
+pmstatus:libqt6openglwidgets6:31.7634:Preparing libqt6openglwidgets6 (amd64)
+pmstatus:libqt6openglwidgets6:31.8729:Unpacking libqt6openglwidgets6 (amd64)
+pmstatus:libqt6openglwidgets6:31.9825:Installing libqt6openglwidgets6 (amd64)
+pmstatus:libqt6xml6:31.9825:Preparing libqt6xml6 (amd64)
+pmstatus:libqt6xml6:32.0920:Unpacking libqt6xml6 (amd64)
+pmstatus:libqt6xml6:32.2015:Installing libqt6xml6 (amd64)
+pmstatus:libvorbis0a:32.2015:Preparing libvorbis0a (amd64)
+pmstatus:libvorbis0a:32.3111:Unpacking libvorbis0a (amd64)
+pmstatus:libvorbis0a:32.4206:Installing libvorbis0a (amd64)
+pmstatus:libvorbisenc2:32.4206:Preparing libvorbisenc2 (amd64)
+pmstatus:libvorbisenc2:32.5301:Unpacking libvorbisenc2 (amd64)
+pmstatus:libvorbisenc2:32.6396:Installing libvorbisenc2 (amd64)
+pmstatus:libsndfile1:32.6396:Preparing libsndfile1 (amd64)
+pmstatus:libsndfile1:32.7492:Unpacking libsndfile1 (amd64)
+pmstatus:libsndfile1:32.8587:Installing libsndfile1 (amd64)
+pmstatus:libspqr4:32.8587:Preparing libspqr4 (amd64)
+pmstatus:libspqr4:32.9682:Unpacking libspqr4 (amd64)
+pmstatus:libspqr4:33.0778:Installing libspqr4 (amd64)
+pmstatus:libtcl8.6:33.0778:Preparing libtcl8.6 (amd64)
+pmstatus:libtcl8.6:33.1873:Unpacking libtcl8.6 (amd64)
+pmstatus:libtcl8.6:33.2968:Installing libtcl8.6 (amd64)
+pmstatus:libtext-unidecode-perl:33.2968:Preparing libtext-unidecode-perl (amd64)
+pmstatus:libtext-unidecode-perl:33.4064:Unpacking libtext-unidecode-perl (amd64)
+pmstatus:libtext-unidecode-perl:33.5159:Installing libtext-unidecode-perl (amd64)
+pmstatus:libxss1:33.5159:Preparing libxss1 (amd64)
+pmstatus:libxss1:33.6254:Unpacking libxss1 (amd64)
+pmstatus:libxss1:33.7349:Installing libxss1 (amd64)
+pmstatus:libtk8.6:33.7349:Preparing libtk8.6 (amd64)
+pmstatus:libtk8.6:33.8445:Unpacking libtk8.6 (amd64)
+pmstatus:libtk8.6:33.9540:Installing libtk8.6 (amd64)
+pmstatus:libumfpack6:33.9540:Preparing libumfpack6 (amd64)
+pmstatus:libumfpack6:34.0635:Unpacking libumfpack6 (amd64)
+pmstatus:libumfpack6:34.1731:Installing libumfpack6 (amd64)
+pmstatus:libxml-namespacesupport-perl:34.1731:Preparing libxml-namespacesupport-perl (amd64)
+pmstatus:libxml-namespacesupport-perl:34.2826:Unpacking libxml-namespacesupport-perl (amd64)
+pmstatus:libxml-namespacesupport-perl:34.3921:Installing libxml-namespacesupport-perl (amd64)
+pmstatus:libxml-sax-base-perl:34.3921:Preparing libxml-sax-base-perl (amd64)
+pmstatus:libxml-sax-base-perl:34.5016:Unpacking libxml-sax-base-perl (amd64)
+pmstatus:libxml-sax-base-perl:34.6112:Installing libxml-sax-base-perl (amd64)
+pmstatus:libxml-sax-perl:34.6112:Preparing libxml-sax-perl (amd64)
+pmstatus:libxml-sax-perl:34.7207:Unpacking libxml-sax-perl (amd64)
+pmstatus:libxml-sax-perl:34.8302:Installing libxml-sax-perl (amd64)
+pmstatus:libxml-libxml-perl:34.8302:Preparing libxml-libxml-perl (amd64)
+pmstatus:libxml-libxml-perl:34.9398:Unpacking libxml-libxml-perl (amd64)
+pmstatus:libxml-libxml-perl:35.0493:Installing libxml-libxml-perl (amd64)
+pmstatus:libxt6t64:35.0493:Preparing libxt6t64 (amd64)
+pmstatus:libxt6t64:35.1588:Unpacking libxt6t64 (amd64)
+pmstatus:libxt6t64:35.2683:Installing libxt6t64 (amd64)
+pmstatus:lm-sensors:35.2683:Preparing lm-sensors (amd64)
+pmstatus:lm-sensors:35.3779:Unpacking lm-sensors (amd64)
+pmstatus:lm-sensors:35.4874:Installing lm-sensors (amd64)
+pmstatus:texinfo-lib:35.4874:Preparing texinfo-lib (amd64)
+pmstatus:texinfo-lib:35.5969:Unpacking texinfo-lib (amd64)
+pmstatus:texinfo-lib:35.7065:Installing texinfo-lib (amd64)
+pmstatus:tex-common:35.7065:Preparing tex-common (amd64)
+pmstatus:tex-common:35.8160:Unpacking tex-common (amd64)
+pmstatus:tex-common:35.9255:Installing tex-common (amd64)
+pmstatus:texinfo:35.9255:Preparing texinfo (amd64)
+pmstatus:texinfo:36.0350:Unpacking texinfo (amd64)
+pmstatus:texinfo:36.1446:Installing texinfo (amd64)
+pmstatus:octave-common:36.1446:Preparing octave-common (amd64)
+pmstatus:octave-common:36.2541:Unpacking octave-common (amd64)
+pmstatus:octave-common:36.3636:Installing octave-common (amd64)
+pmstatus:octave:36.3636:Preparing octave (amd64)
+pmstatus:octave:36.4732:Unpacking octave (amd64)
+pmstatus:octave:36.5827:Installing octave (amd64)
+pmstatus:python3-click:36.5827:Preparing python3-click (amd64)
+pmstatus:python3-click:36.6922:Unpacking python3-click (amd64)
+pmstatus:python3-click:36.8018:Installing python3-click (amd64)
+pmstatus:python3-cloudpickle:36.8018:Preparing python3-cloudpickle (amd64)
+pmstatus:python3-cloudpickle:36.9113:Unpacking python3-cloudpickle (amd64)
+pmstatus:python3-cloudpickle:37.0208:Installing python3-cloudpickle (amd64)
+pmstatus:python3-fsspec:37.0208:Preparing python3-fsspec (amd64)
+pmstatus:python3-fsspec:37.1303:Unpacking python3-fsspec (amd64)
+pmstatus:python3-fsspec:37.2399:Installing python3-fsspec (amd64)
+pmstatus:python3-toolz:37.2399:Preparing python3-toolz (amd64)
+pmstatus:python3-toolz:37.3494:Unpacking python3-toolz (amd64)
+pmstatus:python3-toolz:37.4589:Installing python3-toolz (amd64)
+pmstatus:python3-packaging:37.4589:Preparing python3-packaging (amd64)
+pmstatus:python3-packaging:37.5685:Unpacking python3-packaging (amd64)
+pmstatus:python3-packaging:37.6780:Installing python3-packaging (amd64)
+pmstatus:python3-locket:37.6780:Preparing python3-locket (amd64)
+pmstatus:python3-locket:37.7875:Unpacking python3-locket (amd64)
+pmstatus:python3-locket:37.8970:Installing python3-locket (amd64)
+pmstatus:python3-partd:37.8970:Preparing python3-partd (amd64)
+pmstatus:python3-partd:38.0066:Unpacking python3-partd (amd64)
+pmstatus:python3-partd:38.1161:Installing python3-partd (amd64)
+pmstatus:python3-yaml:38.1161:Preparing python3-yaml (amd64)
+pmstatus:python3-yaml:38.2256:Unpacking python3-yaml (amd64)
+pmstatus:python3-yaml:38.3352:Installing python3-yaml (amd64)
+pmstatus:python3-dask:38.3352:Preparing python3-dask (amd64)
+pmstatus:python3-dask:38.4447:Unpacking python3-dask (amd64)
+pmstatus:python3-dask:38.5542:Installing python3-dask (amd64)
+pmstatus:python3-dateutil:38.5542:Preparing python3-dateutil (amd64)
+pmstatus:python3-dateutil:38.6637:Unpacking python3-dateutil (amd64)
+pmstatus:python3-dateutil:38.7733:Installing python3-dateutil (amd64)
+pmstatus:python3-decorator:38.7733:Preparing python3-decorator (amd64)
+pmstatus:python3-decorator:38.8828:Unpacking python3-decorator (amd64)
+pmstatus:python3-decorator:38.9923:Installing python3-decorator (amd64)
+pmstatus:python3-markupsafe:38.9923:Preparing python3-markupsafe (amd64)
+pmstatus:python3-markupsafe:39.1019:Unpacking python3-markupsafe (amd64)
+pmstatus:python3-markupsafe:39.2114:Installing python3-markupsafe (amd64)
+pmstatus:python3-jinja2:39.2114:Preparing python3-jinja2 (amd64)
+pmstatus:python3-jinja2:39.3209:Unpacking python3-jinja2 (amd64)
+pmstatus:python3-jinja2:39.4304:Installing python3-jinja2 (amd64)
+pmstatus:python3-msgpack:39.4304:Preparing python3-msgpack (amd64)
+pmstatus:python3-msgpack:39.5400:Unpacking python3-msgpack (amd64)
+pmstatus:python3-msgpack:39.6495:Installing python3-msgpack (amd64)
+pmstatus:python3-psutil:39.6495:Preparing python3-psutil (amd64)
+pmstatus:python3-psutil:39.7590:Unpacking python3-psutil (amd64)
+pmstatus:python3-psutil:39.8686:Installing python3-psutil (amd64)
+pmstatus:python3-sortedcontainers:39.8686:Preparing python3-sortedcontainers (amd64)
+pmstatus:python3-sortedcontainers:39.9781:Unpacking python3-sortedcontainers (amd64)
+pmstatus:python3-sortedcontainers:40.0876:Installing python3-sortedcontainers (amd64)
+pmstatus:python3-tblib:40.0876:Preparing python3-tblib (amd64)
+pmstatus:python3-tblib:40.1972:Unpacking python3-tblib (amd64)
+pmstatus:python3-tblib:40.3067:Installing python3-tblib (amd64)
+pmstatus:python3-tornado:40.3067:Preparing python3-tornado (amd64)
+pmstatus:python3-tornado:40.4162:Unpacking python3-tornado (amd64)
+pmstatus:python3-tornado:40.5257:Installing python3-tornado (amd64)
+pmstatus:python3-zict:40.5257:Preparing python3-zict (amd64)
+pmstatus:python3-zict:40.6353:Unpacking python3-zict (amd64)
+pmstatus:python3-zict:40.7448:Installing python3-zict (amd64)
+pmstatus:python3-distributed:40.7448:Preparing python3-distributed (amd64)
+pmstatus:python3-distributed:40.8543:Unpacking python3-distributed (amd64)
+pmstatus:python3-distributed:40.9639:Installing python3-distributed (amd64)
+pmstatus:python3-joblib:40.9639:Preparing python3-joblib (amd64)
+pmstatus:python3-joblib:41.0734:Unpacking python3-joblib (amd64)
+pmstatus:python3-joblib:41.1829:Installing python3-joblib (amd64)
+pmstatus:python3-pytz:41.1829:Preparing python3-pytz (amd64)
+pmstatus:python3-pytz:41.2924:Unpacking python3-pytz (amd64)
+pmstatus:python3-pytz:41.4020:Installing python3-pytz (amd64)
+pmstatus:python3-pandas-lib:41.4020:Preparing python3-pandas-lib (amd64)
+pmstatus:python3-pandas-lib:41.5115:Unpacking python3-pandas-lib (amd64)
+pmstatus:python3-pandas-lib:41.6210:Installing python3-pandas-lib (amd64)
+pmstatus:python3-pandas:41.6210:Preparing python3-pandas (amd64)
+pmstatus:python3-pandas:41.7306:Unpacking python3-pandas (amd64)
+pmstatus:python3-pandas:41.8401:Installing python3-pandas (amd64)
+pmstatus:python3-scipy:41.8401:Preparing python3-scipy (amd64)
+pmstatus:python3-scipy:41.9496:Unpacking python3-scipy (amd64)
+pmstatus:python3-scipy:42.0591:Installing python3-scipy (amd64)
+pmstatus:python3-threadpoolctl:42.0591:Preparing python3-threadpoolctl (amd64)
+pmstatus:python3-threadpoolctl:42.1687:Unpacking python3-threadpoolctl (amd64)
+pmstatus:python3-threadpoolctl:42.2782:Installing python3-threadpoolctl (amd64)
+pmstatus:python3-sklearn-lib:42.2782:Preparing python3-sklearn-lib (amd64)
+pmstatus:python3-sklearn-lib:42.3877:Unpacking python3-sklearn-lib (amd64)
+pmstatus:python3-sklearn-lib:42.4973:Installing python3-sklearn-lib (amd64)
+pmstatus:python3-sklearn:42.4973:Preparing python3-sklearn (amd64)
+pmstatus:python3-sklearn:42.6068:Unpacking python3-sklearn (amd64)
+pmstatus:python3-sklearn:42.7163:Installing python3-sklearn (amd64)
+pmstatus:zip:42.7163:Preparing zip (amd64)
+pmstatus:zip:42.8258:Unpacking zip (amd64)
+pmstatus:zip:42.9354:Installing zip (amd64)
+pmstatus:unzip:42.9354:Preparing unzip (amd64)
+pmstatus:unzip:43.0449:Unpacking unzip (amd64)
+pmstatus:unzip:43.1544:Installing unzip (amd64)
+pmstatus:xdg-utils:43.1544:Preparing xdg-utils (amd64)
+pmstatus:xdg-utils:43.2640:Unpacking xdg-utils (amd64)
+pmstatus:xdg-utils:43.3735:Installing xdg-utils (amd64)
+pmstatus:r-base-core:43.3735:Preparing r-base-core (amd64)
+pmstatus:r-base-core:43.4830:Unpacking r-base-core (amd64)
+pmstatus:r-base-core:43.5926:Installing r-base-core (amd64)
+pmstatus:r-cran-boot:43.5926:Preparing r-cran-boot (amd64)
+pmstatus:r-cran-boot:43.7021:Unpacking r-cran-boot (amd64)
+pmstatus:r-cran-boot:43.8116:Installing r-cran-boot (amd64)
+pmstatus:r-cran-mass:43.8116:Preparing r-cran-mass (amd64)
+pmstatus:r-cran-mass:43.9211:Unpacking r-cran-mass (amd64)
+pmstatus:r-cran-mass:44.0307:Installing r-cran-mass (amd64)
+pmstatus:r-cran-class:44.0307:Preparing r-cran-class (amd64)
+pmstatus:r-cran-class:44.1402:Unpacking r-cran-class (amd64)
+pmstatus:r-cran-class:44.2497:Installing r-cran-class (amd64)
+pmstatus:r-cran-cluster:44.2497:Preparing r-cran-cluster (amd64)
+pmstatus:r-cran-cluster:44.3593:Unpacking r-cran-cluster (amd64)
+pmstatus:r-cran-cluster:44.4688:Installing r-cran-cluster (amd64)
+pmstatus:r-cran-lattice:44.4688:Preparing r-cran-lattice (amd64)
+pmstatus:r-cran-lattice:44.5783:Unpacking r-cran-lattice (amd64)
+pmstatus:r-cran-lattice:44.6878:Installing r-cran-lattice (amd64)
+pmstatus:r-cran-coda:44.6878:Preparing r-cran-coda (amd64)
+pmstatus:r-cran-coda:44.7974:Unpacking r-cran-coda (amd64)
+pmstatus:r-cran-coda:44.9069:Installing r-cran-coda (amd64)
+pmstatus:r-cran-codetools:44.9069:Preparing r-cran-codetools (amd64)
+pmstatus:r-cran-codetools:45.0164:Unpacking r-cran-codetools (amd64)
+pmstatus:r-cran-codetools:45.1260:Installing r-cran-codetools (amd64)
+pmstatus:r-cran-digest:45.1260:Preparing r-cran-digest (amd64)
+pmstatus:r-cran-digest:45.2355:Unpacking r-cran-digest (amd64)
+pmstatus:r-cran-digest:45.3450:Installing r-cran-digest (amd64)
+pmstatus:r-cran-iterators:45.3450:Preparing r-cran-iterators (amd64)
+pmstatus:r-cran-iterators:45.4545:Unpacking r-cran-iterators (amd64)
+pmstatus:r-cran-iterators:45.5641:Installing r-cran-iterators (amd64)
+pmstatus:r-cran-foreach:45.5641:Preparing r-cran-foreach (amd64)
+pmstatus:r-cran-foreach:45.6736:Unpacking r-cran-foreach (amd64)
+pmstatus:r-cran-foreach:45.7831:Installing r-cran-foreach (amd64)
+pmstatus:r-cran-doparallel:45.7831:Preparing r-cran-doparallel (amd64)
+pmstatus:r-cran-doparallel:45.8927:Unpacking r-cran-doparallel (amd64)
+pmstatus:r-cran-doparallel:46.0022:Installing r-cran-doparallel (amd64)
+pmstatus:r-cran-foreign:46.0022:Preparing r-cran-foreign (amd64)
+pmstatus:r-cran-foreign:46.1117:Unpacking r-cran-foreign (amd64)
+pmstatus:r-cran-foreign:46.2212:Installing r-cran-foreign (amd64)
+pmstatus:r-cran-globals:46.2212:Preparing r-cran-globals (amd64)
+pmstatus:r-cran-globals:46.3308:Unpacking r-cran-globals (amd64)
+pmstatus:r-cran-globals:46.4403:Installing r-cran-globals (amd64)
+pmstatus:r-cran-listenv:46.4403:Preparing r-cran-listenv (amd64)
+pmstatus:r-cran-listenv:46.5498:Unpacking r-cran-listenv (amd64)
+pmstatus:r-cran-listenv:46.6594:Installing r-cran-listenv (amd64)
+pmstatus:r-cran-parallelly:46.6594:Preparing r-cran-parallelly (amd64)
+pmstatus:r-cran-parallelly:46.7689:Unpacking r-cran-parallelly (amd64)
+pmstatus:r-cran-parallelly:46.8784:Installing r-cran-parallelly (amd64)
+pmstatus:r-cran-future:46.8784:Preparing r-cran-future (amd64)
+pmstatus:r-cran-future:46.9879:Unpacking r-cran-future (amd64)
+pmstatus:r-cran-future:47.0975:Installing r-cran-future (amd64)
+pmstatus:r-cran-future.apply:47.0975:Preparing r-cran-future.apply (amd64)
+pmstatus:r-cran-future.apply:47.2070:Unpacking r-cran-future.apply (amd64)
+pmstatus:r-cran-future.apply:47.3165:Installing r-cran-future.apply (amd64)
+pmstatus:r-cran-kernsmooth:47.3165:Preparing r-cran-kernsmooth (amd64)
+pmstatus:r-cran-kernsmooth:47.4261:Unpacking r-cran-kernsmooth (amd64)
+pmstatus:r-cran-kernsmooth:47.5356:Installing r-cran-kernsmooth (amd64)
+pmstatus:r-cran-matrix:47.5356:Preparing r-cran-matrix (amd64)
+pmstatus:r-cran-matrix:47.6451:Unpacking r-cran-matrix (amd64)
+pmstatus:r-cran-matrix:47.7547:Installing r-cran-matrix (amd64)
+pmstatus:r-cran-nlme:47.7547:Preparing r-cran-nlme (amd64)
+pmstatus:r-cran-nlme:47.8642:Unpacking r-cran-nlme (amd64)
+pmstatus:r-cran-nlme:47.9737:Installing r-cran-nlme (amd64)
+pmstatus:r-cran-mgcv:47.9737:Preparing r-cran-mgcv (amd64)
+pmstatus:r-cran-mgcv:48.0832:Unpacking r-cran-mgcv (amd64)
+pmstatus:r-cran-mgcv:48.1928:Installing r-cran-mgcv (amd64)
+pmstatus:r-cran-nnet:48.1928:Preparing r-cran-nnet (amd64)
+pmstatus:r-cran-nnet:48.3023:Unpacking r-cran-nnet (amd64)
+pmstatus:r-cran-nnet:48.4118:Installing r-cran-nnet (amd64)
+pmstatus:r-cran-rjags:48.4118:Preparing r-cran-rjags (amd64)
+pmstatus:r-cran-rjags:48.5214:Unpacking r-cran-rjags (amd64)
+pmstatus:r-cran-rjags:48.6309:Installing r-cran-rjags (amd64)
+pmstatus:r-cran-survival:48.6309:Preparing r-cran-survival (amd64)
+pmstatus:r-cran-survival:48.7404:Unpacking r-cran-survival (amd64)
+pmstatus:r-cran-survival:48.8499:Installing r-cran-survival (amd64)
+pmstatus:r-cran-rpart:48.8499:Preparing r-cran-rpart (amd64)
+pmstatus:r-cran-rpart:48.9595:Unpacking r-cran-rpart (amd64)
+pmstatus:r-cran-rpart:49.0690:Installing r-cran-rpart (amd64)
+pmstatus:r-cran-spatial:49.0690:Preparing r-cran-spatial (amd64)
+pmstatus:r-cran-spatial:49.1785:Unpacking r-cran-spatial (amd64)
+pmstatus:r-cran-spatial:49.2881:Installing r-cran-spatial (amd64)
+pmstatus:r-recommended:49.2881:Preparing r-recommended (amd64)
+pmstatus:r-recommended:49.3976:Unpacking r-recommended (amd64)
+pmstatus:r-recommended:49.5071:Installing r-recommended (amd64)
+pmstatus:slurm-client:49.5071:Preparing slurm-client (amd64)
+pmstatus:slurm-client:49.6166:Unpacking slurm-client (amd64)
+pmstatus:slurm-client:49.7262:Installing slurm-client (amd64)
+pmstatus:stress-ng:49.7262:Preparing stress-ng (amd64)
+pmstatus:stress-ng:49.8357:Unpacking stress-ng (amd64)
+pmstatus:stress-ng:49.9452:Installing stress-ng (amd64)
+pmstatus:dpkg-exec:49.9452:Running dpkg
+pmstatus:libhwy1t64:49.9452:Preparing to configure libhwy1t64 (amd64)
+pmstatus:libhwy1t64:50.0548:Configuring libhwy1t64 (amd64)
+pmstatus:libhwy1t64:50.1643:Installed libhwy1t64 (amd64)
+pmstatus:libgraphite2-3:50.1643:Preparing to configure libgraphite2-3 (amd64)
+pmstatus:libgraphite2-3:50.2738:Configuring libgraphite2-3 (amd64)
+pmstatus:libgraphite2-3:50.3834:Installed libgraphite2-3 (amd64)
+pmstatus:libxcb-dri3-0:50.3834:Preparing to configure libxcb-dri3-0 (amd64)
+pmstatus:libxcb-dri3-0:50.4929:Configuring libxcb-dri3-0 (amd64)
+pmstatus:libxcb-dri3-0:50.6024:Installed libxcb-dri3-0 (amd64)
+pmstatus:liblcms2-2:50.6024:Preparing to configure liblcms2-2 (amd64)
+pmstatus:liblcms2-2:50.7119:Configuring liblcms2-2 (amd64)
+pmstatus:liblcms2-2:50.8215:Installed liblcms2-2 (amd64)
+pmstatus:python3-tornado:50.8215:Preparing to configure python3-tornado (amd64)
+pmstatus:python3-tornado:50.9310:Configuring python3-tornado (amd64)
+pmstatus:python3-tornado:51.0405:Installed python3-tornado (amd64)
+pmstatus:libsharpyuv0:51.0405:Preparing to configure libsharpyuv0 (amd64)
+pmstatus:libsharpyuv0:51.1501:Configuring libsharpyuv0 (amd64)
+pmstatus:libsharpyuv0:51.2596:Installed libsharpyuv0 (amd64)
+pmstatus:libwayland-server0:51.2596:Preparing to configure libwayland-server0 (amd64)
+pmstatus:libwayland-server0:51.3691:Configuring libwayland-server0 (amd64)
+pmstatus:libwayland-server0:51.4786:Installed libwayland-server0 (amd64)
+pmstatus:libx11-xcb1:51.4786:Preparing to configure libx11-xcb1 (amd64)
+pmstatus:libx11-xcb1:51.5882:Configuring libx11-xcb1 (amd64)
+pmstatus:libx11-xcb1:51.6977:Installed libx11-xcb1 (amd64)
+pmstatus:libdouble-conversion3:51.6977:Preparing to configure libdouble-conversion3 (amd64)
+pmstatus:libdouble-conversion3:51.8072:Configuring libdouble-conversion3 (amd64)
+pmstatus:libdouble-conversion3:51.9168:Installed libdouble-conversion3 (amd64)
+pmstatus:libfftw3-single3:51.9168:Preparing to configure libfftw3-single3 (amd64)
+pmstatus:libfftw3-single3:52.0263:Configuring libfftw3-single3 (amd64)
+pmstatus:libfftw3-single3:52.1358:Installed libfftw3-single3 (amd64)
+pmstatus:libxcb-xfixes0:52.1358:Preparing to configure libxcb-xfixes0 (amd64)
+pmstatus:libxcb-xfixes0:52.2453:Configuring libxcb-xfixes0 (amd64)
+pmstatus:libxcb-xfixes0:52.3549:Installed libxcb-xfixes0 (amd64)
+pmstatus:libogg0:52.3549:Preparing to configure libogg0 (amd64)
+pmstatus:libogg0:52.4644:Configuring libogg0 (amd64)
+pmstatus:libogg0:52.5739:Installed libogg0 (amd64)
+pmstatus:liblerc4:52.5739:Preparing to configure liblerc4 (amd64)
+pmstatus:liblerc4:52.6835:Configuring liblerc4 (amd64)
+pmstatus:liblerc4:52.7930:Installed liblerc4 (amd64)
+pmstatus:libwmflite-0.2-7:52.7930:Preparing to configure libwmflite-0.2-7 (amd64)
+pmstatus:libwmflite-0.2-7:52.9025:Configuring libwmflite-0.2-7 (amd64)
+pmstatus:libwmflite-0.2-7:53.0121:Installed libwmflite-0.2-7 (amd64)
+pmstatus:libxcb-xinput0:53.0121:Preparing to configure libxcb-xinput0 (amd64)
+pmstatus:libxcb-xinput0:53.1216:Configuring libxcb-xinput0 (amd64)
+pmstatus:libxcb-xinput0:53.2311:Installed libxcb-xinput0 (amd64)
+pmstatus:python3-tblib:53.2311:Preparing to configure python3-tblib (amd64)
+pmstatus:python3-tblib:53.3406:Configuring python3-tblib (amd64)
+pmstatus:python3-tblib:53.4502:Installed python3-tblib (amd64)
+pmstatus:libxrender1:53.4502:Preparing to configure libxrender1 (amd64)
+pmstatus:libxrender1:53.5597:Configuring libxrender1 (amd64)
+pmstatus:libxrender1:53.6692:Installed libxrender1 (amd64)
+pmstatus:libdatrie1:53.6692:Preparing to configure libdatrie1 (amd64)
+pmstatus:libdatrie1:53.7788:Configuring libdatrie1 (amd64)
+pmstatus:libdatrie1:53.8883:Installed libdatrie1 (amd64)
+pmstatus:python3-joblib:53.8883:Preparing to configure python3-joblib (amd64)
+pmstatus:python3-joblib:53.9978:Configuring python3-joblib (amd64)
+pmstatus:python3-joblib:54.1073:Installed python3-joblib (amd64)
+pmstatus:libcolamd3:54.1073:Preparing to configure libcolamd3 (amd64)
+pmstatus:libcolamd3:54.2169:Configuring libcolamd3 (amd64)
+pmstatus:libcolamd3:54.3264:Installed libcolamd3 (amd64)
+pmstatus:libglvnd0:54.3264:Preparing to configure libglvnd0 (amd64)
+pmstatus:libglvnd0:54.4359:Configuring libglvnd0 (amd64)
+pmstatus:libglvnd0:54.5455:Installed libglvnd0 (amd64)
+pmstatus:libts0t64:54.5455:Preparing to configure libts0t64 (amd64)
+pmstatus:libts0t64:54.6550:Configuring libts0t64 (amd64)
+pmstatus:libts0t64:54.7645:Installed libts0t64 (amd64)
+pmstatus:libxcb-glx0:54.7645:Preparing to configure libxcb-glx0 (amd64)
+pmstatus:libxcb-glx0:54.8740:Configuring libxcb-glx0 (amd64)
+pmstatus:libxcb-glx0:54.9836:Installed libxcb-glx0 (amd64)
+pmstatus:unzip:54.9836:Preparing to configure unzip (amd64)
+pmstatus:unzip:55.0931:Configuring unzip (amd64)
+pmstatus:unzip:55.2026:Installed unzip (amd64)
+pmstatus:python3-pandas-lib:55.2026:Preparing to configure python3-pandas-lib (amd64)
+pmstatus:python3-pandas-lib:55.3122:Configuring python3-pandas-lib (amd64)
+pmstatus:python3-pandas-lib:55.4217:Installed python3-pandas-lib (amd64)
+pmstatus:python3-fsspec:55.4217:Preparing to configure python3-fsspec (amd64)
+pmstatus:python3-fsspec:55.5312:Configuring python3-fsspec (amd64)
+pmstatus:python3-fsspec:55.6407:Installed python3-fsspec (amd64)
+pmstatus:python3-threadpoolctl:55.6407:Preparing to configure python3-threadpoolctl (amd64)
+pmstatus:python3-threadpoolctl:55.7503:Configuring python3-threadpoolctl (amd64)
+pmstatus:python3-threadpoolctl:55.8598:Installed python3-threadpoolctl (amd64)
+pmstatus:libxcb-keysyms1:55.8598:Preparing to configure libxcb-keysyms1 (amd64)
+pmstatus:libxcb-keysyms1:55.9693:Configuring libxcb-keysyms1 (amd64)
+pmstatus:libxcb-keysyms1:56.0789:Installed libxcb-keysyms1 (amd64)
+pmstatus:libxcb-shape0:56.0789:Preparing to configure libxcb-shape0 (amd64)
+pmstatus:libxcb-shape0:56.1884:Configuring libxcb-shape0 (amd64)
+pmstatus:libxcb-shape0:56.2979:Installed libxcb-shape0 (amd64)
+pmstatus:x11-common:56.2979:Preparing to configure x11-common (amd64)
+pmstatus:x11-common:56.4074:Configuring x11-common (amd64)
+pmstatus:x11-common:56.5170:Installed x11-common (amd64)
+pmstatus:libsensors-config:56.5170:Preparing to configure libsensors-config (amd64)
+pmstatus:libsensors-config:56.6265:Configuring libsensors-config (amd64)
+pmstatus:libsensors-config:56.7360:Installed libsensors-config (amd64)
+pmstatus:libcxsparse4:56.7360:Preparing to configure libcxsparse4 (amd64)
+pmstatus:libcxsparse4:56.8456:Configuring libcxsparse4 (amd64)
+pmstatus:libcxsparse4:56.9551:Installed libcxsparse4 (amd64)
+pmstatus:libdeflate0:56.9551:Preparing to configure libdeflate0 (amd64)
+pmstatus:libdeflate0:57.0646:Configuring libdeflate0 (amd64)
+pmstatus:libdeflate0:57.1742:Installed libdeflate0 (amd64)
+pmstatus:python3-sklearn-lib:57.1742:Preparing to configure python3-sklearn-lib (amd64)
+pmstatus:python3-sklearn-lib:57.2837:Configuring python3-sklearn-lib (amd64)
+pmstatus:python3-sklearn-lib:57.3932:Installed python3-sklearn-lib (amd64)
+pmstatus:libxml-namespacesupport-perl:57.3932:Preparing to configure libxml-namespacesupport-perl (amd64)
+pmstatus:libxml-namespacesupport-perl:57.5027:Configuring libxml-namespacesupport-perl (amd64)
+pmstatus:libxml-namespacesupport-perl:57.6123:Installed libxml-namespacesupport-perl (amd64)
+pmstatus:libipsec-mb2:57.6123:Preparing to configure libipsec-mb2 (amd64)
+pmstatus:libipsec-mb2:57.7218:Configuring libipsec-mb2 (amd64)
+pmstatus:libipsec-mb2:57.8313:Installed libipsec-mb2 (amd64)
+pmstatus:libqhull-r8.0:57.8313:Preparing to configure libqhull-r8.0 (amd64)
+pmstatus:libqhull-r8.0:57.9409:Configuring libqhull-r8.0 (amd64)
+pmstatus:libqhull-r8.0:58.0504:Installed libqhull-r8.0 (amd64)
+pmstatus:libxcb-render-util0:58.0504:Preparing to configure libxcb-render-util0 (amd64)
+pmstatus:libxcb-render-util0:58.1599:Configuring libxcb-render-util0 (amd64)
+pmstatus:libxcb-render-util0:58.2694:Installed libxcb-render-util0 (amd64)
+pmstatus:python3-yaml:58.2694:Preparing to configure python3-yaml (amd64)
+pmstatus:python3-yaml:58.3790:Configuring python3-yaml (amd64)
+pmstatus:python3-yaml:58.4885:Installed python3-yaml (amd64)
+pmstatus:python3-pytz:58.4885:Preparing to configure python3-pytz (amd64)
+pmstatus:python3-pytz:58.5980:Configuring python3-pytz (amd64)
+pmstatus:python3-pytz:58.7076:Installed python3-pytz (amd64)
+pmstatus:libxcb-shm0:58.7076:Preparing to configure libxcb-shm0 (amd64)
+pmstatus:libxcb-shm0:58.8171:Configuring libxcb-shm0 (amd64)
+pmstatus:libxcb-shm0:58.9266:Installed libxcb-shm0 (amd64)
+pmstatus:libxcb-icccm4:58.9266:Preparing to configure libxcb-icccm4 (amd64)
+pmstatus:libxcb-icccm4:59.0361:Configuring libxcb-icccm4 (amd64)
+pmstatus:libxcb-icccm4:59.1457:Installed libxcb-icccm4 (amd64)
+pmstatus:python3-sortedcontainers:59.1457:Preparing to configure python3-sortedcontainers (amd64)
+pmstatus:python3-sortedcontainers:59.2552:Configuring python3-sortedcontainers (amd64)
+pmstatus:python3-sortedcontainers:59.3647:Installed python3-sortedcontainers (amd64)
+pmstatus:texinfo-lib:59.3647:Preparing to configure texinfo-lib (amd64)
+pmstatus:texinfo-lib:59.4743:Configuring texinfo-lib (amd64)
+pmstatus:texinfo-lib:59.5838:Installed texinfo-lib (amd64)
+pmstatus:libmpg123-0t64:59.5838:Preparing to configure libmpg123-0t64 (amd64)
+pmstatus:libmpg123-0t64:59.6933:Configuring libmpg123-0t64 (amd64)
+pmstatus:libmpg123-0t64:59.8028:Installed libmpg123-0t64 (amd64)
+pmstatus:python3-click:59.8028:Preparing to configure python3-click (amd64)
+pmstatus:python3-click:59.9124:Configuring python3-click (amd64)
+pmstatus:python3-click:60.0219:Installed python3-click (amd64)
+pmstatus:libqrupdate1:60.0219:Preparing to configure libqrupdate1 (amd64)
+pmstatus:libqrupdate1:60.1314:Configuring libqrupdate1 (amd64)
+pmstatus:libqrupdate1:60.2410:Installed libqrupdate1 (amd64)
+pmstatus:python3-markupsafe:60.2410:Preparing to configure python3-markupsafe (amd64)
+pmstatus:python3-markupsafe:60.3505:Configuring python3-markupsafe (amd64)
+pmstatus:python3-markupsafe:60.4600:Installed python3-markupsafe (amd64)
+pmstatus:libjbig0:60.4600:Preparing to configure libjbig0 (amd64)
+pmstatus:libjbig0:60.5695:Configuring libjbig0 (amd64)
+pmstatus:libjbig0:60.6791:Installed libjbig0 (amd64)
+pmstatus:octave-common:60.6791:Preparing to configure octave-common (amd64)
+pmstatus:octave-common:60.7886:Configuring octave-common (amd64)
+pmstatus:octave-common:60.8981:Installed octave-common (amd64)
+pmstatus:libcairo2:60.8981:Preparing to configure libcairo2 (amd64)
+pmstatus:libcairo2:61.0077:Configuring libcairo2 (amd64)
+pmstatus:libcairo2:61.1172:Installed libcairo2 (amd64)
+pmstatus:libpcre2-16-0:61.1172:Preparing to configure libpcre2-16-0 (amd64)
+pmstatus:libpcre2-16-0:61.2267:Configuring libpcre2-16-0 (amd64)
+pmstatus:libpcre2-16-0:61.3363:Installed libpcre2-16-0 (amd64)
+pmstatus:python3-psutil:61.3363:Preparing to configure python3-psutil (amd64)
+pmstatus:python3-psutil:61.4458:Configuring python3-psutil (amd64)
+pmstatus:python3-psutil:61.5553:Installed python3-psutil (amd64)
+pmstatus:libopengl0:61.5553:Preparing to configure libopengl0 (amd64)
+pmstatus:libopengl0:61.6648:Configuring libopengl0 (amd64)
+pmstatus:libopengl0:61.7744:Installed libopengl0 (amd64)
+pmstatus:libcamd3:61.7744:Preparing to configure libcamd3 (amd64)
+pmstatus:libcamd3:61.8839:Configuring libcamd3 (amd64)
+pmstatus:libcamd3:61.9934:Installed libcamd3 (amd64)
+pmstatus:libxcb-util1:61.9934:Preparing to configure libxcb-util1 (amd64)
+pmstatus:libxcb-util1:62.1030:Configuring libxcb-util1 (amd64)
+pmstatus:libxcb-util1:62.2125:Installed libxcb-util1 (amd64)
+pmstatus:libxxf86vm1:62.2125:Preparing to configure libxxf86vm1 (amd64)
+pmstatus:libxxf86vm1:62.3220:Configuring libxxf86vm1 (amd64)
+pmstatus:libxxf86vm1:62.4315:Installed libxxf86vm1 (amd64)
+pmstatus:libjudydebian1:62.4315:Preparing to configure libjudydebian1 (amd64)
+pmstatus:libjudydebian1:62.5411:Configuring libjudydebian1 (amd64)
+pmstatus:libjudydebian1:62.6506:Installed libjudydebian1 (amd64)
+pmstatus:python3-cloudpickle:62.6506:Preparing to configure python3-cloudpickle (amd64)
+pmstatus:python3-cloudpickle:62.7601:Configuring python3-cloudpickle (amd64)
+pmstatus:python3-cloudpickle:62.8697:Installed python3-cloudpickle (amd64)
+pmstatus:libxcb-xkb1:62.8697:Preparing to configure libxcb-xkb1 (amd64)
+pmstatus:libxcb-xkb1:62.9792:Configuring libxcb-xkb1 (amd64)
+pmstatus:libxcb-xkb1:63.0887:Installed libxcb-xkb1 (amd64)
+pmstatus:libxcb-image0:63.0887:Preparing to configure libxcb-image0 (amd64)
+pmstatus:libxcb-image0:63.1982:Configuring libxcb-image0 (amd64)
+pmstatus:libxcb-image0:63.3078:Installed libxcb-image0 (amd64)
+pmstatus:slurm-client:63.3078:Preparing to configure slurm-client (amd64)
+pmstatus:slurm-client:63.4173:Configuring slurm-client (amd64)
+pmstatus:slurm-client:63.5268:Installed slurm-client (amd64)
+pmstatus:libxcb-present0:63.5268:Preparing to configure libxcb-present0 (amd64)
+pmstatus:libxcb-present0:63.6364:Configuring libxcb-present0 (amd64)
+pmstatus:libxcb-present0:63.7459:Installed libxcb-present0 (amd64)
+pmstatus:tex-common:63.7459:Preparing to configure tex-common (amd64)
+pmstatus:tex-common:63.8554:Configuring tex-common (amd64)
+pmstatus:tex-common:63.9650:Installed tex-common (amd64)
+pmstatus:libxml-sax-base-perl:63.9650:Preparing to configure libxml-sax-base-perl (amd64)
+pmstatus:libxml-sax-base-perl:64.0745:Configuring libxml-sax-base-perl (amd64)
+pmstatus:libxml-sax-base-perl:64.1840:Installed libxml-sax-base-perl (amd64)
+pmstatus:python3-decorator:64.1840:Preparing to configure python3-decorator (amd64)
+pmstatus:python3-decorator:64.2935:Configuring python3-decorator (amd64)
+pmstatus:python3-decorator:64.4031:Installed python3-decorator (amd64)
+pmstatus:zip:64.4031:Preparing to configure zip (amd64)
+pmstatus:zip:64.5126:Configuring zip (amd64)
+pmstatus:zip:64.6221:Installed zip (amd64)
+pmstatus:python3-jinja2:64.6221:Preparing to configure python3-jinja2 (amd64)
+pmstatus:python3-jinja2:64.7317:Configuring python3-jinja2 (amd64)
+pmstatus:python3-jinja2:64.8412:Installed python3-jinja2 (amd64)
+pmstatus:libz3-4:64.8412:Preparing to configure libz3-4 (amd64)
+pmstatus:libz3-4:64.9507:Configuring libz3-4 (amd64)
+pmstatus:libz3-4:65.0602:Installed libz3-4 (amd64)
+pmstatus:libglib2.0-0t64:65.0602:Preparing to configure libglib2.0-0t64 (amd64)
+pmstatus:libglib2.0-0t64:65.1698:Configuring libglib2.0-0t64 (amd64)
+pmstatus:libglib2.0-0t64:65.2793:Installed libglib2.0-0t64 (amd64)
+pmstatus:python3-packaging:65.2793:Preparing to configure python3-packaging (amd64)
+pmstatus:python3-packaging:65.3888:Configuring python3-packaging (amd64)
+pmstatus:python3-packaging:65.4984:Installed python3-packaging (amd64)
+pmstatus:libgles2:65.4984:Preparing to configure libgles2 (amd64)
+pmstatus:libgles2:65.6079:Configuring libgles2 (amd64)
+pmstatus:libgles2:65.7174:Installed libgles2 (amd64)
+pmstatus:libjpeg62-turbo:65.7174:Preparing to configure libjpeg62-turbo (amd64)
+pmstatus:libjpeg62-turbo:65.8270:Configuring libjpeg62-turbo (amd64)
+pmstatus:libjpeg62-turbo:65.9365:Installed libjpeg62-turbo (amd64)
+pmstatus:libglpk40:65.9365:Preparing to configure libglpk40 (amd64)
+pmstatus:libglpk40:66.0460:Configuring libglpk40 (amd64)
+pmstatus:libglpk40:66.1555:Installed libglpk40 (amd64)
+pmstatus:libmpfr6:66.1555:Preparing to configure libmpfr6 (amd64)
+pmstatus:libmpfr6:66.2651:Configuring libmpfr6 (amd64)
+pmstatus:libmpfr6:66.3746:Installed libmpfr6 (amd64)
+pmstatus:libxfixes3:66.3746:Preparing to configure libxfixes3 (amd64)
+pmstatus:libxfixes3:66.4841:Configuring libxfixes3 (amd64)
+pmstatus:libxfixes3:66.5936:Installed libxfixes3 (amd64)
+pmstatus:libxcb-sync1:66.5936:Preparing to configure libxcb-sync1 (amd64)
+pmstatus:libxcb-sync1:66.7032:Configuring libxcb-sync1 (amd64)
+pmstatus:libxcb-sync1:66.8127:Installed libxcb-sync1 (amd64)
+pmstatus:librtmp1:66.8127:Preparing to configure librtmp1 (amd64)
+pmstatus:librtmp1:66.9222:Configuring librtmp1 (amd64)
+pmstatus:librtmp1:67.0318:Installed librtmp1 (amd64)
+pmstatus:libxcb-cursor0:67.0318:Preparing to configure libxcb-cursor0 (amd64)
+pmstatus:libxcb-cursor0:67.1413:Configuring libxcb-cursor0 (amd64)
+pmstatus:libxcb-cursor0:67.2508:Installed libxcb-cursor0 (amd64)
+pmstatus:libfribidi0:67.2508:Preparing to configure libfribidi0 (amd64)
+pmstatus:libfribidi0:67.3604:Configuring libfribidi0 (amd64)
+pmstatus:libfribidi0:67.4699:Installed libfribidi0 (amd64)
+pmstatus:libopus0:67.4699:Preparing to configure libopus0 (amd64)
+pmstatus:libopus0:67.5794:Configuring libopus0 (amd64)
+pmstatus:libopus0:67.6889:Installed libopus0 (amd64)
+pmstatus:shared-mime-info:67.6889:Preparing to configure shared-mime-info (amd64)
+pmstatus:shared-mime-info:67.7985:Configuring shared-mime-info (amd64)
+pmstatus:shared-mime-info:67.9080:Installed shared-mime-info (amd64)
+pmstatus:libxinerama1:67.9080:Preparing to configure libxinerama1 (amd64)
+pmstatus:libxinerama1:68.0175:Configuring libxinerama1 (amd64)
+pmstatus:libxinerama1:68.1271:Installed libxinerama1 (amd64)
+pmstatus:libvorbis0a:68.1271:Preparing to configure libvorbis0a (amd64)
+pmstatus:libvorbis0a:68.2366:Configuring libvorbis0a (amd64)
+pmstatus:libvorbis0a:68.3461:Installed libvorbis0a (amd64)
+pmstatus:libtcl8.6:68.3461:Preparing to configure libtcl8.6 (amd64)
+pmstatus:libtcl8.6:68.4556:Configuring libtcl8.6 (amd64)
+pmstatus:libtcl8.6:68.5652:Installed libtcl8.6 (amd64)
+pmstatus:libflac14:68.5652:Preparing to configure libflac14 (amd64)
+pmstatus:libflac14:68.6747:Configuring libflac14 (amd64)
+pmstatus:libflac14:68.7842:Installed libflac14 (amd64)
+pmstatus:libsensors5:68.7842:Preparing to configure libsensors5 (amd64)
+pmstatus:libsensors5:68.8938:Configuring libsensors5 (amd64)
+pmstatus:libsensors5:69.0033:Installed libsensors5 (amd64)
+pmstatus:libqscintilla2-qt6-l10n:69.0033:Preparing to configure libqscintilla2-qt6-l10n (amd64)
+pmstatus:libqscintilla2-qt6-l10n:69.1128:Configuring libqscintilla2-qt6-l10n (amd64)
+pmstatus:libqscintilla2-qt6-l10n:69.2223:Installed libqscintilla2-qt6-l10n (amd64)
+pmstatus:libfftw3-double3:69.2223:Preparing to configure libfftw3-double3 (amd64)
+pmstatus:libfftw3-double3:69.3319:Configuring libfftw3-double3 (amd64)
+pmstatus:libfftw3-double3:69.4414:Installed libfftw3-double3 (amd64)
+pmstatus:libvulkan1:69.4414:Preparing to configure libvulkan1 (amd64)
+pmstatus:libvulkan1:69.5509:Configuring libvulkan1 (amd64)
+pmstatus:libvulkan1:69.6605:Installed libvulkan1 (amd64)
+pmstatus:libnghttp3-9:69.6605:Preparing to configure libnghttp3-9 (amd64)
+pmstatus:libnghttp3-9:69.7700:Configuring libnghttp3-9 (amd64)
+pmstatus:libnghttp3-9:69.8795:Installed libnghttp3-9 (amd64)
+pmstatus:libccolamd3:69.8795:Preparing to configure libccolamd3 (amd64)
+pmstatus:libccolamd3:69.9891:Configuring libccolamd3 (amd64)
+pmstatus:libccolamd3:70.0986:Installed libccolamd3 (amd64)
+pmstatus:libwebp7:70.0986:Preparing to configure libwebp7 (amd64)
+pmstatus:libwebp7:70.2081:Configuring libwebp7 (amd64)
+pmstatus:libwebp7:70.3176:Installed libwebp7 (amd64)
+pmstatus:lm-sensors:70.3176:Preparing to configure lm-sensors (amd64)
+pmstatus:lm-sensors:70.4272:Configuring lm-sensors (amd64)
+pmstatus:lm-sensors:70.5367:Installed lm-sensors (amd64)
+pmstatus:libdav1d7:70.5367:Preparing to configure libdav1d7 (amd64)
+pmstatus:libdav1d7:70.6462:Configuring libdav1d7 (amd64)
+pmstatus:libdav1d7:70.7558:Installed libdav1d7 (amd64)
+pmstatus:libmtdev1t64:70.7558:Preparing to configure libmtdev1t64 (amd64)
+pmstatus:libmtdev1t64:70.8653:Configuring libmtdev1t64 (amd64)
+pmstatus:libmtdev1t64:70.9748:Installed libmtdev1t64 (amd64)
+pmstatus:libduktape207:70.9748:Preparing to configure libduktape207 (amd64)
+pmstatus:libduktape207:71.0843:Configuring libduktape207 (amd64)
+pmstatus:libduktape207:71.1939:Installed libduktape207 (amd64)
+pmstatus:libxshmfence1:71.1939:Preparing to configure libxshmfence1 (amd64)
+pmstatus:libxshmfence1:71.3034:Configuring libxshmfence1 (amd64)
+pmstatus:libxshmfence1:71.4129:Installed libxshmfence1 (amd64)
+pmstatus:libtiff6:71.4129:Preparing to configure libtiff6 (amd64)
+pmstatus:libtiff6:71.5225:Configuring libtiff6 (amd64)
+pmstatus:libtiff6:71.6320:Installed libtiff6 (amd64)
+pmstatus:libxcb-randr0:71.6320:Preparing to configure libxcb-randr0 (amd64)
+pmstatus:libxcb-randr0:71.7415:Configuring libxcb-randr0 (amd64)
+pmstatus:libxcb-randr0:71.8510:Installed libxcb-randr0 (amd64)
+pmstatus:libmd4c0:71.8510:Preparing to configure libmd4c0 (amd64)
+pmstatus:libmd4c0:71.9606:Configuring libmd4c0 (amd64)
+pmstatus:libmd4c0:72.0701:Installed libmd4c0 (amd64)
+pmstatus:python3-toolz:72.0701:Preparing to configure python3-toolz (amd64)
+pmstatus:python3-toolz:72.1796:Configuring python3-toolz (amd64)
+pmstatus:python3-toolz:72.2892:Installed python3-toolz (amd64)
+pmstatus:libharfbuzz0b:72.2892:Preparing to configure libharfbuzz0b (amd64)
+pmstatus:libharfbuzz0b:72.3987:Configuring libharfbuzz0b (amd64)
+pmstatus:libharfbuzz0b:72.5082:Installed libharfbuzz0b (amd64)
+pmstatus:libthai-data:72.5082:Preparing to configure libthai-data (amd64)
+pmstatus:libthai-data:72.6177:Configuring libthai-data (amd64)
+pmstatus:libthai-data:72.7273:Installed libthai-data (amd64)
+pmstatus:python3-dateutil:72.7273:Preparing to configure python3-dateutil (amd64)
+pmstatus:python3-dateutil:72.8368:Configuring python3-dateutil (amd64)
+pmstatus:python3-dateutil:72.9463:Installed python3-dateutil (amd64)
+pmstatus:libngtcp2-16:72.9463:Preparing to configure libngtcp2-16 (amd64)
+pmstatus:libngtcp2-16:73.0559:Configuring libngtcp2-16 (amd64)
+pmstatus:libngtcp2-16:73.1654:Installed libngtcp2-16 (amd64)
+pmstatus:python3-msgpack:73.1654:Preparing to configure python3-msgpack (amd64)
+pmstatus:python3-msgpack:73.2749:Configuring python3-msgpack (amd64)
+pmstatus:python3-msgpack:73.3844:Installed python3-msgpack (amd64)
+pmstatus:libglu1-mesa:73.3844:Preparing to configure libglu1-mesa (amd64)
+pmstatus:libglu1-mesa:73.4940:Configuring libglu1-mesa (amd64)
+pmstatus:libglu1-mesa:73.6035:Installed libglu1-mesa (amd64)
+pmstatus:libxss1:73.6035:Preparing to configure libxss1 (amd64)
+pmstatus:libxss1:73.7130:Configuring libxss1 (amd64)
+pmstatus:libxss1:73.8226:Installed libxss1 (amd64)
+pmstatus:libicu76:73.8226:Preparing to configure libicu76 (amd64)
+pmstatus:libicu76:73.9321:Configuring libicu76 (amd64)
+pmstatus:libicu76:74.0416:Installed libicu76 (amd64)
+pmstatus:libpaper2:74.0416:Preparing to configure libpaper2 (amd64)
+pmstatus:libpaper2:74.1512:Configuring libpaper2 (amd64)
+pmstatus:libpaper2:74.2607:Installed libpaper2 (amd64)
+pmstatus:libssh2-1t64:74.2607:Preparing to configure libssh2-1t64 (amd64)
+pmstatus:libssh2-1t64:74.3702:Configuring libssh2-1t64 (amd64)
+pmstatus:libssh2-1t64:74.4797:Installed libssh2-1t64 (amd64)
+pmstatus:libtext-unidecode-perl:74.4797:Preparing to configure libtext-unidecode-perl (amd64)
+pmstatus:libtext-unidecode-perl:74.5893:Configuring libtext-unidecode-perl (amd64)
+pmstatus:libtext-unidecode-perl:74.6988:Installed libtext-unidecode-perl (amd64)
+pmstatus:libde265-0:74.6988:Preparing to configure libde265-0 (amd64)
+pmstatus:libde265-0:74.8083:Configuring libde265-0 (amd64)
+pmstatus:libde265-0:74.9179:Installed libde265-0 (amd64)
+pmstatus:libsamplerate0:74.9179:Preparing to configure libsamplerate0 (amd64)
+pmstatus:libsamplerate0:75.0274:Configuring libsamplerate0 (amd64)
+pmstatus:libsamplerate0:75.1369:Installed libsamplerate0 (amd64)
+pmstatus:python3-zict:75.1369:Preparing to configure python3-zict (amd64)
+pmstatus:python3-zict:75.2464:Configuring python3-zict (amd64)
+pmstatus:python3-zict:75.3560:Installed python3-zict (amd64)
+pmstatus:libwebpmux3:75.3560:Preparing to configure libwebpmux3 (amd64)
+pmstatus:libwebpmux3:75.4655:Configuring libwebpmux3 (amd64)
+pmstatus:libwebpmux3:75.5750:Installed libwebpmux3 (amd64)
+pmstatus:python3-locket:75.5750:Preparing to configure python3-locket (amd64)
+pmstatus:python3-locket:75.6846:Configuring python3-locket (amd64)
+pmstatus:python3-locket:75.7941:Installed python3-locket (amd64)
+pmstatus:libdrm-common:75.7941:Preparing to configure libdrm-common (amd64)
+pmstatus:libdrm-common:75.9036:Configuring libdrm-common (amd64)
+pmstatus:libdrm-common:76.0131:Installed libdrm-common (amd64)
+pmstatus:libjxl0.11:76.0131:Preparing to configure libjxl0.11 (amd64)
+pmstatus:libjxl0.11:76.1227:Configuring libjxl0.11 (amd64)
+pmstatus:libjxl0.11:76.2322:Installed libjxl0.11 (amd64)
+pmstatus:libevdev2:76.2322:Preparing to configure libevdev2 (amd64)
+pmstatus:libevdev2:76.3417:Configuring libevdev2 (amd64)
+pmstatus:libevdev2:76.4513:Installed libevdev2 (amd64)
+pmstatus:libcups2t64:76.4513:Preparing to configure libcups2t64 (amd64)
+pmstatus:libcups2t64:76.5608:Configuring libcups2t64 (amd64)
+pmstatus:libcups2t64:76.6703:Installed libcups2t64 (amd64)
+pmstatus:xdg-utils:76.6703:Preparing to configure xdg-utils (amd64)
+pmstatus:xdg-utils:76.7798:Configuring xdg-utils (amd64)
+pmstatus:xdg-utils:76.8894:Installed xdg-utils (amd64)
+pmstatus:libgudev-1.0-0:76.8894:Preparing to configure libgudev-1.0-0 (amd64)
+pmstatus:libgudev-1.0-0:76.9989:Configuring libgudev-1.0-0 (amd64)
+pmstatus:libgudev-1.0-0:77.1084:Installed libgudev-1.0-0 (amd64)
+pmstatus:libngtcp2-crypto-gnutls8:77.1084:Preparing to configure libngtcp2-crypto-gnutls8 (amd64)
+pmstatus:libngtcp2-crypto-gnutls8:77.2180:Configuring libngtcp2-crypto-gnutls8 (amd64)
+pmstatus:libngtcp2-crypto-gnutls8:77.3275:Installed libngtcp2-crypto-gnutls8 (amd64)
+pmstatus:libmp3lame0:77.3275:Preparing to configure libmp3lame0 (amd64)
+pmstatus:libmp3lame0:77.4370:Configuring libmp3lame0 (amd64)
+pmstatus:libmp3lame0:77.5465:Installed libmp3lame0 (amd64)
+pmstatus:libsz2:77.5465:Preparing to configure libsz2 (amd64)
+pmstatus:libsz2:77.6561:Configuring libsz2 (amd64)
+pmstatus:libsz2:77.7656:Installed libsz2 (amd64)
+pmstatus:libvorbisenc2:77.7656:Preparing to configure libvorbisenc2 (amd64)
+pmstatus:libvorbisenc2:77.8751:Configuring libvorbisenc2 (amd64)
+pmstatus:libvorbisenc2:77.9847:Installed libvorbisenc2 (amd64)
+pmstatus:libwacom-common:77.9847:Preparing to configure libwacom-common (amd64)
+pmstatus:libwacom-common:78.0942:Configuring libwacom-common (amd64)
+pmstatus:libwacom-common:78.2037:Installed libwacom-common (amd64)
+pmstatus:libxkbcommon0:78.2037:Preparing to configure libxkbcommon0 (amd64)
+pmstatus:libxkbcommon0:78.3133:Configuring libxkbcommon0 (amd64)
+pmstatus:libxkbcommon0:78.4228:Installed libxkbcommon0 (amd64)
+pmstatus:libwayland-client0:78.4228:Preparing to configure libwayland-client0 (amd64)
+pmstatus:libwayland-client0:78.5323:Configuring libwayland-client0 (amd64)
+pmstatus:libwayland-client0:78.6418:Installed libwayland-client0 (amd64)
+pmstatus:python3-partd:78.6418:Preparing to configure python3-partd (amd64)
+pmstatus:python3-partd:78.7514:Configuring python3-partd (amd64)
+pmstatus:python3-partd:78.8609:Installed python3-partd (amd64)
+pmstatus:libllvm19:78.8609:Preparing to configure libllvm19 (amd64)
+pmstatus:libllvm19:78.9704:Configuring libllvm19 (amd64)
+pmstatus:libllvm19:79.0800:Installed libllvm19 (amd64)
+pmstatus:libice6:79.0800:Preparing to configure libice6 (amd64)
+pmstatus:libice6:79.1895:Configuring libice6 (amd64)
+pmstatus:libice6:79.2990:Installed libice6 (amd64)
+pmstatus:libqt6core6t64:79.2990:Preparing to configure libqt6core6t64 (amd64)
+pmstatus:libqt6core6t64:79.4085:Configuring libqt6core6t64 (amd64)
+pmstatus:libqt6core6t64:79.5181:Installed libqt6core6t64 (amd64)
+pmstatus:libcholmod5:79.5181:Preparing to configure libcholmod5 (amd64)
+pmstatus:libcholmod5:79.6276:Configuring libcholmod5 (amd64)
+pmstatus:libcholmod5:79.7371:Installed libcholmod5 (amd64)
+pmstatus:libxft2:79.7371:Preparing to configure libxft2 (amd64)
+pmstatus:libxft2:79.8467:Configuring libxft2 (amd64)
+pmstatus:libxft2:79.9562:Installed libxft2 (amd64)
+pmstatus:python3-scipy:79.9562:Preparing to configure python3-scipy (amd64)
+pmstatus:python3-scipy:80.0657:Configuring python3-scipy (amd64)
+pmstatus:python3-scipy:80.1752:Installed python3-scipy (amd64)
+pmstatus:libcurl4t64:80.1752:Preparing to configure libcurl4t64 (amd64)
+pmstatus:libcurl4t64:80.2848:Configuring libcurl4t64 (amd64)
+pmstatus:libcurl4t64:80.3943:Installed libcurl4t64 (amd64)
+pmstatus:libspqr4:80.3943:Preparing to configure libspqr4 (amd64)
+pmstatus:libspqr4:80.5038:Configuring libspqr4 (amd64)
+pmstatus:libspqr4:80.6134:Installed libspqr4 (amd64)
+pmstatus:libwacom9:80.6134:Preparing to configure libwacom9 (amd64)
+pmstatus:libwacom9:80.7229:Configuring libwacom9 (amd64)
+pmstatus:libwacom9:80.8324:Installed libwacom9 (amd64)
+pmstatus:libtk8.6:80.8324:Preparing to configure libtk8.6 (amd64)
+pmstatus:libtk8.6:80.9419:Configuring libtk8.6 (amd64)
+pmstatus:libtk8.6:81.0515:Installed libtk8.6 (amd64)
+pmstatus:libxcursor1:81.0515:Preparing to configure libxcursor1 (amd64)
+pmstatus:libxcursor1:81.1610:Configuring libxcursor1 (amd64)
+pmstatus:libxcursor1:81.2705:Installed libxcursor1 (amd64)
+pmstatus:libcurl3t64-gnutls:81.2705:Preparing to configure libcurl3t64-gnutls (amd64)
+pmstatus:libcurl3t64-gnutls:81.3801:Configuring libcurl3t64-gnutls (amd64)
+pmstatus:libcurl3t64-gnutls:81.4896:Installed libcurl3t64-gnutls (amd64)
+pmstatus:python3-dask:81.4896:Preparing to configure python3-dask (amd64)
+pmstatus:python3-dask:81.5991:Configuring python3-dask (amd64)
+pmstatus:python3-dask:81.7086:Installed python3-dask (amd64)
+pmstatus:libpaper-utils:81.7086:Preparing to configure libpaper-utils (amd64)
+pmstatus:libpaper-utils:81.8182:Configuring libpaper-utils (amd64)
+pmstatus:libpaper-utils:81.9277:Installed libpaper-utils (amd64)
+pmstatus:libxml-sax-perl:81.9277:Preparing to configure libxml-sax-perl (amd64)
+pmstatus:libxml-sax-perl:82.0372:Configuring libxml-sax-perl (amd64)
+pmstatus:libxml-sax-perl:82.1468:Installed libxml-sax-perl (amd64)
+pmstatus:libinput-bin:82.1468:Preparing to configure libinput-bin (amd64)
+pmstatus:libinput-bin:82.2563:Configuring libinput-bin (amd64)
+pmstatus:libinput-bin:82.3658:Installed libinput-bin (amd64)
+pmstatus:libthai0:82.3658:Preparing to configure libthai0 (amd64)
+pmstatus:libthai0:82.4754:Configuring libthai0 (amd64)
+pmstatus:libthai0:82.5849:Installed libthai0 (amd64)
+pmstatus:python3-distributed:82.5849:Preparing to configure python3-distributed (amd64)
+pmstatus:python3-distributed:82.6944:Configuring python3-distributed (amd64)
+pmstatus:python3-distributed:82.8039:Installed python3-distributed (amd64)
+pmstatus:python3-pandas:82.8039:Preparing to configure python3-pandas (amd64)
+pmstatus:python3-pandas:82.9135:Configuring python3-pandas (amd64)
+pmstatus:python3-pandas:83.0230:Installed python3-pandas (amd64)
+pmstatus:libqt6xml6:83.0230:Preparing to configure libqt6xml6 (amd64)
+pmstatus:libqt6xml6:83.1325:Configuring libqt6xml6 (amd64)
+pmstatus:libqt6xml6:83.2421:Installed libqt6xml6 (amd64)
+pmstatus:libqt6sql6:83.2421:Preparing to configure libqt6sql6 (amd64)
+pmstatus:libqt6sql6:83.3516:Configuring libqt6sql6 (amd64)
+pmstatus:libqt6sql6:83.4611:Installed libqt6sql6 (amd64)
+pmstatus:libxkbcommon-x11-0:83.4611:Preparing to configure libxkbcommon-x11-0 (amd64)
+pmstatus:libxkbcommon-x11-0:83.5706:Configuring libxkbcommon-x11-0 (amd64)
+pmstatus:libxkbcommon-x11-0:83.6802:Installed libxkbcommon-x11-0 (amd64)
+pmstatus:python3-sklearn:83.6802:Preparing to configure python3-sklearn (amd64)
+pmstatus:python3-sklearn:83.7897:Configuring python3-sklearn (amd64)
+pmstatus:python3-sklearn:83.8992:Installed python3-sklearn (amd64)
+pmstatus:libxml-libxml-perl:83.8992:Preparing to configure libxml-libxml-perl (amd64)
+pmstatus:libxml-libxml-perl:84.0088:Configuring libxml-libxml-perl (amd64)
+pmstatus:libxml-libxml-perl:84.1183:Installed libxml-libxml-perl (amd64)
+pmstatus:libumfpack6:84.1183:Preparing to configure libumfpack6 (amd64)
+pmstatus:libumfpack6:84.2278:Configuring libumfpack6 (amd64)
+pmstatus:libumfpack6:84.3373:Installed libumfpack6 (amd64)
+pmstatus:libjack-jackd2-0:84.3373:Preparing to configure libjack-jackd2-0 (amd64)
+pmstatus:libjack-jackd2-0:84.4469:Configuring libjack-jackd2-0 (amd64)
+pmstatus:libjack-jackd2-0:84.5564:Installed libjack-jackd2-0 (amd64)
+pmstatus:libdrm2:84.5564:Preparing to configure libdrm2 (amd64)
+pmstatus:libdrm2:84.6659:Configuring libdrm2 (amd64)
+pmstatus:libdrm2:84.7755:Installed libdrm2 (amd64)
+pmstatus:libhdf5-310:84.7755:Preparing to configure libhdf5-310 (amd64)
+pmstatus:libhdf5-310:84.8850:Configuring libhdf5-310 (amd64)
+pmstatus:libhdf5-310:84.9945:Installed libhdf5-310 (amd64)
+pmstatus:libqt6core5compat6:84.9945:Preparing to configure libqt6core5compat6 (amd64)
+pmstatus:libqt6core5compat6:85.1041:Configuring libqt6core5compat6 (amd64)
+pmstatus:libqt6core5compat6:85.2136:Installed libqt6core5compat6 (amd64)
+pmstatus:libsndfile1:85.2136:Preparing to configure libsndfile1 (amd64)
+pmstatus:libsndfile1:85.3231:Configuring libsndfile1 (amd64)
+pmstatus:libsndfile1:85.4326:Installed libsndfile1 (amd64)
+pmstatus:libsm6:85.4326:Preparing to configure libsm6 (amd64)
+pmstatus:libsm6:85.5422:Configuring libsm6 (amd64)
+pmstatus:libsm6:85.6517:Installed libsm6 (amd64)
+pmstatus:libfltk1.3t64:85.6517:Preparing to configure libfltk1.3t64 (amd64)
+pmstatus:libfltk1.3t64:85.7612:Configuring libfltk1.3t64 (amd64)
+pmstatus:libfltk1.3t64:85.8708:Installed libfltk1.3t64 (amd64)
+pmstatus:libqt6dbus6:85.8708:Preparing to configure libqt6dbus6 (amd64)
+pmstatus:libqt6dbus6:85.9803:Configuring libqt6dbus6 (amd64)
+pmstatus:libqt6dbus6:86.0898:Installed libqt6dbus6 (amd64)
+pmstatus:libdrm-amdgpu1:86.0898:Preparing to configure libdrm-amdgpu1 (amd64)
+pmstatus:libdrm-amdgpu1:86.1993:Configuring libdrm-amdgpu1 (amd64)
+pmstatus:libdrm-amdgpu1:86.3089:Installed libdrm-amdgpu1 (amd64)
+pmstatus:libinput10:86.3089:Preparing to configure libinput10 (amd64)
+pmstatus:libinput10:86.4184:Configuring libinput10 (amd64)
+pmstatus:libinput10:86.5279:Installed libinput10 (amd64)
+pmstatus:libportaudio2:86.5279:Preparing to configure libportaudio2 (amd64)
+pmstatus:libportaudio2:86.6375:Configuring libportaudio2 (amd64)
+pmstatus:libportaudio2:86.7470:Installed libportaudio2 (amd64)
+pmstatus:libproxy1v5:86.7470:Preparing to configure libproxy1v5 (amd64)
+pmstatus:libproxy1v5:86.8565:Configuring libproxy1v5 (amd64)
+pmstatus:libproxy1v5:86.9660:Installed libproxy1v5 (amd64)
+pmstatus:libpango-1.0-0:86.9660:Preparing to configure libpango-1.0-0 (amd64)
+pmstatus:libpango-1.0-0:87.0756:Configuring libpango-1.0-0 (amd64)
+pmstatus:libpango-1.0-0:87.1851:Installed libpango-1.0-0 (amd64)
+pmstatus:libdrm-intel1:87.1851:Preparing to configure libdrm-intel1 (amd64)
+pmstatus:libdrm-intel1:87.2946:Configuring libdrm-intel1 (amd64)
+pmstatus:libdrm-intel1:87.4042:Installed libdrm-intel1 (amd64)
+pmstatus:libxt6t64:87.4042:Preparing to configure libxt6t64 (amd64)
+pmstatus:libxt6t64:87.5137:Configuring libxt6t64 (amd64)
+pmstatus:libxt6t64:87.6232:Installed libxt6t64 (amd64)
+pmstatus:texinfo:87.6232:Preparing to configure texinfo (amd64)
+pmstatus:texinfo:87.7327:Configuring texinfo (amd64)
+pmstatus:texinfo:87.8423:Installed texinfo (amd64)
+pmstatus:libqt6network6:87.8423:Preparing to configure libqt6network6 (amd64)
+pmstatus:libqt6network6:87.9518:Configuring libqt6network6 (amd64)
+pmstatus:libqt6network6:88.0613:Installed libqt6network6 (amd64)
+pmstatus:libpangoft2-1.0-0:88.0613:Preparing to configure libpangoft2-1.0-0 (amd64)
+pmstatus:libpangoft2-1.0-0:88.1709:Configuring libpangoft2-1.0-0 (amd64)
+pmstatus:libpangoft2-1.0-0:88.2804:Installed libpangoft2-1.0-0 (amd64)
+pmstatus:libpangocairo-1.0-0:88.2804:Preparing to configure libpangocairo-1.0-0 (amd64)
+pmstatus:libpangocairo-1.0-0:88.3899:Configuring libpangocairo-1.0-0 (amd64)
+pmstatus:libpangocairo-1.0-0:88.4995:Installed libpangocairo-1.0-0 (amd64)
+pmstatus:mesa-libgallium:88.4995:Preparing to configure mesa-libgallium (amd64)
+pmstatus:mesa-libgallium:88.6090:Configuring mesa-libgallium (amd64)
+pmstatus:mesa-libgallium:88.7185:Installed mesa-libgallium (amd64)
+pmstatus:libgbm1:88.7185:Preparing to configure libgbm1 (amd64)
+pmstatus:libgbm1:88.8280:Configuring libgbm1 (amd64)
+pmstatus:libgbm1:88.9376:Installed libgbm1 (amd64)
+pmstatus:libgl1-mesa-dri:88.9376:Preparing to configure libgl1-mesa-dri (amd64)
+pmstatus:libgl1-mesa-dri:89.0471:Configuring libgl1-mesa-dri (amd64)
+pmstatus:libgl1-mesa-dri:89.1566:Installed libgl1-mesa-dri (amd64)
+pmstatus:libegl-mesa0:89.1566:Preparing to configure libegl-mesa0 (amd64)
+pmstatus:libegl-mesa0:89.2662:Configuring libegl-mesa0 (amd64)
+pmstatus:libegl-mesa0:89.3757:Installed libegl-mesa0 (amd64)
+pmstatus:r-base-core:89.3757:Preparing to configure r-base-core (amd64)
+pmstatus:r-base-core:89.4852:Configuring r-base-core (amd64)
+pmstatus:r-base-core:89.5947:Installed r-base-core (amd64)
+pmstatus:r-cran-lattice:89.5947:Preparing to configure r-cran-lattice (amd64)
+pmstatus:r-cran-lattice:89.7043:Configuring r-cran-lattice (amd64)
+pmstatus:r-cran-lattice:89.8138:Installed r-cran-lattice (amd64)
+pmstatus:r-cran-nlme:89.8138:Preparing to configure r-cran-nlme (amd64)
+pmstatus:r-cran-nlme:89.9233:Configuring r-cran-nlme (amd64)
+pmstatus:r-cran-nlme:90.0329:Installed r-cran-nlme (amd64)
+pmstatus:r-cran-cluster:90.0329:Preparing to configure r-cran-cluster (amd64)
+pmstatus:r-cran-cluster:90.1424:Configuring r-cran-cluster (amd64)
+pmstatus:r-cran-cluster:90.2519:Installed r-cran-cluster (amd64)
+pmstatus:libegl1:90.2519:Preparing to configure libegl1 (amd64)
+pmstatus:libegl1:90.3614:Configuring libegl1 (amd64)
+pmstatus:libegl1:90.4710:Installed libegl1 (amd64)
+pmstatus:r-cran-nnet:90.4710:Preparing to configure r-cran-nnet (amd64)
+pmstatus:r-cran-nnet:90.5805:Configuring r-cran-nnet (amd64)
+pmstatus:r-cran-nnet:90.6900:Installed r-cran-nnet (amd64)
+pmstatus:r-cran-coda:90.6900:Preparing to configure r-cran-coda (amd64)
+pmstatus:r-cran-coda:90.7996:Configuring r-cran-coda (amd64)
+pmstatus:r-cran-coda:90.9091:Installed r-cran-coda (amd64)
+pmstatus:r-cran-codetools:90.9091:Preparing to configure r-cran-codetools (amd64)
+pmstatus:r-cran-codetools:91.0186:Configuring r-cran-codetools (amd64)
+pmstatus:r-cran-codetools:91.1281:Installed r-cran-codetools (amd64)
+pmstatus:r-cran-boot:91.1281:Preparing to configure r-cran-boot (amd64)
+pmstatus:r-cran-boot:91.2377:Configuring r-cran-boot (amd64)
+pmstatus:r-cran-boot:91.3472:Installed r-cran-boot (amd64)
+pmstatus:libglx-mesa0:91.3472:Preparing to configure libglx-mesa0 (amd64)
+pmstatus:libglx-mesa0:91.4567:Configuring libglx-mesa0 (amd64)
+pmstatus:libglx-mesa0:91.5663:Installed libglx-mesa0 (amd64)
+pmstatus:r-cran-listenv:91.5663:Preparing to configure r-cran-listenv (amd64)
+pmstatus:r-cran-listenv:91.6758:Configuring r-cran-listenv (amd64)
+pmstatus:r-cran-listenv:91.7853:Installed r-cran-listenv (amd64)
+pmstatus:libglx0:91.7853:Preparing to configure libglx0 (amd64)
+pmstatus:libglx0:91.8949:Configuring libglx0 (amd64)
+pmstatus:libglx0:92.0044:Installed libglx0 (amd64)
+pmstatus:r-cran-rjags:92.0044:Preparing to configure r-cran-rjags (amd64)
+pmstatus:r-cran-rjags:92.1139:Configuring r-cran-rjags (amd64)
+pmstatus:r-cran-rjags:92.2234:Installed r-cran-rjags (amd64)
+pmstatus:r-cran-iterators:92.2234:Preparing to configure r-cran-iterators (amd64)
+pmstatus:r-cran-iterators:92.3330:Configuring r-cran-iterators (amd64)
+pmstatus:r-cran-iterators:92.4425:Installed r-cran-iterators (amd64)
+pmstatus:r-cran-spatial:92.4425:Preparing to configure r-cran-spatial (amd64)
+pmstatus:r-cran-spatial:92.5520:Configuring r-cran-spatial (amd64)
+pmstatus:r-cran-spatial:92.6616:Installed r-cran-spatial (amd64)
+pmstatus:r-cran-digest:92.6616:Preparing to configure r-cran-digest (amd64)
+pmstatus:r-cran-digest:92.7711:Configuring r-cran-digest (amd64)
+pmstatus:r-cran-digest:92.8806:Installed r-cran-digest (amd64)
+pmstatus:r-cran-foreach:92.8806:Preparing to configure r-cran-foreach (amd64)
+pmstatus:r-cran-foreach:92.9901:Configuring r-cran-foreach (amd64)
+pmstatus:r-cran-foreach:93.0997:Installed r-cran-foreach (amd64)
+pmstatus:r-cran-mass:93.0997:Preparing to configure r-cran-mass (amd64)
+pmstatus:r-cran-mass:93.2092:Configuring r-cran-mass (amd64)
+pmstatus:r-cran-mass:93.3187:Installed r-cran-mass (amd64)
+pmstatus:r-cran-foreign:93.3187:Preparing to configure r-cran-foreign (amd64)
+pmstatus:r-cran-foreign:93.4283:Configuring r-cran-foreign (amd64)
+pmstatus:r-cran-foreign:93.5378:Installed r-cran-foreign (amd64)
+pmstatus:r-cran-parallelly:93.5378:Preparing to configure r-cran-parallelly (amd64)
+pmstatus:r-cran-parallelly:93.6473:Configuring r-cran-parallelly (amd64)
+pmstatus:r-cran-parallelly:93.7568:Installed r-cran-parallelly (amd64)
+pmstatus:libgl1:93.7568:Preparing to configure libgl1 (amd64)
+pmstatus:libgl1:93.8664:Configuring libgl1 (amd64)
+pmstatus:libgl1:93.9759:Installed libgl1 (amd64)
+pmstatus:libqt6gui6:93.9759:Preparing to configure libqt6gui6 (amd64)
+pmstatus:libqt6gui6:94.0854:Configuring libqt6gui6 (amd64)
+pmstatus:libqt6gui6:94.1950:Installed libqt6gui6 (amd64)
+pmstatus:stress-ng:94.1950:Preparing to configure stress-ng (amd64)
+pmstatus:stress-ng:94.3045:Configuring stress-ng (amd64)
+pmstatus:stress-ng:94.4140:Installed stress-ng (amd64)
+pmstatus:r-cran-matrix:94.4140:Preparing to configure r-cran-matrix (amd64)
+pmstatus:r-cran-matrix:94.5236:Configuring r-cran-matrix (amd64)
+pmstatus:r-cran-matrix:94.6331:Installed r-cran-matrix (amd64)
+pmstatus:r-cran-doparallel:94.6331:Preparing to configure r-cran-doparallel (amd64)
+pmstatus:r-cran-doparallel:94.7426:Configuring r-cran-doparallel (amd64)
+pmstatus:r-cran-doparallel:94.8521:Installed r-cran-doparallel (amd64)
+pmstatus:r-cran-kernsmooth:94.8521:Preparing to configure r-cran-kernsmooth (amd64)
+pmstatus:r-cran-kernsmooth:94.9617:Configuring r-cran-kernsmooth (amd64)
+pmstatus:r-cran-kernsmooth:95.0712:Installed r-cran-kernsmooth (amd64)
+pmstatus:r-cran-mgcv:95.0712:Preparing to configure r-cran-mgcv (amd64)
+pmstatus:r-cran-mgcv:95.1807:Configuring r-cran-mgcv (amd64)
+pmstatus:r-cran-mgcv:95.2903:Installed r-cran-mgcv (amd64)
+pmstatus:r-cran-globals:95.2903:Preparing to configure r-cran-globals (amd64)
+pmstatus:r-cran-globals:95.3998:Configuring r-cran-globals (amd64)
+pmstatus:r-cran-globals:95.5093:Installed r-cran-globals (amd64)
+pmstatus:r-cran-class:95.5093:Preparing to configure r-cran-class (amd64)
+pmstatus:r-cran-class:95.6188:Configuring r-cran-class (amd64)
+pmstatus:r-cran-class:95.7284:Installed r-cran-class (amd64)
+pmstatus:libqt6opengl6:95.7284:Preparing to configure libqt6opengl6 (amd64)
+pmstatus:libqt6opengl6:95.8379:Configuring libqt6opengl6 (amd64)
+pmstatus:libqt6opengl6:95.9474:Installed libqt6opengl6 (amd64)
+pmstatus:r-cran-survival:95.9474:Preparing to configure r-cran-survival (amd64)
+pmstatus:r-cran-survival:96.0570:Configuring r-cran-survival (amd64)
+pmstatus:r-cran-survival:96.1665:Installed r-cran-survival (amd64)
+pmstatus:r-cran-future:96.1665:Preparing to configure r-cran-future (amd64)
+pmstatus:r-cran-future:96.2760:Configuring r-cran-future (amd64)
+pmstatus:r-cran-future:96.3855:Installed r-cran-future (amd64)
+pmstatus:libgl2ps1.4:96.3855:Preparing to configure libgl2ps1.4 (amd64)
+pmstatus:libgl2ps1.4:96.4951:Configuring libgl2ps1.4 (amd64)
+pmstatus:libgl2ps1.4:96.6046:Installed libgl2ps1.4 (amd64)
+pmstatus:libqt6widgets6:96.6046:Preparing to configure libqt6widgets6 (amd64)
+pmstatus:libqt6widgets6:96.7141:Configuring libqt6widgets6 (amd64)
+pmstatus:libqt6widgets6:96.8237:Installed libqt6widgets6 (amd64)
+pmstatus:libfltk-gl1.3t64:96.8237:Preparing to configure libfltk-gl1.3t64 (amd64)
+pmstatus:libfltk-gl1.3t64:96.9332:Configuring libfltk-gl1.3t64 (amd64)
+pmstatus:libfltk-gl1.3t64:97.0427:Installed libfltk-gl1.3t64 (amd64)
+pmstatus:r-cran-future.apply:97.0427:Preparing to configure r-cran-future.apply (amd64)
+pmstatus:r-cran-future.apply:97.1522:Configuring r-cran-future.apply (amd64)
+pmstatus:r-cran-future.apply:97.2618:Installed r-cran-future.apply (amd64)
+pmstatus:libqt6openglwidgets6:97.2618:Preparing to configure libqt6openglwidgets6 (amd64)
+pmstatus:libqt6openglwidgets6:97.3713:Configuring libqt6openglwidgets6 (amd64)
+pmstatus:libqt6openglwidgets6:97.4808:Installed libqt6openglwidgets6 (amd64)
+pmstatus:libqt6printsupport6:97.4808:Preparing to configure libqt6printsupport6 (amd64)
+pmstatus:libqt6printsupport6:97.5904:Configuring libqt6printsupport6 (amd64)
+pmstatus:libqt6printsupport6:97.6999:Installed libqt6printsupport6 (amd64)
+pmstatus:libqt6help6:97.6999:Preparing to configure libqt6help6 (amd64)
+pmstatus:libqt6help6:97.8094:Configuring libqt6help6 (amd64)
+pmstatus:libqt6help6:97.9189:Installed libqt6help6 (amd64)
+pmstatus:libqscintilla2-qt6-15:97.9189:Preparing to configure libqscintilla2-qt6-15 (amd64)
+pmstatus:libqscintilla2-qt6-15:98.0285:Configuring libqscintilla2-qt6-15 (amd64)
+pmstatus:libqscintilla2-qt6-15:98.1380:Installed libqscintilla2-qt6-15 (amd64)
+pmstatus:r-cran-rpart:98.1380:Preparing to configure r-cran-rpart (amd64)
+pmstatus:r-cran-rpart:98.2475:Configuring r-cran-rpart (amd64)
+pmstatus:r-cran-rpart:98.3571:Installed r-cran-rpart (amd64)
+pmstatus:r-recommended:98.3571:Preparing to configure r-recommended (amd64)
+pmstatus:r-recommended:98.4666:Configuring r-recommended (amd64)
+pmstatus:r-recommended:98.5761:Installed r-recommended (amd64)
+pmstatus:libheif-plugin-dav1d:98.5761:Preparing to configure libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:98.6857:Configuring libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-dav1d:98.7952:Installed libheif-plugin-dav1d (amd64)
+pmstatus:libheif-plugin-libde265:98.7952:Preparing to configure libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:98.9047:Configuring libheif-plugin-libde265 (amd64)
+pmstatus:libheif-plugin-libde265:99.0142:Installed libheif-plugin-libde265 (amd64)
+pmstatus:libheif1:99.0142:Preparing to configure libheif1 (amd64)
+pmstatus:libheif1:99.1238:Configuring libheif1 (amd64)
+pmstatus:libheif1:99.2333:Installed libheif1 (amd64)
+pmstatus:libgraphicsmagick-q16-3t64:99.2333:Preparing to configure libgraphicsmagick-q16-3t64 (amd64)
+pmstatus:libgraphicsmagick-q16-3t64:99.3428:Configuring libgraphicsmagick-q16-3t64 (amd64)
+pmstatus:libgraphicsmagick-q16-3t64:99.4524:Installed libgraphicsmagick-q16-3t64 (amd64)
+pmstatus:libgraphicsmagick++-q16-12t64:99.4524:Preparing to configure libgraphicsmagick++-q16-12t64 (amd64)
+pmstatus:libgraphicsmagick++-q16-12t64:99.5619:Configuring libgraphicsmagick++-q16-12t64 (amd64)
+pmstatus:libgraphicsmagick++-q16-12t64:99.6714:Installed libgraphicsmagick++-q16-12t64 (amd64)
+pmstatus:octave:99.6714:Preparing to configure octave (amd64)
+pmstatus:octave:99.7809:Configuring octave (amd64)
+pmstatus:octave:99.8905:Installed octave (amd64)

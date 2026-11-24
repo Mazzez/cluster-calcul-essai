@@ -1,0 +1,6 @@
+# Dépôt local du cluster (séance 6) : paquets Debian 13.8 copiés depuis la clé USB
+Types: deb
+URIs: file:/srv/depot
+Suites: ./
+Trusted: yes
+Check-Date: no

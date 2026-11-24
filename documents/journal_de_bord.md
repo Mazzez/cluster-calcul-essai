@@ -2,7 +2,7 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 22 novembre 2026
+> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 23 novembre 2026
 
 ---
 
@@ -22,6 +22,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | 3 | 9 nov. | Contrôles des cinq postes sur le switch du cluster ; premier test de stabilité : 15 min de charge sans plantage ni ralentissement thermique, 68 °C au plus ; liaison à 100 Mbit/s sur les cinq postes, le switch prêté étant un modèle 10/100 ; heure et fuseau corrigés sur le maître, à corriger sur les nœuds |
 | 4 | 10 nov. | Fuseau horaire corrigé et contrôles complétés sur les quatre nœuds ; adresses fixes 172.20.0.1 et 172.20.0.11 à 172.20.0.14 ; 0 % de pertes au ping du maître vers chaque nœud |
 | 5 | 17 nov. | Maître relié aux quatre nœuds par clé SSH ; `/etc/hosts` commun aux cinq postes ; cinq disques en bon état (SMART) ; 0 % de pertes, latence moyenne de 0,28 à 0,29 ms ; débit apparent par SSH de 94 Mbit/s par nœud, 94 Mbit/s au total pour les quatre nœuds ensemble |
+| 6 | 23 nov. | Dépôt local et logiciels installés sur les cinq postes (R, Python, JAGS, Dask, Octave, Slurm, MUNGE, Jupyter…) ; coupure de courant sur `noeud02` et `noeud03` pendant l'installation, reprise et terminée ; nœuds à l'heure du maître (chrony) ; iperf3 : 94,1 Mbit/s entre le maître et chaque nœud, 94,2 Mbit/s au total pour les quatre nœuds ensemble |
 
 ---
 
@@ -339,8 +340,74 @@ Aucun relevé sur les nœuds pendant cette séance : leur dernier état connu re
 **À faire à la séance suivante**
 
 - [x] Préparer hors séance le dépôt local de logiciels (R et bibliothèques Python, Slurm, MUNGE, Ansible, chrony, serveur NFS, GNU Parallel, iperf3, stress-ng), à partir des listes de paquets relevées le 17 novembre ; aucune source de paquets n'étant déclarée sur les postes, le dépôt local sera leur seule source. Kit de téléchargement préparé et testé le 18 novembre : 176 paquets, 212 Mo ; installation hors ligne vérifiée sur un nœud simulé et, par simulation, sur le maître. Paquets téléchargés le 19 novembre, directement sur la clé « sarra » (dossier `kit_depot/depot`) : 176 sur 176, tous vérifiés, aucun échec. Kit mis à jour le 22 novembre : passage à Debian 13.8, sortie le 21 novembre, et ajout de JAGS, Dask, Jupyter Notebook et GNU Octave, proposés à Dr Ines Abdeljaoued-Tej le 19 novembre et retenus pour l'instant, sans réponse de sa part ; 426 paquets, 305 Mo. Le 22 novembre, sur la même clé, 260 paquets téléchargés et vérifiés, aucun échec ; les 10 anciennes versions remplacées par celles de Debian 13.8 sont rangées dans `kit_depot/anciens`.
-- [ ] Une fois le dépôt prêt : heure commune donnée par le maître (chrony), puis mesure du débit avec iperf3, pour confirmer les 94 Mbit/s.
+- [x] Une fois le dépôt prêt : heure commune donnée par le maître (chrony), puis mesure du débit avec iperf3, pour confirmer les 94 Mbit/s. Fait le 23 novembre (séance 6) : écart restant inférieur à 0,01 ms ; 94,1 Mbit/s entre le maître et chaque nœud, 94,2 Mbit/s au total pour les quatre nœuds ensemble.
 - [ ] Harmoniser les comptes ; créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et le dossier `resultats_seance5`.
+
+---
+
+## Séance 6 — lundi 23 novembre 2026
+
+**Horaire** : de 13 h 42 (première photo) à 14 h 22 (menu fermé). Heures du maître, d'après le journal du script (`journal_seance6.txt`) : script lancé à 13 h 45 ; heure, dépôt et chrony du maître de 13 h 45 à 13 h 47 ; copie du dépôt vers les nœuds de 13 h 47 à 13 h 49 ; installation des nœuds lancée à 13 h 49 ; installation du maître de 13 h 50 à 13 h 55 ; coupure de courant sur `noeud02` et `noeud03` vers 13 h 50 ; reprise de 14 h 09 à 14 h 15 ; contrôle des logiciels à 14 h 15 ; heure commune à 14 h 17 ; iperf3 de 14 h 17 à 14 h 19 ; bilan et copie à 14 h 20 ; arrêt des nœuds à 14 h 21.
+
+**Présents** : Mazzez Mohamed Amine et Sarra Ayadi.
+
+**Objectif** : installer les logiciels du dépôt local sur les cinq postes, donner la même heure à tout le cluster (chrony), puis mesurer le débit du réseau avec iperf3 (FC1). Toutes les commandes sont réunies dans un script, `seance6.sh`, lancé sur le maître depuis la clé « sarra ».
+
+**État des postes en fin de séance**
+
+%% Tableau : État des postes le 23 novembre | 15 13 15 14 43 %%
+
+| Poste | Démarre | Liaison | Disque (SMART) | Remarques |
+|---|---|---|---|---|
+| `maitre` (HP) | Oui | 100 Mbit/s | Non relevé | Dépôt local dans `/srv/depot`, seule source d'apt ; 1 697 paquets ; serveur de temps chrony (strate 10) ; heure corrigée de −5 s ; MUNGE actif ; Jupyter Notebook, Ansible, Git, GNU Parallel et serveur NFS installés |
+| `noeud01` (Dell) | Oui | 100 Mbit/s | Non relevé | Copie du dépôt dans `/srv/depot` ; 601 paquets ; heure prise sur le maître (chrony) ; MUNGE actif ; arrêté depuis le maître |
+| `noeud02` (HP) | Oui | 100 Mbit/s | Non relevé | Coupure de courant vers 13 h 50, pendant l'installation ; installation reprise, terminée à 14 h 15 ; 601 paquets, aux mêmes versions que `noeud01` ; heure prise sur le maître ; MUNGE actif ; arrêté depuis le maître |
+| `noeud03` (HP) | Oui | 100 Mbit/s | Non relevé | Coupure de courant vers 13 h 50, pendant l'installation ; installation reprise, terminée à 14 h 15 ; 601 paquets, aux mêmes versions que `noeud01` ; heure prise sur le maître ; MUNGE actif ; arrêté depuis le maître |
+| `noeud04` (Dell) | Oui | 100 Mbit/s | Non relevé | Copie du dépôt dans `/srv/depot` ; 602 paquets (dosfstools en plus) ; heure prise sur le maître ; MUNGE actif ; arrêté depuis le maître |
+
+**Travail réalisé**
+
+- Préparation, avant la séance : script `seance6.sh` (un menu de huit étapes, chacune vérifiant son résultat) et fiche de séance, préparés avec Claude le 22 novembre. Le script a d'abord été essayé sur cinq postes Debian 13 simulés, reliés par un réseau limité à 100 Mbit/s, avec des pannes volontaires : paquet abîmé sur la clé, nœud éteint, mot de passe refusé trois fois, installation coupée net à 30 %. Il a été copié sur la clé « sarra », à côté du dossier `kit_depot`.
+- Étape 1 : heure du maître comparée à celle d'un téléphone et corrigée de −5 s ; dépôt copié de la clé dans `/srv/depot` (426 paquets), empreintes vérifiées, puis déclaré à apt (`/etc/apt/sources.list.d/depot.sources`) ; chrony installé sur le maître, à la place de `systemd-timesyncd`, et réglé en serveur de temps pour le réseau 172.20.0.0/24, sans source extérieure (`/etc/chrony/conf.d/cluster.conf`).
+- Étape 2 : dépôt copié vers les quatre nœuds en même temps, puis vérifié sur chacun ; installation lancée sur chaque nœud, avec un mot de passe par nœud. Elle continue seule, en arrière-plan, et règle chrony à la fin pour prendre l'heure du maître (`/etc/chrony/sources.d/cluster.sources`).
+- Étape 3 : installation sur le maître, pendant que les nœuds installaient ; une ligne d'avancement des cinq postes toutes les 20 s.
+- Reprise après la coupure de `noeud02` et `noeud03` (voir les incidents) : étape 2 relancée à 14 h 09. `noeud01` et `noeud04` étaient déjà installés ; sur `noeud02` et `noeud03`, le dépôt de `/srv/depot` était intact, et l'installation a repris là où elle s'était arrêtée.
+- Étape 4 : attente de la fin de `noeud02` et `noeud03`, puis contrôle des logiciels des cinq postes en même temps : paquets prévus ; R avec foreach, doParallel, future.apply et rjags, par un calcul sur deux processus ; Python avec numpy, scipy, pandas, scikit-learn, joblib et Dask, par un petit calcul Dask ; JAGS, Octave, Slurm, MUNGE, chrony, iperf3, stress-ng, lm-sensors, smartmontools et rsync ; sur le maître, en plus, `slurmctld`, le serveur NFS, Ansible, Git, GNU Parallel, Jupyter Notebook et ses noyaux Python et R ; sur les nœuds, `slurmd` et le client NFS.
+- Étape 5 : écart de l'horloge de chaque nœud avec celle du maître, avant chrony (mesuré à l'étape 2) et après.
+- Étape 6 : débit mesuré avec iperf3, 10 s par mesure : chaque nœud seul, du nœud vers le maître, puis du maître vers le nœud ; puis les quatre nœuds ensemble, dans les deux sens.
+- Étape 7 : bilan, puis résultats copiés sur la clé, dans le dossier `resultats_seance6` (118 fichiers).
+- Étape 8 : arrêt des quatre nœuds depuis le maître (`sudo poweroff` par SSH), vérifié.
+
+**Mesures**
+
+- Durée des installations (FC3) : maître de 13 h 50 min 26 s à 13 h 54 min 59 s, soit 4 min 33 s, avec 265 paquets installés et 2 mis à jour ; `noeud01` et `noeud04`, lancés à 13 h 49, environ 7 et 8 min, avec 286 paquets installés, 1 mis à jour et `systemd-timesyncd` retiré ; `noeud02` et `noeud03`, reprise lancée à 14 h 09, environ 6 min (fin entre 14 h 15 min 17 s et 14 h 15 min 37 s). Les heures de fin des nœuds viennent de leur propre horloge, réglée par chrony à la fin de l'installation : leurs durées sont connues à 40 s près. La fiche de séance prévoyait 5 à 15 min par poste.
+- Paquets : 1 697 sur le maître ; 601 sur `noeud01`, `noeud02` et `noeud03`, aux mêmes versions ; 602 sur `noeud04`, qui a en plus dosfstools. Empreintes du dépôt vérifiées sur les cinq postes : aucun fichier abîmé, y compris sur `noeud02` et `noeud03` après la coupure.
+- Logiciels : 21 contrôles sur 21 réussis sur le maître, 16 sur 16 sur chaque nœud. Versions : R 4.5.0 ; Python 3.13.5, scikit-learn 1.4.2 et Dask 2024.12.1 ; JAGS 4.3.2 ; Octave 9.4.0 ; Slurm 24.11.5 ; MUNGE 0.5.16 ; chrony 4.6.1 ; iperf3 3.18 ; stress-ng 0.19.02 ; lm-sensors 3.6.2 ; smartmontools 7.4 ; rsync 3.5.0 ; sur le maître, Ansible (ansible-core 2.19.11), Git 2.47.3, GNU Parallel 20240222, Jupyter Notebook 6.4.13 et serveur NFS 2.8.3. Services chrony et MUNGE actifs sur les cinq postes.
+- Heure : le maître avait 5 s d'avance sur le téléphone (heure réglée le 9 novembre). Avant chrony, écart de chaque nœud avec le maître (mesuré par SSH, à 0,04 s près) : +30,27 s (`noeud01`), −8,35 s (`noeud02`), +6,07 s (`noeud03`), +40,74 s (`noeud04`), soit 49 s entre `noeud02` et `noeud04`. Après chrony, les quatre nœuds sont synchronisés sur le maître, qui sert sa propre horloge (strate 10) ; écart restant estimé par chrony : 0,000 à 0,006 ms ; contrôle par SSH : +0,01 à +0,03 s, dans la précision de cette mesure. Depuis le 17 novembre, l'écart de chaque nœud avec le maître, avant sa correction, a changé de 1 à 6 s : les horloges dérivent d'une seconde par jour au plus, d'où l'utilité de chrony.
+- Débit iperf3 (10 s par mesure ; critère FC1 : ≥ 90 Mbit/s entre deux postes) : 94,1 Mbit/s entre le maître et chaque nœud, dans les deux sens, soit 8 mesures sur 8 : FC1 atteint. Quatre nœuds ensemble vers le maître : 94,2 Mbit/s au total, 23,5 à 23,6 Mbit/s par nœud ; maître vers les quatre nœuds ensemble : 94,2 Mbit/s au total, 23,5 à 23,7 Mbit/s par nœud. La liaison du maître, à 100 Mbit/s, est partagée à parts égales, comme l'avait montré le débit apparent par SSH le 17 novembre.
+- Retransmissions TCP relevées par iperf3 (paquets perdus puis renvoyés) : aucune pour sept des huit mesures seules, mais 745 de `noeud04` vers le maître, sans baisse du débit ; nœuds ensemble vers le maître : 0 à 28 par nœud ; maître vers les nœuds ensemble : 425 à 450 par nœud, ce qui est attendu quand la liaison du maître est saturée.
+
+**Incidents et solutions**
+
+- **Coupure de courant sur `noeud02` et `noeud03`, vers 13 h 50**, pendant leur installation : à 13 h 50 min 27 s, ils en étaient à 11 % et 10 % ; à 13 h 50 min 58 s, ils ne répondaient plus ; à 13 h 51 min 21 s, ils répondaient de nouveau, installation arrêtée. Cause probable : les multiprises (non confirmé). Solution : étape 2 relancée à 14 h 09. Le dépôt des deux nœuds était intact ; dpkg a d'abord terminé l'installation des paquets copiés avant la coupure (66 sur `noeud02`, 58 sur `noeud03`), puis apt a installé les autres (219 et 227). Les deux nœuds ont fini à 14 h 15, ont réussi tous les contrôles et ont les mêmes paquets que `noeud01`. Pour aller plus vite sur ces disques, l'installation n'attendait pas l'écriture de chaque fichier sur le disque (option `--force-unsafe-io` de dpkg) : un fichier écrit dans les secondes avant la coupure a pu rester vide. À vérifier à la prochaine séance avec `sudo dpkg --verify`.
+- **Retransmissions de `noeud04` vers le maître** (voir les mesures) : 745 en 10 s, sans baisse du débit ; aucune pour les autres nœuds. À mesurer de nouveau ; si elles reviennent, changer de câble ou de port du switch.
+
+**Décisions**
+
+- Aucune nouvelle décision. JAGS, Dask, Jupyter Notebook et GNU Octave ont été installés comme prévu le 22 novembre, toujours sans réponse de Dr Ines Abdeljaoued-Tej.
+
+**Photos et questions** : une vingtaine de photos de l'écran du maître, de 13 h 42 à 14 h 22, envoyées à Claude pendant la séance ; après la coupure, conduite à tenir convenue avec Claude vers 14 h 05 : relancer l'étape 2, qui ne reprend que `noeud02` et `noeud03`. Script et fiche de séance préparés avec Claude le 22 novembre. Le soir même, dossier `resultats_seance6` envoyé à Claude : journal horodaté du script, bilan, états et journaux d'installation des cinq postes, listes de paquets, contrôles des logiciels, relevés d'heure et mesures iperf3.
+
+**Fin de séance** : nœuds arrêtés depuis le maître à 14 h 21, puis menu fermé à 14 h 22 et maître arrêté avec `sudo poweroff`. Sauvegarde : résultats copiés sur la clé USB (dossier `resultats_seance6`, 118 fichiers).
+
+**À faire à la séance suivante**
+
+- [ ] Sur `noeud02` et `noeud03` : vérifier les fichiers installés (`sudo dpkg --verify`), à cause de la coupure ; réinstaller depuis le dépôt local les paquets signalés (`sudo apt-get install --reinstall …`).
+- [ ] Vérifier les multiprises qui alimentent `noeud02` et `noeud03`, ou les brancher sur une autre prise.
+- [ ] Refaire la mesure iperf3 de `noeud04` vers le maître (745 retransmissions TCP).
+- [ ] Harmoniser les comptes : mêmes comptes et mêmes UID sur les cinq postes, administration réservée à l'équipe.
+- [ ] Créer le dépôt Git du projet sur le maître (`/srv/git`) et y verser ce journal et les dossiers `resultats_seance5` et `resultats_seance6`.
+- [ ] Clé MUNGE commune aux cinq postes, puis configuration de Slurm ; partage NFS de `/home`, et de `/srv/depot` en lecture seule.
 
 ---
 

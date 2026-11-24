@@ -1,0 +1,11 @@
+debut=14:09:39
+pid=1128
+role=noeud
+paquets_avant=312
+etape=depot
+etape=logiciels
+etape=chrony
+paquets_apres=601
+code=0
+message=installation terminee
+fin=14:15:32

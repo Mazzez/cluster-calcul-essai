@@ -1,0 +1,37 @@
+BILAN - séance 6 du cluster - 23/11/2026 14:20
+  1  Maître : heure, dépôt local, chrony    fait
+  2  Nœuds : copie du dépôt, installation   fait
+  3  Maître : installation des logiciels    fait
+  4  Logiciels des cinq postes              fait
+  5  Heure commune (chrony)                 fait
+  6  Débit du réseau (iperf3)               fait
+
+Heure du maître corrigée de -5 s (téléphone).
+Installations (début, fin, durée, paquets) :
+  maitre   13:50:26 à 13:54:59 (4 min 33 s) ; 265 paquets ajoutés, 1697 au total
+  noeud01  13:50:08 à 13:57:14 (7 min 06 s) ; 285 paquets ajoutés, 601 au total
+  noeud02  14:09:21 à 14:15:19 (5 min 58 s) ; 289 paquets ajoutés, 601 au total
+  noeud03  14:09:39 à 14:15:32 (5 min 53 s) ; 289 paquets ajoutés, 601 au total
+  noeud04  13:50:32 à 13:58:06 (7 min 34 s) ; 285 paquets ajoutés, 602 au total
+
+Logiciels (contrôles réussis) :
+  maitre   21 sur 21
+  noeud01  16 sur 16
+  noeud02  16 sur 16
+  noeud03  16 sur 16
+  noeud04  16 sur 16
+
+Heure des nœuds par rapport au maître :
+  noeud01  avant chrony +30,27 s ; synchronisé, écart restant +0,006 ms (chrony), +0,012 s (SSH)
+  noeud02  avant chrony -8,35 s ; synchronisé, écart restant +0,000 ms (chrony), +0,023 s (SSH)
+  noeud03  avant chrony +6,07 s ; synchronisé, écart restant +0,001 ms (chrony), +0,028 s (SSH)
+  noeud04  avant chrony +40,74 s ; synchronisé, écart restant +0,003 ms (chrony), +0,018 s (SSH)
+
+  Débit iperf3, 10 s par mesure (FC1 : 90 Mbit/s ou plus entre deux postes)
+            nœud -> maître     maître -> nœud
+  noeud01   94,1 Mbit/s        94,1 Mbit/s
+  noeud02   94,1 Mbit/s        94,1 Mbit/s
+  noeud03   94,1 Mbit/s        94,1 Mbit/s
+  noeud04   94,1 Mbit/s        94,1 Mbit/s
+  Nœuds ensemble vers le maître : 94,2 Mbit/s au total (noeud01 23,6 ; noeud02 23,5 ; noeud03 23,5 ; noeud04 23,6)
+  Maître vers les nœuds ensemble : 94,2 Mbit/s au total (noeud01 23,5 ; noeud02 23,5 ; noeud03 23,5 ; noeud04 23,7)

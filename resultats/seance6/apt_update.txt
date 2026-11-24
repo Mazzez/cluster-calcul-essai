@@ -1,0 +1,6 @@
+Ign:1 file:/srv/depot ./ InRelease
+Get:2 file:/srv/depot ./ Release [695 B]
+Get:2 file:/srv/depot ./ Release [695 B]
+Ign:3 file:/srv/depot ./ Release.gpg
+Get:4 file:/srv/depot ./ Packages [72.2 kB]
+Reading package lists...

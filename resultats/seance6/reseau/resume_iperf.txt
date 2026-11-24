@@ -1,0 +1,16 @@
+seul noeud01 vers 94.1 0
+seul noeud01 depuis 94.1 0
+seul noeud02 vers 94.1 0
+seul noeud02 depuis 94.1 0
+seul noeud03 vers 94.1 0
+seul noeud03 depuis 94.1 0
+seul noeud04 vers 94.1 745
+seul noeud04 depuis 94.1 0
+ensemble noeud01 vers 23.6 28
+ensemble noeud02 vers 23.5 0
+ensemble noeud03 vers 23.5 0
+ensemble noeud04 vers 23.6 14
+ensemble noeud01 depuis 23.5 435
+ensemble noeud02 depuis 23.5 450
+ensemble noeud03 depuis 23.5 425
+ensemble noeud04 depuis 23.7 438

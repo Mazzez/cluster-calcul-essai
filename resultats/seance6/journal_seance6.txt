@@ -1,0 +1,104 @@
+13:45:45 Lancement : seance6.sh, version du 22 novembre 2026, depuis /media/achour/sarra
+13:45:51 ===== Étape 1 — Maître : heure, dépôt local et chrony
+13:46:25         Mot de passe de achour (le compte du maître) :
+13:46:50 REUSSI  heure du maître réglée : 13:46:50, soit -5 s de correction
+13:46:50         Dépôt trouvé sur la clé : /media/achour/sarra/kit_depot/depot (426 paquets)
+13:47:01 REUSSI  dépôt dans /srv/depot : 426 paquets vérifiés, déclaré à apt
+13:47:01         chrony : installation sur le maître et réglage en serveur de temps...
+13:47:18 REUSSI  chrony actif : le maître donne l'heure au réseau 172.20.0.0/24
+13:47:38 ===== Étape 2 — Nœuds : copie du dépôt et installation
+13:47:45         Copie du dépôt (293 Mo) vers 4 nœud(s) en même temps, environ 120 secondes...
+13:48:15         ... copie en cours depuis 30 s
+13:48:45         ... copie en cours depuis 60 s
+13:49:15         ... copie en cours depuis 90 s
+13:49:30         Copie terminée en 105 s ; vérification des empreintes sur chaque nœud...
+13:49:31 REUSSI  noeud01 : dépôt copié, empreintes vérifiées
+13:49:32 REUSSI  noeud02 : dépôt copié, empreintes vérifiées
+13:49:33 REUSSI  noeud03 : dépôt copié, empreintes vérifiées
+13:49:34 REUSSI  noeud04 : dépôt copié, empreintes vérifiées
+13:49:34         noeud01 : mot de passe de amara pour sudo (celui qu'on tape sur noeud01) :
+13:49:39 REUSSI  noeud01 : installation lancée
+13:49:39         noeud02 : mot de passe de touati pour sudo (celui qu'on tape sur noeud02) :
+13:49:43 REUSSI  noeud02 : installation lancée
+13:49:43         noeud03 : mot de passe de maalla pour sudo (celui qu'on tape sur noeud03) :
+13:49:48 REUSSI  noeud03 : installation lancée
+13:49:48         noeud04 : mot de passe de bhouri pour sudo (celui qu'on tape sur noeud04) :
+13:49:52 REUSSI  noeud04 : installation lancée
+13:49:52         Les nœuds installent seuls, environ 10 minutes. Passer à l'étape 3.
+13:50:26 ===== Étape 3 — Maître : installation des logiciels
+13:50:27         Avancement des cinq postes, une ligne toutes les 20 s (Entrée : retour au menu, l'installation continue) :
+13:50:27         suivi :  maitre 0 %     noeud01 14 %    noeud02 11 %    noeud03 10 %    noeud04 8 %   
+13:50:58         suivi :  maitre 6 %     noeud01 20 %    noeud02 absent  noeud03 absent  noeud04 19 %  
+13:51:21         suivi :  maitre 16 %    noeud01 31 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 27 %  
+13:51:42         suivi :  maitre 25 %    noeud01 37 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 33 %  
+13:52:02         suivi :  maitre 33 %    noeud01 42 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 39 %  
+13:52:23         suivi :  maitre 40 %    noeud01 45 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 43 %  
+13:52:44         suivi :  maitre 48 %    noeud01 51 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 46 %  
+13:53:04         suivi :  maitre 60 %    noeud01 59 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 51 %  
+13:53:25         suivi :  maitre 73 %    noeud01 74 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 59 %  
+13:53:46         suivi :  maitre 79 %    noeud01 80 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 72 %  
+13:54:07         suivi :  maitre 87 %    noeud01 81 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 81 %  
+13:54:27         suivi :  maitre 94 %    noeud01 81 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 81 %  
+13:54:48         suivi :  maitre 97 %    noeud01 86 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 81 %  
+13:55:09         suivi :  maitre fini    noeud01 89 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 85 %  
+13:55:09 REUSSI  maître : 13:50:26 à 13:54:59 (4 min 33 s) ; 265 paquets ajoutés, 1697 au total
+13:55:43 ===== Étape 3 — Maître : installation des logiciels
+13:55:43         Avancement des cinq postes, une ligne toutes les 20 s (Entrée : retour au menu, l'installation continue) :
+13:55:44         suivi :  maitre fini    noeud01 89 %    noeud02 arrêtée  noeud03 arrêtée  noeud04 89 %  
+13:55:44 REUSSI  maître : 13:50:26 à 13:54:59 (4 min 33 s) ; 265 paquets ajoutés, 1697 au total
+14:09:08 ===== Étape 2 — Nœuds : copie du dépôt et installation
+14:09:08 REUSSI  noeud01 : déjà installé
+14:09:09 REUSSI  noeud04 : déjà installé
+14:09:18         noeud02 : dépôt déjà présent dans /srv/depot
+14:09:25         noeud03 : dépôt déjà présent dans /srv/depot
+14:09:25         noeud02 : mot de passe de touati pour sudo (celui qu'on tape sur noeud02) :
+14:09:29 REUSSI  noeud02 : installation lancée
+14:09:29         noeud03 : mot de passe de maalla pour sudo (celui qu'on tape sur noeud03) :
+14:09:34 REUSSI  noeud03 : installation lancée
+14:09:34         Les nœuds installent seuls, environ 10 minutes. Passer à l'étape 3.
+14:09:47 ===== Étape 3 — Maître : installation des logiciels
+14:09:47         Avancement des cinq postes, une ligne toutes les 20 s (Entrée : retour au menu, l'installation continue) :
+14:09:48         suivi :  maitre fini    noeud01 fini    noeud02 0 %     noeud03 0 %     noeud04 fini  
+14:09:48 REUSSI  maître : 13:50:26 à 13:54:59 (4 min 33 s) ; 265 paquets ajoutés, 1697 au total
+14:12:10 ===== Étape 4 — Logiciels des cinq postes
+14:12:10         Attente de la fin des installations des nœuds (Entrée : retour au menu) :
+14:12:11         suivi :  maitre fini    noeud01 fini    noeud02 9 %     noeud03 11 %    noeud04 fini  
+14:12:31         suivi :  maitre fini    noeud01 fini    noeud02 17 %    noeud03 20 %    noeud04 fini  
+14:12:52         suivi :  maitre fini    noeud01 fini    noeud02 26 %    noeud03 29 %    noeud04 fini  
+14:13:13         suivi :  maitre fini    noeud01 fini    noeud02 35 %    noeud03 37 %    noeud04 fini  
+14:13:33         suivi :  maitre fini    noeud01 fini    noeud02 42 %    noeud03 44 %    noeud04 fini  
+14:13:54         suivi :  maitre fini    noeud01 fini    noeud02 56 %    noeud03 58 %    noeud04 fini  
+14:14:15         suivi :  maitre fini    noeud01 fini    noeud02 67 %    noeud03 67 %    noeud04 fini  
+14:14:35         suivi :  maitre fini    noeud01 fini    noeud02 67 %    noeud03 67 %    noeud04 fini  
+14:14:56         suivi :  maitre fini    noeud01 fini    noeud02 79 %    noeud03 81 %    noeud04 fini  
+14:15:17         suivi :  maitre fini    noeud01 fini    noeud02 93 %    noeud03 95 %    noeud04 fini  
+14:15:37         suivi :  maitre fini    noeud01 fini    noeud02 fini    noeud03 fini    noeud04 fini  
+14:15:40         Contrôle des logiciels sur chaque poste, en même temps (environ 30 secondes)...
+14:15:56 REUSSI  maitre   21 contrôles sur 21 : R 4.5.0 ; Python 3.13.5 ; JAGS 4.3.2 ; Octave 9.4.0 ; Slurm 24.11.5
+14:15:56 REUSSI  noeud01  16 contrôles sur 16 : R 4.5.0 ; Python 3.13.5 ; JAGS 4.3.2 ; Octave 9.4.0 ; Slurm 24.11.5
+14:15:56 REUSSI  noeud02  16 contrôles sur 16 : R 4.5.0 ; Python 3.13.5 ; JAGS 4.3.2 ; Octave 9.4.0 ; Slurm 24.11.5
+14:15:56 REUSSI  noeud03  16 contrôles sur 16 : R 4.5.0 ; Python 3.13.5 ; JAGS 4.3.2 ; Octave 9.4.0 ; Slurm 24.11.5
+14:15:56 REUSSI  noeud04  16 contrôles sur 16 : R 4.5.0 ; Python 3.13.5 ; JAGS 4.3.2 ; Octave 9.4.0 ; Slurm 24.11.5
+14:17:22 ===== Étape 5 — Heure commune (chrony)
+14:17:22 REUSSI  maître : serveur de temps actif (référence locale, strate 10)
+14:17:22         Synchronisation des nœuds sur le maître, 90 secondes au plus...
+14:17:23 REUSSI  noeud01  avant : +30,27 s ; synchronisé, écart restant +0,006 ms
+14:17:23 REUSSI  noeud02  avant : -8,35 s ; synchronisé, écart restant +0,000 ms
+14:17:23 REUSSI  noeud03  avant : +6,07 s ; synchronisé, écart restant +0,001 ms
+14:17:23 REUSSI  noeud04  avant : +40,74 s ; synchronisé, écart restant +0,003 ms
+14:17:47 ===== Étape 6 — Débit du réseau (iperf3)
+14:17:49         Mesures de 10 s : chaque nœud seul, dans les deux sens, puis les nœuds ensemble (environ 125 secondes)...
+14:18:09         noeud01 : vers le maître 94,1 Mbit/s, depuis le maître 94,1 Mbit/s
+14:18:30         noeud02 : vers le maître 94,1 Mbit/s, depuis le maître 94,1 Mbit/s
+14:18:50         noeud03 : vers le maître 94,1 Mbit/s, depuis le maître 94,1 Mbit/s
+14:19:10         noeud04 : vers le maître 94,1 Mbit/s, depuis le maître 94,1 Mbit/s
+  Débit iperf3, 10 s par mesure (FC1 : 90 Mbit/s ou plus entre deux postes)
+            nœud -> maître     maître -> nœud
+  noeud01   94,1 Mbit/s        94,1 Mbit/s
+  noeud02   94,1 Mbit/s        94,1 Mbit/s
+  noeud03   94,1 Mbit/s        94,1 Mbit/s
+  noeud04   94,1 Mbit/s        94,1 Mbit/s
+  Nœuds ensemble vers le maître : 94,2 Mbit/s au total (noeud01 23,6 ; noeud02 23,5 ; noeud03 23,5 ; noeud04 23,6)
+  Maître vers les nœuds ensemble : 94,2 Mbit/s au total (noeud01 23,5 ; noeud02 23,5 ; noeud03 23,5 ; noeud04 23,7)
+14:19:31 REUSSI  débit entre deux postes : 8 mesures sur 8 à 90 Mbit/s ou plus (FC1)
+14:20:05 ===== Étape 7 — Bilan et copie sur la clé USB

@@ -1,0 +1,11 @@
+debut=13:50:26
+pid=2502
+role=maitre
+paquets_avant=1432
+etape=depot
+etape=logiciels
+etape=chrony
+paquets_apres=1697
+code=0
+message=installation terminee
+fin=13:54:59

@@ -1,0 +1,2 @@
+# Cluster ESSAI (seance 6) : heure prise sur le maitre (172.20.0.1)
+server 172.20.0.1 iburst minpoll 4 maxpoll 6
