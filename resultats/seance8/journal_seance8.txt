@@ -81,3 +81,20 @@
 15:40:10 REUSSI  noeud02 : tâche de 100 Mo, limite de 300 Mo : terminée normalement
 15:40:12 REUSSI  FS3 : tâche de 300 Mo avec une limite de 100 Mo arrêtée (mémoire dépassée) ; noeud02 reste disponible
 15:41:53 ===== Étape 7 — Bilan, commit Git sur le maître, copie sur la clé USB
+15:41:56 REUSSI  dépôt : 26 commits, dont 1 nouveau ; dernier : a7ad8fd Séance 8 : journal de bord et résultats de la séance
+15:41:56         Fichier pour GitHub : resultats_seance8/git/cluster-calcul-essai_maitre.bundle (sur la clé).
+15:42:07 REUSSI  84 fichiers copiés sur la clé, dossier resultats_seance8
+15:44:01 ===== Étape 6 — Débit et retransmissions des quatre nœuds (iperf3, 10 s par mesure)
+15:44:22         Changement noté : aucun. Pour chaque nœud : nœud -> maître, puis maître -> nœud (environ 2 minutes)...
+15:44:43         noeud01 -> maître : 94,1 Mbit/s, 0 retransmission ; maître -> noeud01 : 94,0 Mbit/s, 746 retransmissions
+15:45:04         noeud02 -> maître : 94,1 Mbit/s, 0 retransmission ; maître -> noeud02 : 94,1 Mbit/s, 0 retransmission
+15:45:25         noeud03 -> maître : 94,1 Mbit/s, 0 retransmission ; maître -> noeud03 : 94,0 Mbit/s, 0 retransmission
+15:45:45         noeud04 -> maître : 94,1 Mbit/s, 0 retransmission ; maître -> noeud04 : 94,0 Mbit/s, 0 retransmission
+15:45:46         maitre   carte 100 full ; erreurs pendant les mesures : 0 (CRC 0)
+15:45:46         noeud01  carte 100 full ; erreurs pendant les mesures : 0 (CRC 0)
+15:45:46         noeud02  carte 100 full ; erreurs pendant les mesures : 0 (CRC 0)
+15:45:46         noeud03  carte 100 full ; erreurs pendant les mesures : 0 (CRC 0)
+15:45:46         noeud04  carte 100 full ; erreurs pendant les mesures : 0 (CRC 0)
+15:45:46 REUSSI  8 mesures sur 8 à 90 Mbit/s ou plus (FC1)
+15:45:46 REUSSI  aucune erreur sur les cartes réseau des cinq postes pendant les mesures
+15:47:04 ===== Étape 7 — Bilan, commit Git sur le maître, copie sur la clé USB

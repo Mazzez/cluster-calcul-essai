@@ -1,0 +1,2 @@
+  réussi  8 mesures sur 8 à 90 Mbit/s ou plus (FC1)
+  réussi  aucune erreur sur les cartes réseau des cinq postes pendant les mesures

@@ -1,0 +1,10 @@
+154422 maitre avant carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=0 collisions=0
+154422 maitre apres carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=0 collisions=0
+154422 noeud01 avant carte=enp2s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=0 collisions=0
+154422 noeud01 apres carte=enp2s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=0 collisions=0
+154422 noeud02 avant carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=105 collisions=0
+154422 noeud02 apres carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=105 collisions=0
+154422 noeud03 avant carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=1 collisions=0
+154422 noeud03 apres carte=enp3s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=1 collisions=0
+154422 noeud04 avant carte=enp2s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=0 collisions=0
+154422 noeud04 apres carte=enp2s0 vitesse=100 duplex=full rx_errors=0 rx_crc_errors=0 rx_dropped=0 tx_errors=0 tx_dropped=0 collisions=0

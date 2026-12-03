@@ -1,10 +1,10 @@
-BILAN - séance 8 du cluster - 03/12/2026 15:41
+BILAN - séance 8 du cluster - 03/12/2026 15:47
   1  Dépôt Git du maître à jour (bundle)    fait
   2  Comptes d'installation hors de /home   fait
   3  Partage NFS de /home et /srv/depot     fait
   4  Clé MUNGE commune                      fait
   5  Slurm : configuration et essais        fait
-  6  Débit et retransmissions (iperf3)      à faire
+  6  Débit et retransmissions (iperf3)      fait
 
 Étape 1 — Dépôt Git du maître à jour (bundle) :
   réussi  mis à jour sans fusion : fe2d4e3 -> d1b2e17, 25 commits ; dernier : Séance 7 : fichiers vérifiés, compte unique et dépôt Git sur le maître
@@ -43,8 +43,18 @@ BILAN - séance 8 du cluster - 03/12/2026 15:41
   réussi  noeud02 : tâche de 100 Mo, limite de 300 Mo : terminée normalement
   réussi  FS3 : tâche de 300 Mo avec une limite de 100 Mo arrêtée (mémoire dépassée) ; noeud02 reste disponible
 
+Étape 6 — Débit et retransmissions (iperf3) :
+  réussi  8 mesures sur 8 à 90 Mbit/s ou plus (FC1)
+  réussi  aucune erreur sur les cartes réseau des cinq postes pendant les mesures
+
 Nœuds dans slurm.conf :
   NodeName=noeud01 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=1 RealMemory=3800
   NodeName=noeud02 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1800
   NodeName=noeud03 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1800
   NodeName=noeud04 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=1 RealMemory=3800
+
+Mesures iperf3 (heure, nœud, vers le maître : Mbit/s retr., depuis le maître : Mbit/s retr., changement) :
+  15:44:43  noeud01  94.1 Mbit/s 0 retr. ; 94.0 Mbit/s 746 retr. ; aucun
+  15:45:04  noeud02  94.1 Mbit/s 0 retr. ; 94.1 Mbit/s 0 retr. ; aucun
+  15:45:25  noeud03  94.1 Mbit/s 0 retr. ; 94.0 Mbit/s 0 retr. ; aucun
+  15:45:45  noeud04  94.1 Mbit/s 0 retr. ; 94.0 Mbit/s 0 retr. ; aucun
