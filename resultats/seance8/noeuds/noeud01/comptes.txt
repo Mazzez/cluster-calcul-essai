@@ -1,0 +1,11 @@
+debut=14:57:41
+hote=noeud01
+compte=amara
+avant=/home/amara
+apres=/srv/comptes/amara
+droits=amara:amara 700
+cle=1
+sudo=achour
+code=0
+message=amara : dossier /srv/comptes/amara
+fin=14:57:41

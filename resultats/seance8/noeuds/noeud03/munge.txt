@@ -1,0 +1,7 @@
+debut=15:18:53
+hote=noeud03
+avant=a985ca0f9773a9ab
+copie=oui
+code=0
+message=cle du maitre en place
+fin=15:18:54

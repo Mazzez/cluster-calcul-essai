@@ -1,0 +1,4 @@
+  réussi  noeud01 : clé du maître installée ; munge actif ; le maître et noeud01 se reconnaissent
+  réussi  noeud02 : déjà fait (même clé : le maître et noeud02 se reconnaissent)
+  réussi  noeud03 : déjà fait (même clé : le maître et noeud03 se reconnaissent)
+  réussi  noeud04 : déjà fait (même clé : le maître et noeud04 se reconnaissent)

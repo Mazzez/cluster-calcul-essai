@@ -1,0 +1,11 @@
+debut=14:58:19
+hote=noeud04
+compte=bhouri
+avant=/home/bhouri
+apres=/srv/comptes/bhouri
+droits=bhouri:bhouri 700
+cle=1
+sudo=achour
+code=0
+message=bhouri : dossier /srv/comptes/bhouri
+fin=14:58:19

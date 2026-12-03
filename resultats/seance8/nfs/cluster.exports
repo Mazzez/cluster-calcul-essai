@@ -1,0 +1,3 @@
+# cluster ESSAI (seance 8) : partages NFS pour les noeuds du reseau 172.20.0.0/24
+/home       172.20.0.0/24(rw,sync,no_subtree_check,root_squash)
+/srv/depot  172.20.0.0/24(ro,sync,no_subtree_check,root_squash)

@@ -1,0 +1,8 @@
+d1b2e17 Séance 7 : fichiers vérifiés, compte unique et dépôt Git sur le maître
+0897bb9 Séance 6 : logiciels installés, heure commune et débit du réseau
+fe2d4e3 Séance 7 : journal de bord et résultats des séances 5 et 6
+a5eec15 Dépôt local : Debian 13.8 et quatre logiciels ajoutés
+8d0d899 README et journal de bord du 19 novembre
+92dd36a Dépôt local : kit de téléchargement des logiciels
+b5af9ec Séance 5 : pilotage des nœuds depuis le maître
+f3710e9 Annexe des séances des 9 et 10 novembre

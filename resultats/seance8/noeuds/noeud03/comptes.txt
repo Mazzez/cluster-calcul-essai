@@ -1,0 +1,11 @@
+debut=14:58:10
+hote=noeud03
+compte=maalla
+avant=/home/maalla
+apres=/srv/comptes/maalla
+droits=maalla:maalla 700
+cle=1
+sudo=achour
+code=0
+message=maalla : dossier /srv/comptes/maalla
+fin=14:58:11

@@ -1,0 +1,11 @@
+debut=15:13:16
+hote=noeud02
+home=maitre:/home,nfs4
+droits /home/achour=achour 700
+droits /home/achour/.ssh=achour 700
+droits /home/achour/.ssh/authorized_keys=achour 600
+depot=maitre:/srv/depot,nfs4,ro,relatime,vers=4.2,rsize=262144,wsize=262144,namlen=255,hard,proto=tcp,time
+apt=ok
+code=0
+message=partages du maitre en place
+fin=15:13:18

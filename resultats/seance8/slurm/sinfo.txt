@@ -1,0 +1,6 @@
+Thu Dec 03 15:40:09 2026
+NODELIST   NODES PARTITION       STATE CPUS    S:C:T MEMORY TMP_DISK WEIGHT AVAIL_FE REASON              
+noeud01        1   calcul*        idle 4       1:4:1   3800        0      1   (null) none                
+noeud02        1   calcul*        idle 4       1:2:2   1800        0      1   (null) none                
+noeud03        1   calcul*        idle 4       1:2:2   1800        0      1   (null) none                
+noeud04        1   calcul*        idle 4       1:4:1   3800        0      1   (null) none                

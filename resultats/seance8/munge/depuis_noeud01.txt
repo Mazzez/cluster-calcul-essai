@@ -1,0 +1,12 @@
+STATUS:          Success (0)
+ENCODE_HOST:     noeud01 (172.20.0.11)
+ENCODE_TIME:     2026-12-03 15:38:04 +0100 (1796308684)
+DECODE_TIME:     2026-12-03 15:38:04 +0100 (1796308684)
+TTL:             300
+CIPHER:          aes128 (4)
+MAC:             sha256 (5)
+ZIP:             none (0)
+UID:             achour (1000)
+GID:             achour (1000)
+LENGTH:          0
+

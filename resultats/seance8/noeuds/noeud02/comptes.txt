@@ -1,0 +1,11 @@
+debut=15:10:23
+hote=noeud02
+compte=touati
+avant=/home/touati
+apres=/srv/comptes/touati
+droits=touati:touati 700
+cle=1
+sudo=achour
+code=0
+message=touati : dossier /srv/comptes/touati
+fin=15:10:23

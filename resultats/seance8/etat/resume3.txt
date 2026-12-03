@@ -1,0 +1,6 @@
+  réussi  maître : serveur NFS actif ; /home et /srv/depot partagés pour 172.20.0.0/24
+  réussi  noeud01 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  noeud02 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  noeud03 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  noeud04 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  FS2 : 4 nœuds lisent le témoin du maître (même contenu, achour, droits 640) ; leurs fichiers sont sur le maître

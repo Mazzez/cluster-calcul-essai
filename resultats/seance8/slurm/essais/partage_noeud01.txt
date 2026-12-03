@@ -1,0 +1,1 @@
+noeud01 achour /home/achour/seance8/slurm/essais

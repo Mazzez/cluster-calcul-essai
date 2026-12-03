@@ -1,0 +1,5 @@
+maitre 408986de439b1ad3 achour:achour 640
+noeud01 lu=408986de439b1ad3 achour:achour 640 ecrit=achour:achour 664
+noeud02 lu=408986de439b1ad3 achour:achour 640 ecrit=achour:achour 664
+noeud03 lu=408986de439b1ad3 achour:achour 640 ecrit=achour:achour 664
+noeud04 lu=408986de439b1ad3 achour:achour 640 ecrit=achour:achour 664

@@ -1,0 +1,5 @@
+  réussi  maître : achour entre par clé sur le maître lui-même (fichier que liront les nœuds)
+  réussi  noeud01 : déjà fait (amara dans /srv/comptes/amara, entre par clé)
+  réussi  noeud02 : touati dans /srv/comptes/touati, entre toujours par clé (accès de secours)
+  réussi  noeud03 : déjà fait (maalla dans /srv/comptes/maalla, entre par clé)
+  réussi  noeud04 : déjà fait (bhouri dans /srv/comptes/bhouri, entre par clé)

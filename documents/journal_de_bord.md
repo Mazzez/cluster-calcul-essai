@@ -2,7 +2,7 @@
 
 > **Projet de recherche** mené sous la supervision de Dr Ines Abdeljaoued-Tej
 > **Équipe** : Mazzez Mohamed Amine, Bacem Ben Hamad, Sarra Ayadi
-> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 24 novembre 2026
+> Rédigé après chaque séance, à partir de la feuille remplie sur place ; mis à jour le 3 décembre 2026
 
 ---
 
@@ -24,6 +24,7 @@ Ce journal rassemble, séance par séance, le travail fait au labo 5 : l'état d
 | 5 | 17 nov. | Maître relié aux quatre nœuds par clé SSH ; `/etc/hosts` commun aux cinq postes ; cinq disques en bon état (SMART) ; 0 % de pertes, latence moyenne de 0,28 à 0,29 ms ; débit apparent par SSH de 94 Mbit/s par nœud, 94 Mbit/s au total pour les quatre nœuds ensemble |
 | 6 | 23 nov. | Dépôt local et logiciels installés sur les cinq postes (R, Python, JAGS, Dask, Octave, Slurm, MUNGE, Jupyter…) ; coupure de courant sur `noeud02` et `noeud03` pendant l'installation, reprise et terminée ; nœuds à l'heure du maître (chrony) ; iperf3 : 94,1 Mbit/s entre le maître et chaque nœud, 94,2 Mbit/s au total pour les quatre nœuds ensemble |
 | 7 | 24 nov. | Fichiers de `noeud02` et `noeud03` vérifiés après la coupure : aucun fichier abîmé ; un seul compte, `achour` (numéro 1000), sur les cinq postes, seul administrateur ; dépôt Git du projet sur le maître (`/srv/git`), copié du dépôt GitHub ; iperf3 de `noeud04` vers le maître : 94,1 Mbit/s, sans retransmission |
+| — | 30 nov. et 1er déc. | Pas de séance ; séance de rattrapage accordée par Dr Ines Abdeljaoued-Tej le jeudi 3 décembre, de 14 h à 18 h |
 
 ---
 
@@ -475,7 +476,7 @@ Prises par Mazzez Mohamed Amine en préparant la séance :
 
 **À faire à la séance suivante**
 
-- [ ] Sur le Mac : reporter sur GitHub le commit du maître (`fe2d4e3`) : `git pull` depuis `resultats_seance7/git/cluster-calcul-essai_maitre.bundle`, puis `git push` (commandes de la fiche de séance) ; puis verser dans le dépôt ce journal mis à jour et le dossier `resultats_seance7`.
+- [x] Sur le Mac : reporter sur GitHub le commit du maître (`fe2d4e3`) : `git pull` depuis `resultats_seance7/git/cluster-calcul-essai_maitre.bundle`, puis `git push` (commandes de la fiche de séance) ; puis verser dans le dépôt ce journal mis à jour et le dossier `resultats_seance7`. Fait le 25 novembre : commit du maître récupéré sans fusion, puis commits de la séance 6 (`0897bb9` : script et fiche) et de la séance 7 (`d1b2e17` : ce journal, script, fiche, simulateur de postes et 90 fichiers de résultats), tous envoyés sur GitHub.
 - [ ] Clé MUNGE commune aux cinq postes, puis configuration de Slurm.
 - [ ] Partage NFS de `/home`, et de `/srv/depot` en lecture seule. Avant de partager `/home`, vérifier que `~/.ssh/authorized_keys` du compte `achour` du maître contient la clé du maître : les nœuds liront ensuite ce fichier-là.
 - [ ] Comptes d'installation : leurs dossiers, avec leurs clés, seront cachés par le partage de `/home`. Les déplacer hors de `/home`, ou supprimer ces comptes, une fois l'accès d'`achour` vérifié.
@@ -483,6 +484,12 @@ Prises par Mazzez Mohamed Amine en préparant la séance :
 - [ ] Vérifier les multiprises qui alimentent `noeud02` et `noeud03` (reporté de la séance 6), et le câble de `noeud03`.
 - [ ] Retransmissions TCP : les relever de nouveau pour les quatre nœuds à la prochaine mesure de débit ; changer de câble ou de port seulement si un même nœud en a souvent, ou si sa carte compte des erreurs.
 - [ ] Mettre à jour le cahier des charges (v6, § 7 et § 9) et le prototype conceptuel (§ 8) : un seul compte, `achour`, créé par un script et non par Ansible, au lieu de comptes nominatifs.
+
+---
+
+## Lundi 30 novembre et mardi 1er décembre 2026 — pas de séance
+
+Pas de séance le lundi 30 novembre ni le mardi 1er décembre. Dr Ines Abdeljaoued-Tej a accordé une séance de rattrapage, le jeudi 3 décembre, de 14 h à 18 h (séance 8). Le travail prévu à la fin de la séance 7 (liste « À faire » ci-dessus) passe à cette séance.
 
 ---
 

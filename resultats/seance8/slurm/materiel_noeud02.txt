@@ -1,0 +1,3 @@
+uid=64030
+dbus=active
+NodeName=noeud02 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1823

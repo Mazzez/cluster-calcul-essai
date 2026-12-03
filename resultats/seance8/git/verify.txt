@@ -1,0 +1,8 @@
+/media/achour/sarra/cluster-calcul-essai.bundle is okay
+The bundle contains these 4 refs:
+d1b2e17a7722e582cad8876042f25437b1016bd6 refs/heads/main
+d1b2e17a7722e582cad8876042f25437b1016bd6 refs/remotes/origin/HEAD
+d1b2e17a7722e582cad8876042f25437b1016bd6 refs/remotes/origin/main
+d1b2e17a7722e582cad8876042f25437b1016bd6 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1

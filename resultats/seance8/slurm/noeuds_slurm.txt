@@ -1,0 +1,68 @@
+NodeName=noeud01 Arch=x86_64 CoresPerSocket=4 
+   CPUAlloc=0 CPUEfctv=4 CPUTot=4 CPULoad=0.49
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=(null)
+   NodeAddr=noeud01 NodeHostName=noeud01 Version=24.11.5
+   OS=Linux 6.12.107+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29) 
+   RealMemory=3800 AllocMem=0 FreeMem=3499 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=calcul 
+   BootTime=2026-12-03T14:30:10 SlurmdStartTime=2026-12-03T15:39:20
+   LastBusyTime=2026-12-03T15:39:20 ResumeAfterTime=None
+   CfgTRES=cpu=4,mem=3800M,billing=4
+   AllocTRES=
+   CurrentWatts=0 AveWatts=0
+   
+
+NodeName=noeud02 Arch=x86_64 CoresPerSocket=2 
+   CPUAlloc=0 CPUEfctv=4 CPUTot=4 CPULoad=0.00
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=(null)
+   NodeAddr=noeud02 NodeHostName=noeud02 Version=24.11.5
+   OS=Linux 6.12.107+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29) 
+   RealMemory=1800 AllocMem=0 FreeMem=1498 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=calcul 
+   BootTime=2026-12-03T14:31:46 SlurmdStartTime=2026-12-03T15:39:29
+   LastBusyTime=2026-12-03T15:39:29 ResumeAfterTime=None
+   CfgTRES=cpu=4,mem=1800M,billing=4
+   AllocTRES=
+   CurrentWatts=0 AveWatts=0
+   
+
+NodeName=noeud03 Arch=x86_64 CoresPerSocket=2 
+   CPUAlloc=0 CPUEfctv=4 CPUTot=4 CPULoad=0.03
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=(null)
+   NodeAddr=noeud03 NodeHostName=noeud03 Version=24.11.5
+   OS=Linux 6.12.107+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29) 
+   RealMemory=1800 AllocMem=0 FreeMem=1513 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=calcul 
+   BootTime=2026-12-03T14:29:53 SlurmdStartTime=2026-12-03T15:39:42
+   LastBusyTime=2026-12-03T15:39:42 ResumeAfterTime=None
+   CfgTRES=cpu=4,mem=1800M,billing=4
+   AllocTRES=
+   CurrentWatts=0 AveWatts=0
+   
+
+NodeName=noeud04 Arch=x86_64 CoresPerSocket=4 
+   CPUAlloc=0 CPUEfctv=4 CPUTot=4 CPULoad=0.07
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=(null)
+   NodeAddr=noeud04 NodeHostName=noeud04 Version=24.11.5
+   OS=Linux 6.12.107+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29) 
+   RealMemory=3800 AllocMem=0 FreeMem=3508 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=calcul 
+   BootTime=2026-12-03T14:29:41 SlurmdStartTime=2026-12-03T15:40:05
+   LastBusyTime=2026-12-03T15:40:05 ResumeAfterTime=None
+   CfgTRES=cpu=4,mem=3800M,billing=4
+   AllocTRES=
+   CurrentWatts=0 AveWatts=0
+   
+

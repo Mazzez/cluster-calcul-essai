@@ -1,0 +1,83 @@
+14:55:57 Lancement : seance8.sh, version du 3 décembre 2026, depuis /media/achour/sarra
+14:56:29 ===== Étape 1 — Dépôt Git du maître : mise à jour depuis GitHub (bundle), sans fusion
+14:56:30 REUSSI  mis à jour sans fusion : fe2d4e3 -> d1b2e17, 25 commits ; dernier : Séance 7 : fichiers vérifiés, compte unique et dépôt Git sur le maître
+14:57:12 ===== Étape 2 — Comptes d'installation hors de /home ; clé du maître pour le partage
+14:57:12         Maître : clé du maître ajoutée à ~/.ssh/authorized_keys d'achour.
+14:57:12 REUSSI  maître : achour entre par clé sur le maître lui-même (fichier que liront les nœuds)
+14:57:14         noeud01 : mot de passe de achour (le même que sur le maître) :
+14:57:42 REUSSI  noeud01 : amara dans /srv/comptes/amara, entre toujours par clé (accès de secours)
+14:57:44 ECHEC   noeud02 ne répond pas
+14:57:44         -> allumé ? câble branché au switch ? puis relancer l'étape
+14:57:46         noeud03 : mot de passe de achour (le même que sur le maître) :
+14:58:11 REUSSI  noeud03 : maalla dans /srv/comptes/maalla, entre toujours par clé (accès de secours)
+14:58:13         noeud04 : mot de passe de achour (le même que sur le maître) :
+14:58:20 REUSSI  noeud04 : bhouri dans /srv/comptes/bhouri, entre toujours par clé (accès de secours)
+15:10:13 ===== Étape 2 — Comptes d'installation hors de /home ; clé du maître pour le partage
+15:10:13         Maître : la clé du maître est déjà dans ~/.ssh/authorized_keys d'achour.
+15:10:13 REUSSI  maître : achour entre par clé sur le maître lui-même (fichier que liront les nœuds)
+15:10:14 REUSSI  noeud01 : déjà fait (amara dans /srv/comptes/amara, entre par clé)
+15:10:16         noeud02 : mot de passe de achour (le même que sur le maître) :
+15:10:24 REUSSI  noeud02 : touati dans /srv/comptes/touati, entre toujours par clé (accès de secours)
+15:10:25 REUSSI  noeud03 : déjà fait (maalla dans /srv/comptes/maalla, entre par clé)
+15:10:26 REUSSI  noeud04 : déjà fait (bhouri dans /srv/comptes/bhouri, entre par clé)
+15:12:44 ===== Étape 3 — Partage NFS : /home (lecture et écriture) et /srv/depot (lecture seule)
+15:12:44         Mot de passe de achour (le compte du maître) :
+15:13:01 REUSSI  maître : serveur NFS actif ; /home et /srv/depot partagés pour 172.20.0.0/24
+15:13:02         noeud01 : mot de passe de achour (le même que sur le maître) :
+15:13:10 REUSSI  noeud01 : /home et /srv/depot du maître ; achour entre par clé
+15:13:11         noeud02 : mot de passe de achour (le même que sur le maître) :
+15:13:19 REUSSI  noeud02 : /home et /srv/depot du maître ; achour entre par clé
+15:13:20         noeud03 : mot de passe de achour (le même que sur le maître) :
+15:13:56 REUSSI  noeud03 : /home et /srv/depot du maître ; achour entre par clé
+15:13:57         noeud04 : mot de passe de achour (le même que sur le maître) :
+15:14:23 REUSSI  noeud04 : /home et /srv/depot du maître ; achour entre par clé
+15:14:24 REUSSI  FS2 : 4 nœuds lisent le témoin du maître (même contenu, achour, droits 640) ; leurs fichiers sont sur le maître
+15:14:24         Arrêter toujours les nœuds avant le maître : ils lisent /home sur lui.
+15:17:22 ===== Étape 4 — Clé MUNGE du maître sur les quatre nœuds
+15:17:22         Clé MUNGE du maître : empreinte a3aa3ae83f074b43
+15:17:24 ECHEC   noeud01 ne répond pas
+15:17:24         -> allumé ? câble branché au switch ? puis relancer l'étape
+15:17:25         noeud02 : mot de passe de achour (le même que sur le maître) :
+15:18:44 REUSSI  noeud02 : clé du maître installée ; munge actif ; le maître et noeud02 se reconnaissent
+15:18:45         noeud03 : mot de passe de achour (le même que sur le maître) :
+15:18:55 REUSSI  noeud03 : clé du maître installée ; munge actif ; le maître et noeud03 se reconnaissent
+15:18:56         noeud04 : mot de passe de achour (le même que sur le maître) :
+15:19:03 REUSSI  noeud04 : clé du maître installée ; munge actif ; le maître et noeud04 se reconnaissent
+15:33:03 ===== Étape 4 — Clé MUNGE du maître sur les quatre nœuds
+15:33:04         Clé MUNGE du maître : empreinte a3aa3ae83f074b43
+15:33:06 ECHEC   noeud01 ne répond pas
+15:33:06         -> allumé ? câble branché au switch ? puis relancer l'étape
+15:33:06 REUSSI  noeud02 : déjà fait (même clé : le maître et noeud02 se reconnaissent)
+15:33:07 REUSSI  noeud03 : déjà fait (même clé : le maître et noeud03 se reconnaissent)
+15:33:07 REUSSI  noeud04 : déjà fait (même clé : le maître et noeud04 se reconnaissent)
+15:37:55 ===== Étape 4 — Clé MUNGE du maître sur les quatre nœuds
+15:37:55         Clé MUNGE du maître : empreinte a3aa3ae83f074b43
+15:37:56         noeud01 : mot de passe de achour (le même que sur le maître) :
+15:38:04 REUSSI  noeud01 : clé du maître installée ; munge actif ; le maître et noeud01 se reconnaissent
+15:38:04 REUSSI  noeud02 : déjà fait (même clé : le maître et noeud02 se reconnaissent)
+15:38:05 REUSSI  noeud03 : déjà fait (même clé : le maître et noeud03 se reconnaissent)
+15:38:06 REUSSI  noeud04 : déjà fait (même clé : le maître et noeud04 se reconnaissent)
+15:39:07 ===== Étape 5 — Slurm : configuration commune, services et essais
+15:39:10         Configuration (cgroup) : seance8/slurm/slurm.conf ; nœuds :
+          NodeName=noeud01 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=1 RealMemory=3800
+          NodeName=noeud02 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1800
+          NodeName=noeud03 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1800
+          NodeName=noeud04 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=1 RealMemory=3800
+15:39:12 REUSSI  maître : slurmctld actif
+15:39:12         noeud01 : mot de passe de achour (le même que sur le maître) :
+15:39:23 REUSSI  noeud01 : configuration installée, slurmd actif
+15:39:24         noeud02 : mot de passe de achour (le même que sur le maître) :
+15:39:33 REUSSI  noeud02 : configuration installée, slurmd actif
+15:39:34         noeud03 : mot de passe de achour (le même que sur le maître) :
+15:39:45 REUSSI  noeud03 : configuration installée, slurmd actif
+15:39:46         noeud04 : mot de passe de achour (le même que sur le maître) :
+15:40:09 REUSSI  noeud04 : configuration installée, slurmd actif
+15:40:09         Attente des nœuds dans Slurm (jusqu'à 60 s)...
+15:40:09         État dans Slurm : noeud01:idle noeud02:idle noeud03:idle noeud04:idle 
+15:40:09 REUSSI  les quatre nœuds sont disponibles (partition calcul, 16 processeurs)
+15:40:09 REUSSI  srun sur 4 nœuds (1 tâche chacun) : noeud01 à noeud04 répondent, en 0 s
+15:40:09 REUSSI  16 tâches en même temps : noeud01 4, noeud02 4, noeud03 4, noeud04 4
+15:40:10 REUSSI  chaque tâche écrit dans ~/seance8/slurm/essais : 4 fichiers visibles sur le maître
+15:40:10 REUSSI  noeud02 : tâche de 100 Mo, limite de 300 Mo : terminée normalement
+15:40:12 REUSSI  FS3 : tâche de 300 Mo avec une limite de 100 Mo arrêtée (mémoire dépassée) ; noeud02 reste disponible
+15:41:53 ===== Étape 7 — Bilan, commit Git sur le maître, copie sur la clé USB

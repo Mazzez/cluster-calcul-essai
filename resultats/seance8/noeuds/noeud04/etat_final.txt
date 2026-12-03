@@ -1,0 +1,8 @@
+bhouri 1001 /srv/comptes/bhouri
+achour 1000 /home/achour
+# >>> cluster ESSAI (seance 8) : partages NFS du maitre
+maitre:/home		/home		nfs	rw,hard,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30	0	0
+maitre:/srv/depot	/srv/depot	nfs	ro,hard,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=30	0	0
+# <<< cluster ESSAI (seance 8)
+/home      maitre:/home      nfs4
+/srv/depot maitre:/srv/depot nfs4

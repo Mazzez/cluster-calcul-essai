@@ -1,0 +1,50 @@
+BILAN - séance 8 du cluster - 03/12/2026 15:41
+  1  Dépôt Git du maître à jour (bundle)    fait
+  2  Comptes d'installation hors de /home   fait
+  3  Partage NFS de /home et /srv/depot     fait
+  4  Clé MUNGE commune                      fait
+  5  Slurm : configuration et essais        fait
+  6  Débit et retransmissions (iperf3)      à faire
+
+Étape 1 — Dépôt Git du maître à jour (bundle) :
+  réussi  mis à jour sans fusion : fe2d4e3 -> d1b2e17, 25 commits ; dernier : Séance 7 : fichiers vérifiés, compte unique et dépôt Git sur le maître
+
+Étape 2 — Comptes d'installation hors de /home :
+  réussi  maître : achour entre par clé sur le maître lui-même (fichier que liront les nœuds)
+  réussi  noeud01 : déjà fait (amara dans /srv/comptes/amara, entre par clé)
+  réussi  noeud02 : touati dans /srv/comptes/touati, entre toujours par clé (accès de secours)
+  réussi  noeud03 : déjà fait (maalla dans /srv/comptes/maalla, entre par clé)
+  réussi  noeud04 : déjà fait (bhouri dans /srv/comptes/bhouri, entre par clé)
+
+Étape 3 — Partage NFS de /home et /srv/depot :
+  réussi  maître : serveur NFS actif ; /home et /srv/depot partagés pour 172.20.0.0/24
+  réussi  noeud01 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  noeud02 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  noeud03 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  noeud04 : /home et /srv/depot du maître ; achour entre par clé
+  réussi  FS2 : 4 nœuds lisent le témoin du maître (même contenu, achour, droits 640) ; leurs fichiers sont sur le maître
+
+Étape 4 — Clé MUNGE commune :
+  réussi  noeud01 : clé du maître installée ; munge actif ; le maître et noeud01 se reconnaissent
+  réussi  noeud02 : déjà fait (même clé : le maître et noeud02 se reconnaissent)
+  réussi  noeud03 : déjà fait (même clé : le maître et noeud03 se reconnaissent)
+  réussi  noeud04 : déjà fait (même clé : le maître et noeud04 se reconnaissent)
+
+Étape 5 — Slurm : configuration et essais :
+  réussi  maître : slurmctld actif
+  réussi  noeud01 : configuration installée, slurmd actif
+  réussi  noeud02 : configuration installée, slurmd actif
+  réussi  noeud03 : configuration installée, slurmd actif
+  réussi  noeud04 : configuration installée, slurmd actif
+  réussi  les quatre nœuds sont disponibles (partition calcul, 16 processeurs)
+  réussi  srun sur 4 nœuds (1 tâche chacun) : noeud01 à noeud04 répondent, en 0 s
+  réussi  16 tâches en même temps : noeud01 4, noeud02 4, noeud03 4, noeud04 4
+  réussi  chaque tâche écrit dans ~/seance8/slurm/essais : 4 fichiers visibles sur le maître
+  réussi  noeud02 : tâche de 100 Mo, limite de 300 Mo : terminée normalement
+  réussi  FS3 : tâche de 300 Mo avec une limite de 100 Mo arrêtée (mémoire dépassée) ; noeud02 reste disponible
+
+Nœuds dans slurm.conf :
+  NodeName=noeud01 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=1 RealMemory=3800
+  NodeName=noeud02 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1800
+  NodeName=noeud03 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=2 ThreadsPerCore=2 RealMemory=1800
+  NodeName=noeud04 CPUs=4 Boards=1 SocketsPerBoard=1 CoresPerSocket=4 ThreadsPerCore=1 RealMemory=3800

@@ -1,0 +1,6 @@
+debut=15:39:28
+hote=noeud02
+empreinte=dc16b8bed9e1f273
+code=0
+message=slurmd actif
+fin=15:39:32

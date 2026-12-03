@@ -1,0 +1,11 @@
+  réussi  maître : slurmctld actif
+  réussi  noeud01 : configuration installée, slurmd actif
+  réussi  noeud02 : configuration installée, slurmd actif
+  réussi  noeud03 : configuration installée, slurmd actif
+  réussi  noeud04 : configuration installée, slurmd actif
+  réussi  les quatre nœuds sont disponibles (partition calcul, 16 processeurs)
+  réussi  srun sur 4 nœuds (1 tâche chacun) : noeud01 à noeud04 répondent, en 0 s
+  réussi  16 tâches en même temps : noeud01 4, noeud02 4, noeud03 4, noeud04 4
+  réussi  chaque tâche écrit dans ~/seance8/slurm/essais : 4 fichiers visibles sur le maître
+  réussi  noeud02 : tâche de 100 Mo, limite de 300 Mo : terminée normalement
+  réussi  FS3 : tâche de 300 Mo avec une limite de 100 Mo arrêtée (mémoire dépassée) ; noeud02 reste disponible
